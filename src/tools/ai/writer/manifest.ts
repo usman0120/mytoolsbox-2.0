@@ -11,13 +11,11 @@ const manifest: ToolManifest = {
     "ai text generator",
     "ai writer",
     "content generator",
-    "ai chat",
     "text generation"
   ],
   "synonyms": [
     "ai writer",
-    "content generator",
-    "ai chat"
+    "content generator"
   ],
   "jobs": [
     "chat-style interface",
@@ -65,7 +63,6 @@ const manifest: ToolManifest = {
     }
   ],
   "related": [
-    "ai.chat",
     "ai.fitness-coach",
     "ai.nutrition-guide",
     "ai.farm-advisor"

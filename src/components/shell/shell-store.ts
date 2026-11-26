@@ -9,11 +9,9 @@ interface ShellState {
   openAsk: (query?: string) => void;
   trayOpen: boolean;
   spacesOpen: boolean;
-  signInOpen: boolean;
   setAsk: (open: boolean) => void;
   setTray: (open: boolean) => void;
   setSpaces: (open: boolean) => void;
-  setSignIn: (open: boolean) => void;
 }
 
 export const useShell = create<ShellState>((set) => ({
@@ -22,9 +20,7 @@ export const useShell = create<ShellState>((set) => ({
   openAsk: (query = "") => set({ askOpen: true, askQuery: query }),
   trayOpen: false,
   spacesOpen: false,
-  signInOpen: false,
   setAsk: (askOpen) => set({ askOpen }),
   setTray: (trayOpen) => set({ trayOpen }),
   setSpaces: (spacesOpen) => set({ spacesOpen }),
-  setSignIn: (signInOpen) => set({ signInOpen }),
 }));

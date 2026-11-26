@@ -25,20 +25,26 @@ export function PomodoroTimerEngine() {
   const [isRunning, setIsRunning] = useState(false);
   const [completedSessions, setCompletedSessions] = useState(0);
   const [soundEnabled, setSoundEnabled] = useState(true);
-  const [sessions, setSessions] = useState<PomodoroSessionRecord[]>(() => {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      return raw ? JSON.parse(raw) : [];
-    } catch {
-      return [];
-    }
-  });
+  const [sessions, setSessions] = useState<PomodoroSessionRecord[]>([]);
+  const [storageLoaded, setStorageLoaded] = useState(false);
 
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
+  // Read saved sessions after mount so the server and first client render match.
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(sessions));
-  }, [sessions]);
+    const load = setTimeout(() => {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) setSessions(JSON.parse(raw));
+      } catch {}
+      setStorageLoaded(true);
+    }, 0);
+    return () => clearTimeout(load);
+  }, []);
+
+  useEffect(() => {
+    if (storageLoaded) localStorage.setItem(STORAGE_KEY, JSON.stringify(sessions));
+  }, [sessions, storageLoaded]);
 
   const totalDuration =
     state === "working"

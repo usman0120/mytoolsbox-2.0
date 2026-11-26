@@ -1,11 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import type { AIRequest } from "@/lib/ai/types";
 import { AI_LIMITS } from "@/config/limits";
-import { FEATURES } from "@/config/features";
 import { availableProviders, ProviderError, runAi } from "@/server/providers/ai";
 import { checkQuota, consumeQuota } from "@/server/quota";
 import { clientIp, resolveIdentity } from "@/server/ai-identity";
-import { AuthVerificationUnavailableError } from "@/lib/auth/server-auth";
 import { TOOL_PROMPTS } from "@/ai-apps/prompts/tools";
 
 export const runtime = "nodejs";
@@ -33,9 +31,6 @@ export async function POST(request: NextRequest) {
     }
 
     const identity = await resolveIdentity(request);
-    if (!identity.signedIn && !FEATURES.anonymousAi) {
-      return NextResponse.json({ error: "Sign in to use AI.", code: "AUTH_REQUIRED" }, { status: 401 });
-    }
 
     const check = await checkQuota(identity, clientIp(request));
     if (!check.ok) {
@@ -57,9 +52,6 @@ export async function POST(request: NextRequest) {
     const quota = await consumeQuota(identity);
     return NextResponse.json({ ...response, quota });
   } catch (error) {
-    if (error instanceof AuthVerificationUnavailableError) {
-      return NextResponse.json({ error: "Sign-in check is unavailable. Try again shortly." }, { status: 503 });
-    }
     if (error instanceof ProviderError) {
       const notConfigured = error.status === 503;
       return NextResponse.json(

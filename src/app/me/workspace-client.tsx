@@ -1,27 +1,27 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useTheme } from "next-themes";
-import { deleteUser } from "firebase/auth";
-import { ArrowRight, Clock, Copy, Download, LogOut, Star, Trash2, Workflow } from "lucide-react";
+import { Clock, Copy, Download, Star, Trash2, Upload, Workflow } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { useAuth } from "@/lib/auth";
-import { getFirebaseAuth } from "@/lib/firebase";
 import { useAiQuota } from "@/lib/ai/use-ai-quota";
-import { useShell } from "@/components/shell/shell-store";
 import { SpaceGlyph } from "@/components/shell/space-glyph";
-import { readSavedWorkflows, removeSavedWorkflow, type SavedWorkflow } from "@/flows/storage";
+import { readSavedWorkflows, removeSavedWorkflow, saveWorkflow, type SavedWorkflow } from "@/flows/storage";
+import type { Workflow as WorkflowDef } from "@/flows/model";
 import {
+  BACKUP_REMINDER_AT,
   clearAllHistory,
-  deleteAccountData,
+  clearEverything,
   deleteItem,
-  exportAccountData,
+  exportBackup,
+  importData,
+  lastBackupAt,
   listHistory,
   listItems,
+  readBackupFile,
   useWorkspace,
   type HistoryEntry,
   type Prefs,
@@ -33,12 +33,12 @@ import { cn } from "@/lib/utils";
 
 type Space = { id: SpaceId; name: string; color: string };
 const TABS = [
-  { id: "overview", label: "Overview" },
   { id: "favorites", label: "Favorites" },
+  { id: "history", label: "History" },
   { id: "flows", label: "Flows" },
   { id: "saved", label: "Saved" },
-  { id: "history", label: "History" },
   { id: "settings", label: "Settings" },
+  { id: "backup", label: "Backup" },
 ] as const;
 type TabId = (typeof TABS)[number]["id"];
 
@@ -47,7 +47,7 @@ const when = (t: number) => {
   if (d < 60) return "just now";
   if (d < 3600) return `${Math.floor(d / 60)} min ago`;
   if (d < 86400) return `${Math.floor(d / 3600)} h ago`;
-  return new Date(t).toLocaleDateString("en-US", { month: "short", day: "numeric" });
+  return new Date(t).toLocaleDateString("en-US", { month: "short", day: "numeric", year: d > 300 * 86400 ? "numeric" : undefined });
 };
 
 function ToolRow({ tool, space, meta, action }: { tool: ToolIndexEntry; space?: Space; meta?: string; action?: React.ReactNode }) {
@@ -75,98 +75,87 @@ function Empty({ title, body, cta }: { title: string; body: string; cta?: React.
   );
 }
 
-const subscribeNoop = () => () => {};
+function download(blob: Blob, name: string) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
 
 export function WorkspaceClient({ tools, spaces }: { tools: ToolIndexEntry[]; spaces: Space[] }) {
   const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
-  const tab: TabId = (TABS.find((t) => t.id === params.get("tab"))?.id ?? "overview") as TabId;
-  const { user, loading, logOut } = useAuth();
-  const setSignIn = useShell((s) => s.setSignIn);
-  const { uid, ready, error, favorites, toggleFavorite, doc: userDoc, setPrefs } = useWorkspace();
+  const tab: TabId = (TABS.find((t) => t.id === params.get("tab"))?.id ?? "favorites") as TabId;
+  const { ready, error, favorites, prefs, toggleFavorite, setPrefs } = useWorkspace();
   const { quota } = useAiQuota();
   const { setTheme } = useTheme();
-  const hydrated = useSyncExternalStore(subscribeNoop, () => true, () => false);
 
   const byId = useMemo(() => new Map(tools.map((t) => [t.id, t])), [tools]);
   const spaceOf = useCallback((t: ToolIndexEntry) => spaces.find((s) => s.id === t.space), [spaces]);
-  const signedIn = !!user && !user.isAnonymous;
 
   const [history, setHistory] = useState<HistoryEntry[] | null>(null);
   const [items, setItems] = useState<SavedItem[] | null>(null);
   const [flows, setFlows] = useState<SavedWorkflow[]>([]);
+  const [backupAt, setBackupAt] = useState<number | undefined>();
+  // Backup older than 30 days (or none); computed when loaded, not during render.
+  const [backupStale, setBackupStale] = useState(false);
   const [listError, setListError] = useState("");
   const [openItem, setOpenItem] = useState<string | null>(null);
-  const [confirmDelete, setConfirmDelete] = useState("");
-  const [deleting, setDeleting] = useState(false);
+  const [confirmClear, setConfirmClear] = useState(false);
+  const restoreInput = useRef<HTMLInputElement>(null);
+
+  const reload = useCallback(() => {
+    listHistory(300).then(setHistory).catch((e: Error) => setListError(e.message));
+    listItems().then(setItems).catch((e: Error) => setListError(e.message));
+    lastBackupAt().then((t) => {
+      setBackupAt(t);
+      setBackupStale(!t || Date.now() - t > 30 * 86400_000);
+    });
+    try {
+      setFlows(readSavedWorkflows());
+    } catch {
+      setFlows([]);
+    }
+  }, []);
 
   useEffect(() => {
-    if (!ready) return;
-    let active = true;
-    listHistory(uid)
-      .then((h) => active && setHistory(h))
-      .catch((e: Error) => active && setListError(e.message));
-    if (uid) {
-      listItems(uid)
-        .then((i) => active && setItems(i))
-        .catch((e: Error) => active && setListError(e.message));
-    }
-    // Saved Flows live in this browser's storage (read after hydration).
-    queueMicrotask(() => {
-      if (!active) return;
-      try {
-        setFlows(readSavedWorkflows());
-      } catch {
-        setFlows([]);
-      }
-    });
-    return () => {
-      active = false;
-    };
-  }, [ready, uid]);
+    if (ready) queueMicrotask(reload);
+  }, [ready, reload]);
 
-  const go = (id: TabId) => router.replace(`${pathname}${id === "overview" ? "" : `?tab=${id}`}`, { scroll: false });
+  const go = (id: TabId) => router.replace(`${pathname}${id === "favorites" ? "" : `?tab=${id}`}`, { scroll: false });
 
-  const recent = useMemo(() => {
-    const seen = new Set<string>();
-    return (history ?? []).filter((h) => !seen.has(h.toolId) && seen.add(h.toolId) && byId.has(h.toolId)).slice(0, 6);
-  }, [history, byId]);
-
-  const exportData = async () => {
-    if (!uid) return;
+  const backup = async () => {
     try {
-      const blob = await exportAccountData(uid);
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = `mytoolsbox-data-${new Date().toISOString().slice(0, 10)}.json`;
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+      download(await exportBackup(flows), `mytoolsbox-backup-${new Date().toISOString().slice(0, 10)}.mytoolsbox.json`);
+      setBackupAt(Date.now());
+      setBackupStale(false);
+      toast.success("Backup downloaded. Restore it in any browser from this page.");
     } catch (e) {
-      toast.error(e instanceof Error ? e.message : "Export failed. Try again.");
+      toast.error(e instanceof Error ? e.message : "Backup failed. Try again.");
     }
   };
 
-  const deleteAccount = async () => {
-    const auth = getFirebaseAuth();
-    const current = auth?.currentUser;
-    if (!uid || !current) return;
-    // Firebase only lets a recent sign-in delete an account. Check first, before removing any data.
-    const lastSignIn = Date.parse(current.metadata.lastSignInTime ?? "");
-    if (!lastSignIn || Date.now() - lastSignIn > 5 * 60 * 1000) {
-      toast.error("For your security, sign out and sign in again, then delete your account within 5 minutes.");
-      return;
-    }
-    setDeleting(true);
+  const restore = async (file: File) => {
     try {
-      await deleteAccountData(uid);
-      await deleteUser(current);
-      toast.success("Your account and data were deleted.");
-      router.replace("/");
+      const data = await readBackupFile(file);
+      const r = await importData(data);
+      let addedFlows = 0;
+      for (const f of (data.flows ?? []) as SavedWorkflow[]) {
+        try {
+          if (f?.workflow) {
+            saveWorkflow(f.workflow as WorkflowDef);
+            addedFlows++;
+          }
+        } catch {
+          // Skip a Flow that doesn't validate; the rest still restore.
+        }
+      }
+      reload();
+      toast.success("Backup restored", { description: `${r.favorites} favorites, ${r.history} history entries, ${r.items} saved items and ${addedFlows} Flows added.` });
     } catch (e) {
-      toast.error(e instanceof Error ? e.message : "Couldn't delete the account. Try again.");
-    } finally {
-      setDeleting(false);
+      toast.error(e instanceof Error ? e.message : "Couldn't restore that file.");
     }
   };
 
@@ -180,29 +169,32 @@ export function WorkspaceClient({ tools, spaces }: { tools: ToolIndexEntry[]; sp
   };
 
   const favTools = favorites.map((id) => byId.get(id)).filter((t): t is ToolIndexEntry => !!t);
+  const itemCount = items?.length ?? 0;
+  const needsBackup = itemCount >= BACKUP_REMINDER_AT && backupStale;
 
   return (
     <div className="mx-auto max-w-[1000px] px-4 py-8 md:px-6">
-      <header className="flex flex-wrap items-center justify-between gap-4">
-        <div className="min-w-0">
-          <h1 className="text-[28px] leading-tight font-bold md:text-[32px]">Your workspace</h1>
-          <p className="mt-1 text-sm text-muted-foreground">
-            {loading || !hydrated ? " " : signedIn ? `Signed in as ${user?.email ?? user?.displayName ?? "you"}` : "Saved in this browser. Sign in to keep it across devices."}
-          </p>
-        </div>
-        {hydrated && !loading && !signedIn && <Button onClick={() => setSignIn(true)}>Sign in</Button>}
+      <header>
+        <h1 className="text-[28px] leading-tight font-bold md:text-[32px]">Your stuff</h1>
+        <p className="mt-1 text-sm text-muted-foreground">Saved in this browser on this device. Export a backup to move it.</p>
       </header>
 
-      <nav aria-label="Workspace sections" className="mt-6 flex gap-1 overflow-x-auto border-b [scrollbar-width:none]">
+      {needsBackup && (
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border bg-card px-4 py-3">
+          <p className="text-sm">You have {itemCount} saved items. Back them up so clearing your browser doesn&apos;t lose them.</p>
+          <Button size="sm" onClick={backup}>
+            <Download className="size-4" /> Back up now
+          </Button>
+        </div>
+      )}
+
+      <nav aria-label="Your stuff sections" className="mt-6 flex gap-1 overflow-x-auto border-b [scrollbar-width:none]">
         {TABS.map((t) => (
           <button
             key={t.id}
             type="button"
             onClick={() => go(t.id)}
             aria-current={tab === t.id ? "page" : undefined}
-            ref={(el) => {
-              if (el && tab === t.id) el.scrollIntoView({ block: "nearest", inline: "nearest" });
-            }}
             className={cn(
               "-mb-px shrink-0 border-b-2 px-3 py-2.5 text-sm font-medium transition-colors",
               tab === t.id ? "border-foreground text-foreground" : "border-transparent text-muted-foreground hover:text-foreground",
@@ -216,55 +208,6 @@ export function WorkspaceClient({ tools, spaces }: { tools: ToolIndexEntry[]; sp
       {(error || listError) && <p className="mt-4 rounded-lg border border-destructive/30 bg-destructive/5 px-4 py-3 text-sm text-destructive">{error || listError}</p>}
 
       <div className="mt-6">
-        {tab === "overview" && (
-          <div className="space-y-8">
-            <section>
-              <h2 className="mb-3 font-sans text-sm font-semibold text-muted-foreground">Jump back in</h2>
-              {history === null ? (
-                <div className="h-24 animate-pulse rounded-xl bg-muted" />
-              ) : recent.length ? (
-                <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-                  {recent.map((h) => {
-                    const t = byId.get(h.toolId)!;
-                    const s = spaceOf(t);
-                    return (
-                      <Link key={h.toolId} href={t.url} className="flex items-center gap-3 rounded-xl border bg-card p-3 transition-colors hover:border-foreground/20">
-                        <span className="flex size-9 shrink-0 items-center justify-center rounded-lg" style={{ color: s?.color, background: `color-mix(in srgb, ${s?.color} 14%, transparent)` }}>
-                          {s && <SpaceGlyph space={s.id} className="size-4" />}
-                        </span>
-                        <span className="min-w-0">
-                          <span className="block truncate text-sm font-medium">{t.name}</span>
-                          <span className="block text-xs text-muted-foreground">{when(h.at)}</span>
-                        </span>
-                      </Link>
-                    );
-                  })}
-                </div>
-              ) : (
-                <Empty title="Nothing here yet" body="Tools you open will show up here, so you can pick up where you left off." cta={<Link href="/" className="text-sm font-medium underline underline-offset-4">Find a tool</Link>} />
-              )}
-            </section>
-            <section className="grid gap-3 sm:grid-cols-3">
-              {[
-                { label: "Favorites", value: favorites.length, tab: "favorites" as TabId },
-                { label: "Saved Flows", value: flows.length, tab: "flows" as TabId },
-                { label: "AI requests left today", value: quota ? `${quota.remaining} of ${quota.limit}` : "—", tab: null },
-              ].map((s) => (
-                <button
-                  key={s.label}
-                  type="button"
-                  disabled={!s.tab}
-                  onClick={() => s.tab && go(s.tab)}
-                  className="rounded-xl border bg-card p-4 text-left transition-colors enabled:hover:border-foreground/20"
-                >
-                  <span className="tabular block font-heading text-2xl font-semibold">{s.value}</span>
-                  <span className="text-sm text-muted-foreground">{s.label}</span>
-                </button>
-              ))}
-            </section>
-          </div>
-        )}
-
         {tab === "favorites" &&
           (favTools.length ? (
             <ul className="divide-y rounded-xl border bg-card">
@@ -282,8 +225,33 @@ export function WorkspaceClient({ tools, spaces }: { tools: ToolIndexEntry[]; sp
               ))}
             </ul>
           ) : (
-            <Empty title="No favorites yet" body="Tap the star on any tool to keep it here." />
+            <Empty title="No favorites yet" body="Tap the star on any tool to keep it here." cta={<Link href="/" className="text-sm font-medium underline underline-offset-4">Find a tool</Link>} />
           ))}
+
+        {tab === "history" && (
+          <div>
+            {history === null ? (
+              <div className="h-24 animate-pulse rounded-xl bg-muted" />
+            ) : history.length ? (
+              <>
+                <div className="mb-3 flex items-center justify-between">
+                  <p className="text-sm text-muted-foreground">Tools you opened. File contents are never recorded.</p>
+                  <Button variant="ghost" size="sm" onClick={() => clearAllHistory().then(() => setHistory([]))}>
+                    <Trash2 className="size-4" /> Clear
+                  </Button>
+                </div>
+                <ul className="divide-y rounded-xl border bg-card">
+                  {history.flatMap((h) => {
+                    const t = byId.get(h.toolId);
+                    return t ? [<ToolRow key={h.id} tool={t} space={spaceOf(t)} meta={when(h.at)} action={<Clock className="size-4 text-muted-foreground" />} />] : [];
+                  })}
+                </ul>
+              </>
+            ) : (
+              <Empty title="No history yet" body="Tools you open are listed here. File contents are never recorded." />
+            )}
+          </div>
+        )}
 
         {tab === "flows" &&
           (flows.length ? (
@@ -311,9 +279,7 @@ export function WorkspaceClient({ tools, spaces }: { tools: ToolIndexEntry[]; sp
           ))}
 
         {tab === "saved" &&
-          (!signedIn ? (
-            <Empty title="Sign in to save results" body="Saved AI answers, notes and other results are kept in your account so you can open them on any device." cta={<Button onClick={() => setSignIn(true)}>Sign in</Button>} />
-          ) : items === null ? (
+          (items === null ? (
             <div className="h-24 animate-pulse rounded-xl bg-muted" />
           ) : items.length ? (
             <ul className="divide-y rounded-xl border bg-card">
@@ -337,12 +303,7 @@ export function WorkspaceClient({ tools, spaces }: { tools: ToolIndexEntry[]; sp
                           <Copy className="size-4" />
                         </Button>
                       )}
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        aria-label={`Delete ${it.title}`}
-                        onClick={() => uid && deleteItem(uid, it.id).then(() => setItems((prev) => prev?.filter((x) => x.id !== it.id) ?? null))}
-                      >
+                      <Button variant="ghost" size="icon" aria-label={`Delete ${it.title}`} onClick={() => deleteItem(it.id).then(() => setItems((prev) => prev?.filter((x) => x.id !== it.id) ?? null))}>
                         <Trash2 className="size-4" />
                       </Button>
                     </div>
@@ -352,115 +313,94 @@ export function WorkspaceClient({ tools, spaces }: { tools: ToolIndexEntry[]; sp
               })}
             </ul>
           ) : (
-            <Empty title="Nothing saved yet" body="Results you save from AI apps and tools will appear here." />
+            <Empty title="Nothing saved yet" body="Results you save from AI apps, calculators and editors appear here." />
           ))}
 
-        {tab === "history" && (
-          <div>
-            {history === null ? (
-              <div className="h-24 animate-pulse rounded-xl bg-muted" />
-            ) : history.length ? (
-              <>
-                <div className="mb-3 flex items-center justify-between">
-                  <p className="text-sm text-muted-foreground">Tools you opened. File contents are never recorded.</p>
-                  <Button variant="ghost" size="sm" onClick={() => clearAllHistory(uid).then(() => setHistory([]))}>
-                    <Trash2 className="size-4" /> Clear
-                  </Button>
-                </div>
-                <ul className="divide-y rounded-xl border bg-card">
-                  {history.flatMap((h) => {
-                    const t = byId.get(h.toolId);
-                    return t ? [<ToolRow key={h.id} tool={t} space={spaceOf(t)} meta={when(h.at)} action={<Clock className="size-4 text-muted-foreground" />} />] : [];
-                  })}
-                </ul>
-              </>
-            ) : (
-              <Empty title="No history yet" body="Tools you open are listed here. File contents are never recorded." />
-            )}
+        {tab === "settings" && (
+          <div className="space-y-6">
+            <section className="divide-y rounded-xl border bg-card">
+              <h2 className="px-4 py-3 font-sans text-sm font-semibold">Preferences</h2>
+              {(
+                [
+                  { key: "theme", label: "Theme", options: [["system", "Match device"], ["light", "Light"], ["dark", "Dark"]] },
+                  { key: "units", label: "Units", options: [["metric", "Metric"], ["imperial", "Imperial"]] },
+                  { key: "aiTone", label: "AI answers", options: [["simple", "Simple"], ["standard", "Standard"], ["detailed", "Detailed"]] },
+                  { key: "defaultSpace", label: "Start page", options: [["", "Home"], ...spaces.map((s) => [s.id, s.name])] },
+                ] as { key: keyof Prefs; label: string; options: string[][] }[]
+              ).map((row) => (
+                <label key={row.key} className="flex items-center justify-between gap-4 px-4 py-3 text-sm">
+                  <span>{row.label}</span>
+                  <select value={prefs[row.key]} onChange={(e) => updatePrefs({ [row.key]: e.target.value } as Partial<Prefs>)} className="h-9 rounded-md border bg-background px-2 text-sm">
+                    {row.options.map(([v, l]) => (
+                      <option key={v} value={v}>
+                        {l}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              ))}
+            </section>
+            <section className="rounded-xl border bg-card p-4">
+              <h2 className="font-sans text-sm font-semibold">AI allowance</h2>
+              <p className="mt-1 text-sm text-muted-foreground">
+                {quota ? `${quota.remaining} of ${quota.limit} AI requests left today on this device.` : "Checking today's AI allowance…"} It resets at midnight UTC. Every other tool is unlimited.
+              </p>
+            </section>
           </div>
         )}
 
-        {tab === "settings" && (
-          <div className="space-y-8">
-            {signedIn && userDoc ? (
-              <section className="divide-y rounded-xl border bg-card">
-                <h2 className="px-4 py-3 font-sans text-sm font-semibold">Preferences</h2>
-                {(
-                  [
-                    { key: "theme", label: "Theme", options: [["system", "Match device"], ["light", "Light"], ["dark", "Dark"]] },
-                    { key: "units", label: "Units", options: [["metric", "Metric"], ["imperial", "Imperial"]] },
-                    { key: "aiTone", label: "AI answers", options: [["simple", "Simple"], ["standard", "Standard"], ["detailed", "Detailed"]] },
-                    { key: "defaultSpace", label: "Start page", options: [["", "Home"], ...spaces.map((s) => [s.id, s.name])] },
-                  ] as { key: keyof Prefs; label: string; options: string[][] }[]
-                ).map((row) => (
-                  <label key={row.key} className="flex items-center justify-between gap-4 px-4 py-3 text-sm">
-                    <span>{row.label}</span>
-                    <select
-                      value={userDoc.prefs[row.key]}
-                      onChange={(e) => updatePrefs({ [row.key]: e.target.value } as Partial<Prefs>)}
-                      className="h-9 rounded-md border bg-background px-2 text-sm"
-                    >
-                      {row.options.map(([v, l]) => (
-                        <option key={v} value={v}>
-                          {l}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
-                ))}
-              </section>
-            ) : (
-              <Empty title="Sign in to save settings" body="Preferences, favorites and saved results follow you across devices when you're signed in." cta={<Button onClick={() => setSignIn(true)}>Sign in</Button>} />
-            )}
-
-            {signedIn && (
-              <>
-                <section className="rounded-xl border bg-card p-4">
-                  <h2 className="font-sans text-sm font-semibold">Your data</h2>
-                  <p className="mt-1 text-sm text-muted-foreground">Download everything stored in your account as a JSON file. Files you process are never stored.</p>
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    <Button variant="outline" onClick={exportData}>
-                      <Download className="size-4" /> Export my data
-                    </Button>
-                    <Button variant="outline" onClick={() => logOut().then(() => router.replace("/"))}>
-                      <LogOut className="size-4" /> Sign out
-                    </Button>
-                  </div>
-                </section>
-
-                <section className="rounded-xl border border-destructive/30 p-4">
-                  <h2 className="font-sans text-sm font-semibold text-destructive">Delete account</h2>
-                  <p className="mt-1 text-sm text-muted-foreground">
-                    Permanently deletes your favorites, history, saved results, settings and sign-in. This can&apos;t be undone. Type DELETE to confirm.
-                  </p>
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    <Input value={confirmDelete} onChange={(e) => setConfirmDelete(e.target.value)} placeholder="DELETE" className="w-40" aria-label="Type DELETE to confirm" />
-                    <Button variant="destructive" disabled={confirmDelete !== "DELETE" || deleting} onClick={deleteAccount}>
-                      {deleting ? "Deleting…" : "Delete my account"}
-                    </Button>
-                  </div>
-                </section>
-              </>
-            )}
+        {tab === "backup" && (
+          <div className="space-y-6">
+            <section className="rounded-xl border bg-card p-4">
+              <h2 className="font-sans text-sm font-semibold">Back up</h2>
+              <p className="mt-1 text-sm text-muted-foreground">
+                Download your favorites, history, saved items, Flows and settings as one file. Files in the Tray aren&apos;t included.
+                {backupAt ? ` Last backup: ${when(backupAt)}.` : ""}
+              </p>
+              <Button className="mt-3" onClick={backup}>
+                <Download className="size-4" /> Download backup
+              </Button>
+            </section>
+            <section className="rounded-xl border bg-card p-4">
+              <h2 className="font-sans text-sm font-semibold">Restore</h2>
+              <p className="mt-1 text-sm text-muted-foreground">Open a .mytoolsbox.json backup to add it to this browser. Nothing here is removed; newer copies of saved items win.</p>
+              <input ref={restoreInput} type="file" accept=".json,application/json" className="sr-only" tabIndex={-1} onChange={(e) => (e.target.files?.[0] && restore(e.target.files[0]), (e.target.value = ""))} />
+              <Button variant="outline" className="mt-3" onClick={() => restoreInput.current?.click()}>
+                <Upload className="size-4" /> Restore from file
+              </Button>
+            </section>
+            <section className="rounded-xl border border-destructive/30 p-4">
+              <h2 className="font-sans text-sm font-semibold text-destructive">Clear everything</h2>
+              <p className="mt-1 text-sm text-muted-foreground">Removes favorites, history, saved items and settings from this browser. This can&apos;t be undone unless you have a backup.</p>
+              {confirmClear ? (
+                <div className="mt-3 flex flex-wrap gap-2">
+                  <Button
+                    variant="destructive"
+                    onClick={() =>
+                      clearEverything()
+                        .then(() => {
+                          setConfirmClear(false);
+                          reload();
+                          toast.success("Cleared from this browser.");
+                        })
+                        .catch(() => toast.error("Couldn't clear. Try again."))
+                    }
+                  >
+                    Yes, clear everything
+                  </Button>
+                  <Button variant="ghost" onClick={() => setConfirmClear(false)}>
+                    Cancel
+                  </Button>
+                </div>
+              ) : (
+                <Button variant="outline" className="mt-3" onClick={() => setConfirmClear(true)}>
+                  <Trash2 className="size-4" /> Clear everything
+                </Button>
+              )}
+            </section>
           </div>
         )}
       </div>
-
-      {tab === "overview" && favTools.length > 0 && (
-        <section className="mt-8">
-          <div className="mb-3 flex items-center justify-between">
-            <h2 className="font-sans text-sm font-semibold text-muted-foreground">Favorites</h2>
-            <button type="button" onClick={() => go("favorites")} className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
-              All <ArrowRight className="size-3.5" />
-            </button>
-          </div>
-          <ul className="divide-y rounded-xl border bg-card">
-            {favTools.slice(0, 5).map((t) => (
-              <ToolRow key={t.id} tool={t} space={spaceOf(t)} />
-            ))}
-          </ul>
-        </section>
-      )}
     </div>
   );
 }

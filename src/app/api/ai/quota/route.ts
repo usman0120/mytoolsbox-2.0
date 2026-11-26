@@ -8,5 +8,5 @@ export const runtime = "nodejs";
 export async function GET(request: NextRequest) {
   const identity = await resolveIdentity(request).catch(() => null);
   if (!identity) return NextResponse.json({ error: "Unavailable" }, { status: 503 });
-  return NextResponse.json({ ...(await getQuota(identity)), signedIn: identity.signedIn });
+  return NextResponse.json(await getQuota(identity));
 }

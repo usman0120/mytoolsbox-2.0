@@ -215,3 +215,5 @@
 /tools?category=video
 /tools?category=writing
 /workflows
+/ai/chat
+/access-denied

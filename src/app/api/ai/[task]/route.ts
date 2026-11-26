@@ -6,7 +6,6 @@ import { checkQuota, consumeQuota, getQuota } from "@/server/quota";
 import { clientIp, resolveIdentity } from "@/server/ai-identity";
 import { counterStore } from "@/server/providers/ratelimit";
 import { TURNSTILE_AFTER, turnstileEnabled, verifyTurnstile } from "@/server/turnstile";
-import { FEATURES } from "@/config/features";
 import { parseModelJson } from "@/lib/ai/parse-json";
 
 export const runtime = "nodejs";
@@ -58,10 +57,9 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
 
   try {
     const identity = await resolveIdentity(request);
-    if (!identity.signedIn && !FEATURES.anonymousAi) return json({ error: "Sign in to use AI.", code: "AUTH_REQUIRED" }, 401);
     const ip = clientIp(request);
 
-    if (!identity.signedIn && turnstileEnabled()) {
+    if (turnstileEnabled()) {
       const used = (await getQuota(identity)).used;
       const token = typeof body?.turnstileToken === "string" ? body.turnstileToken : null;
       if (used >= TURNSTILE_AFTER && !(await verifyTurnstile(token, ip))) {

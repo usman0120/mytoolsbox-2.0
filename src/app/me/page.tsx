@@ -5,8 +5,8 @@ import { SPACES } from "@/spaces";
 import { WorkspaceClient } from "./workspace-client";
 
 export const metadata: Metadata = {
-  title: "Your workspace",
-  description: "Favorites, history, saved results and settings.",
+  title: "Your stuff",
+  description: "Favorites, history, saved Flows and results, kept in this browser.",
   robots: { index: false, follow: false },
 };
 

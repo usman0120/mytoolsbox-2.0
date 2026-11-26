@@ -62,8 +62,7 @@ const manifest: ToolManifest = {
   "related": [
     "calc.percentage-calculator",
     "calc.unit-converter",
-    "ai.math-solver",
-    "ai.chat"
+    "ai.math-solver"
   ],
   "legacySlugs": [
     "farmer-ai"

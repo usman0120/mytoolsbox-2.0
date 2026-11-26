@@ -2,21 +2,19 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Home, Inbox, LayoutGrid, Search, UserRound } from "lucide-react";
+import { FolderHeart, Home, Inbox, LayoutGrid, Search } from "lucide-react";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
-import { useAuth } from "@/lib/auth";
 import { SPACES } from "@/spaces";
 import { cn } from "@/lib/utils";
 import { SpaceChip } from "./space-glyph";
 import { useShell } from "./shell-store";
 import { spaceHref } from "./space-links";
 
-/** Mobile bottom navigation (blueprint UX rule 7): Home, Spaces, Ask, Tray, Me. */
+/** Mobile bottom navigation (blueprint UX rule 7): Home, Spaces, Ask, Tray, Your stuff. */
 export function BottomNav() {
   const pathname = usePathname();
   const router = useRouter();
-  const { user } = useAuth();
-  const { setAsk, setTray, spacesOpen, setSpaces, setSignIn } = useShell();
+  const { setAsk, setTray, spacesOpen, setSpaces } = useShell();
 
   const item = "flex min-w-0 flex-1 flex-col items-center justify-center gap-1 text-[11px] font-medium text-muted-foreground transition-colors active:text-foreground";
 
@@ -50,8 +48,8 @@ export function BottomNav() {
             className={cn(item, pathname.startsWith("/me") && "text-foreground")}
             onClick={() => router.push("/me")}
           >
-            <UserRound className="size-5" />
-            Me
+            <FolderHeart className="size-5" />
+            Stuff
           </button>
         </div>
       </nav>

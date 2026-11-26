@@ -18,7 +18,7 @@ describe("toManifestId", () => {
   it("builds paths from ids", () => expect(idToPath("calc.bmi-calculator")).toBe("/calc/bmi-calculator"));
 });
 
-describe("old account pages redirect to the Workspace", () => {
+describe("old account pages redirect to Your stuff", () => {
   const go = (path: string) => proxy(new NextRequest(`https://www.mytoolsbox.me${path}`));
   it.each([
     ["/settings", "/me?tab=settings"],

@@ -9,8 +9,6 @@ import { join } from "node:path";
 import { FOOTER_TOOL_SECTIONS, FOOTER_PLATFORM_SECTIONS } from "@/lib/navigation/footer-directory";
 import { SPACES } from "@/spaces";
 import { manifestsInSpace } from "@/tools/registry";
-import { getAuthErrorMessage } from "@/lib/auth/auth-errors";
-import { safeReturnPath } from "@/lib/auth/auth-navigation";
 
 describe("footer directory", () => {
   it("links to every Space", () => {
@@ -19,7 +17,7 @@ describe("footer directory", () => {
   });
   it("lists the main AI Studio apps", () => {
     const links = new Set(FOOTER_PLATFORM_SECTIONS.flatMap((section) => section.links.map((link) => link.href)));
-    for (const id of ["math-solver", "farm-advisor", "chat", "project-ideas"]) expect(links.has(`/ai/${id}`), id).toBe(true);
+    for (const id of ["math-solver", "farm-advisor", "project-ideas"]) expect(links.has(`/ai/${id}`), id).toBe(true);
     expect(manifestsInSpace("ai").length).toBeGreaterThan(5);
     void appPath;
   });
@@ -34,21 +32,5 @@ describe("footer directory", () => {
         expect(existsSync(join(process.cwd(), "src/app", path, "page.tsx")), href).toBe(true);
       }
     }
-  });
-});
-
-describe("auth feedback", () => {
-  it("accepts local return URLs and rejects external and obfuscated redirects", () => {
-    expect(safeReturnPath("/settings?tab=history", "https://mytoolsbox.me")).toBe("/settings?tab=history");
-    for (const path of ["https://evil.example", "//evil.example", "/\\evil.example", "/\n/evil.example"]) {
-      expect(safeReturnPath(path, "https://mytoolsbox.me")).toBeNull();
-    }
-  });
-  it("reads Firebase error codes even when the error is not an Error object", () => {
-    expect(getAuthErrorMessage({ code: "auth/popup-blocked" })).toMatch(/blocked.*window/);
-    expect(getAuthErrorMessage({ code: "auth/network-request-failed" })).toMatch(/connection/i);
-  });
-  it("does not leak raw server errors", () => {
-    expect(getAuthErrorMessage(new Error("secret token and internal data"))).not.toContain("secret");
   });
 });

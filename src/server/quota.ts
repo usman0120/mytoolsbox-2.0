@@ -3,9 +3,9 @@ import { AI_LIMITS } from "@/config/limits";
 import { counterStore, sharedCounters } from "@/server/providers/ratelimit";
 
 export interface QuotaIdentity {
-  /** Firebase uid for signed-in users, otherwise `anon:{deviceId|ip}`. */
-  key: string;
-  signedIn: boolean;
+  /** `dev:{deviceId}`, or `ip:{ip}` when the browser sent no device ID. */
+  device: string;
+  ip: string;
 }
 
 export interface QuotaState {
@@ -16,22 +16,20 @@ export interface QuotaState {
 
 const DAY = 60 * 60 * 24;
 const today = () => new Date().toISOString().slice(0, 10).replace(/-/g, "");
+const dayKey = (id: string) => `ai:day:${today()}:${id}`;
 
-export function dailyLimit(identity: QuotaIdentity): number {
-  return identity.signedIn ? AI_LIMITS.signedInDaily : AI_LIMITS.anonymousDaily;
-}
-
+/** Remaining allowance: the device's daily units, capped by what's left on the shared network. */
 export async function getQuota(identity: QuotaIdentity): Promise<QuotaState> {
-  const used = await counterStore.get(`ai:day:${today()}:${identity.key}`);
-  const limit = dailyLimit(identity);
-  return { used, limit, remaining: Math.max(0, limit - used) };
+  const [byDevice, byIp] = await Promise.all([counterStore.get(dayKey(identity.device)), counterStore.get(dayKey(`ipday:${identity.ip}`))]);
+  const remaining = Math.max(0, Math.min(AI_LIMITS.deviceDaily - byDevice, AI_LIMITS.ipDaily - byIp));
+  return { used: byDevice, limit: AI_LIMITS.deviceDaily, remaining };
 }
 
 export type QuotaCheck =
   | { ok: true; quota: QuotaState }
   | { ok: false; status: 429 | 503; code: string; message: string; retryAfter?: number; quota?: QuotaState };
 
-/** Checks the per-minute rate limit, the user's daily allowance and the global cap. */
+/** Checks the per-minute limits, the device and network daily allowances, and the global cap. */
 export async function checkQuota(identity: QuotaIdentity, ip: string, cost = 1): Promise<QuotaCheck> {
   // On Vercel each serverless instance has its own memory, so in-memory limits would not hold.
   // Production refuses AI until a shared store (Upstash) is configured; all other tools are unaffected.
@@ -39,11 +37,11 @@ export async function checkQuota(identity: QuotaIdentity, ip: string, cost = 1):
     return { ok: false, status: 503, code: "AI_UNAVAILABLE", message: "AI is temporarily unavailable. All other tools work as usual." };
   }
   const minute = Math.floor(Date.now() / 60_000);
-  const [byId, byIp] = await Promise.all([
-    counterStore.incr(`ai:min:${minute}:${identity.key}`, 70),
+  const [byDevice, byIp] = await Promise.all([
+    counterStore.incr(`ai:min:${minute}:${identity.device}`, 70),
     counterStore.incr(`ai:min:${minute}:ip:${ip}`, 70),
   ]);
-  if (byId > AI_LIMITS.perMinute || byIp > AI_LIMITS.perMinute * 3) {
+  if (byDevice > AI_LIMITS.perMinuteDevice || byIp > AI_LIMITS.perMinuteIp) {
     return { ok: false, status: 429, code: "RATE_LIMITED", message: "You're sending requests quickly. Wait a minute and try again.", retryAfter: 60 };
   }
 
@@ -53,9 +51,7 @@ export async function checkQuota(identity: QuotaIdentity, ip: string, cost = 1):
       ok: false,
       status: 429,
       code: "DAILY_LIMIT",
-      message: identity.signedIn
-        ? `You've used today's ${quota.limit} free AI requests. They reset at midnight UTC.`
-        : `You've used today's ${quota.limit} free AI requests. Sign in for ${AI_LIMITS.signedInDaily} a day.`,
+      message: `You've used today's free AI allowance. It resets at midnight UTC; every other tool keeps working.`,
       quota,
     };
   }
@@ -67,13 +63,12 @@ export async function checkQuota(identity: QuotaIdentity, ip: string, cost = 1):
   return { ok: true, quota };
 }
 
-/** Records usage after a successful AI response. */
+/** Records usage after a successful AI response (device, network and global counters). */
 export async function consumeQuota(identity: QuotaIdentity, cost = 1): Promise<QuotaState> {
-  const day = today();
-  const [used] = await Promise.all([
-    counterStore.incr(`ai:day:${day}:${identity.key}`, DAY + 3600, cost),
-    counterStore.incr(`ai:global:${day}`, DAY + 3600, cost),
+  await Promise.all([
+    counterStore.incr(dayKey(identity.device), DAY + 3600, cost),
+    counterStore.incr(dayKey(`ipday:${identity.ip}`), DAY + 3600, cost),
+    counterStore.incr(`ai:global:${today()}`, DAY + 3600, cost),
   ]);
-  const limit = dailyLimit(identity);
-  return { used, limit, remaining: Math.max(0, limit - used) };
+  return getQuota(identity);
 }

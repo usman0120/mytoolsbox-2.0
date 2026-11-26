@@ -1,16 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
-import { useSearchParams } from "next/navigation";
-import { ChevronDown, Inbox, Search } from "lucide-react";
+import { ChevronDown, FolderHeart, Inbox, Search } from "lucide-react";
 import { BrandLogo } from "@/components/common/brand-logo";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
-import { UserMenu } from "@/components/auth/user-menu";
-import { useAuth } from "@/lib/auth";
 import { SITE_CONFIG } from "@/config/site";
 import { SPACES } from "@/spaces";
 import { cn } from "@/lib/utils";
@@ -18,7 +14,6 @@ import { SpaceChip } from "./space-glyph";
 import { useShell } from "./shell-store";
 import { spaceHref } from "./space-links";
 
-const SignInDialog = dynamic(() => import("@/components/auth/signin-dialog").then((m) => m.SignInDialog));
 
 function SpacesMenu() {
   const [open, setOpen] = useState(false);
@@ -62,19 +57,9 @@ function SpacesMenu() {
 }
 
 export function SiteHeader() {
-  const params = useSearchParams();
-  const { user, loading } = useAuth();
   const setAsk = useShell((s) => s.setAsk);
   const setTray = useShell((s) => s.setTray);
-  const signInOpen = useShell((s) => s.signInOpen);
-  const setSignIn = useShell((s) => s.setSignIn);
   const [isMac, setIsMac] = useState(false);
-
-  // ?signin=true deep link (used by old protected-page redirects and emails)
-  const wantsSignIn = params.get("signin") === "true";
-  useEffect(() => {
-    if (wantsSignIn) setSignIn(true);
-  }, [wantsSignIn, setSignIn]);
 
   useEffect(() => {
     const id = requestAnimationFrame(() => setIsMac(/Mac|iPhone|iPad/.test(navigator.platform)));
@@ -114,21 +99,12 @@ export function SiteHeader() {
           <Button variant="ghost" size="icon" className="hidden md:inline-flex" aria-label="Open File Tray" onClick={() => setTray(true)}>
             <Inbox className="size-[18px]" />
           </Button>
+          <Link href="/me" aria-label="Your stuff" title="Your stuff" className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "hidden md:inline-flex")}>
+            <FolderHeart className="size-[18px]" />
+          </Link>
           <ThemeToggle />
-          <div className="hidden md:block">
-            {loading ? (
-              <div aria-label="Loading account" className="size-8 rounded-full bg-muted motion-safe:animate-pulse" />
-            ) : user ? (
-              <UserMenu />
-            ) : (
-              <Button size="sm" variant="outline" className="ml-1" onClick={() => setSignIn(true)}>
-                Sign in
-              </Button>
-            )}
-          </div>
         </div>
       </div>
-      {signInOpen && <SignInDialog open={signInOpen} onOpenChange={setSignIn} />}
     </header>
   );
 }

@@ -59,8 +59,7 @@ const manifest: ToolManifest = {
   "related": [
     "study.study-planner",
     "ai.math-solver",
-    "ai.research-assistant",
-    "ai.chat"
+    "ai.research-assistant"
   ],
   "legacySlugs": [
     "ai-notes-generator"

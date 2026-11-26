@@ -16,19 +16,19 @@ interface Entry {
 
 /** Returning visitors: recent tools and favorites, shown above everything else (blueprint S1). */
 export function JumpBackIn({ tools }: { tools: Entry[] }) {
-  const { ready, uid, favorites } = useWorkspace();
+  const { ready, favorites } = useWorkspace();
   const [recent, setRecent] = useState<string[]>([]);
 
   useEffect(() => {
     if (!ready) return;
     let active = true;
-    listHistory(uid, 20)
+    listHistory(20)
       .then((h) => active && setRecent([...new Set(h.map((e) => e.toolId))]))
       .catch(() => {});
     return () => {
       active = false;
     };
-  }, [ready, uid]);
+  }, [ready]);
 
   const byId = new Map(tools.map((t) => [t.id, t]));
   const items = [...new Set([...recent, ...favorites])].map((id) => byId.get(id)).filter((t): t is Entry => !!t).slice(0, 6);

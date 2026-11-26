@@ -69,8 +69,7 @@ const manifest: ToolManifest = {
   "related": [
     "ai.fitness-coach",
     "calc.budget-planner",
-    "work.habit-tracker",
-    "ai.chat"
+    "work.habit-tracker"
   ],
   "legacySlugs": [
     "nutrition-ai"

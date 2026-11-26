@@ -121,7 +121,6 @@ export const LEGACY_TOOL_PATHS: Record<string, string> = {
 
 /** Old /apps/{slug} URLs → their new Space path. */
 export const LEGACY_APP_PATHS: Record<string, string> = {
-  "ai-chat": "/ai/chat",
   "ai-diagram-generator": "/create/diagram",
   "ai-notes-generator": "/ai/notes-generator",
   "ai-planning": "/ai/planner",

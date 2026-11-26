@@ -40,8 +40,7 @@ export const FOOTER_PLATFORM_SECTIONS: FooterSection[] = [
     ["Math Solver", "math-solver"], ["Study Planner", "study-planner"], ["Research Assistant", "research-assistant"],
     ["Quiz Maker", "quiz-maker"], ["Farm Advisor", "farmer-ai"], ["Fitness AI", "fitness-ai"], ["Nutrition AI", "nutrition-ai"], ["Habit Tracker", "habit-tracker"],
   ].map(([name, slug]) => ({ name, href: appPath(slug) })) },
-  { title: "AI apps", href: appPath("ai-chat"), links: [
-    { name: "AI Chat", href: appPath("ai-chat") },
+  { title: "AI apps", href: "/ai", links: [
     { name: "AI Notes Generator", href: appPath("ai-notes-generator") }, { name: "AI Planning", href: appPath("ai-planning") },
     { name: "AI Diagram Generator", href: appPath("ai-diagram-generator") },
     { name: "AI Project Ideas", href: appPath("ai-project-ideas") },
@@ -58,7 +57,7 @@ export const FOOTER_PLATFORM_SECTIONS: FooterSection[] = [
     { name: "Compound interest explained", href: "/guides/the-math-of-compound-interest-wealth-guide" },
   ] },
   { title: "Your workspace", href: "/me", links: [
-    { name: "Account & settings", href: "/me?tab=settings" }, { name: "Saved favorites", href: "/me?tab=favorites" },
+    { name: "Your stuff", href: "/me" }, { name: "Saved favorites", href: "/me?tab=favorites" },
     { name: "Activity history", href: "/me?tab=history" }, { name: "Saved results", href: "/me?tab=saved" },
   ] },
   { title: "About & support", href: "/about", links: [

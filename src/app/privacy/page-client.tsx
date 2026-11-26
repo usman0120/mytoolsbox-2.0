@@ -1,16 +1,81 @@
 import Link from "next/link";
-import { ShieldCheck, GitBranch, Database, MessageSquare } from "lucide-react";
+import { BarChart3, Database, GitBranch, ShieldCheck, Sparkles } from "lucide-react";
 import { PageShell, ToolHeader } from "@/components/common/workload-layouts";
 
+const H2 = "mb-3 flex items-center gap-2 text-lg font-semibold text-foreground";
+
 export function PrivacyPageClient() {
-  return <PageShell className="max-w-3xl"><ToolHeader title="Privacy Policy" description="Understand what stays on your device and which features use online services." />
-    <p className="mb-8 text-xs text-muted-foreground">Last updated: October 28, 2026</p>
-    <div className="space-y-8 text-sm leading-7 text-muted-foreground">
-      <section><h2 className="mb-3 flex items-center gap-2 text-lg font-semibold text-foreground"><ShieldCheck className="size-5 text-primary" />Browser processing</h2><p>Browser-based tools process submitted content on your device. Not every feature is local: AI requests and account synchronization use online services. Check a feature’s processing information before submitting sensitive content.</p></section>
-      <section><h2 className="mb-3 flex items-center gap-2 text-lg font-semibold text-foreground"><GitBranch className="size-5 text-primary" />Workflows</h2><p>Workflow steps operate on local files and pass intermediate results directly between browser processors. Workflow file content is not uploaded to our servers. Input files and results are not intentionally saved between page reloads; browser storage and caching implementations may vary.</p><p className="mt-2">Saved workflow definitions—including names and configured options—are stored in this browser’s local storage. They are not synchronized to your account. Export definitions for backup, and remove saved definitions on shared devices when needed.</p></section>
-      <section><h2 className="mb-3 flex items-center gap-2 text-lg font-semibold text-foreground"><MessageSquare className="size-5 text-primary" />AI Chat</h2><p>AI Chat is an app. Requests are transmitted to configured AI providers for processing. Account-based conversation synchronization may store conversations. Do not submit confidential information without considering the provider’s policies.</p></section>
-      <section><h2 className="mb-3 flex items-center gap-2 text-lg font-semibold text-foreground"><Database className="size-5 text-primary" />Account and website data</h2><p>Authentication, favorites, history and supported account preferences use Firebase. Analytics may be enabled for website usage; workflow file content is not included in workflow analytics events. You can manage supported account settings in <Link href="/settings" className="text-primary underline">Settings</Link>.</p></section>
-      <section className="border-t pt-6"><h2 className="mb-3 text-lg font-semibold text-foreground">Questions and removal requests</h2><p>Contact us through <Link href="/contact" className="text-primary underline">Contact & Feedback</Link> for questions or permanent data-removal requests. Stored account inactivity/deletion-request flags do not automatically revoke sessions or erase accounts.</p></section>
-    </div>
-  </PageShell>;
+  return (
+    <PageShell className="max-w-3xl">
+      <ToolHeader title="Privacy Policy" description="What stays on your device, and the few features that use online services." />
+      <p className="mb-8 text-xs text-muted-foreground">Last updated: November 26, 2026</p>
+      <div className="space-y-8 text-sm leading-7 text-muted-foreground">
+        <section>
+          <h2 className={H2}>
+            <ShieldCheck className="size-5 text-primary" aria-hidden />
+            Files stay on your device
+          </h2>
+          <p>
+            File tools (PDF, image, video, audio and the rest) run in your browser using Web Workers and WebAssembly. Your files are
+            never uploaded to our servers.
+          </p>
+        </section>
+        <section>
+          <h2 className={H2}>
+            <Database className="size-5 text-primary" aria-hidden />
+            No accounts
+          </h2>
+          <p>
+            MyToolsBox has no sign-in and no user accounts. Favorites, history, preferences, saved items and saved Flows are kept in
+            this browser (IndexedDB and local storage) on this device only. We can&apos;t see or restore them. Use{" "}
+            <Link href="/me?tab=backup" className="text-primary underline">
+              Your stuff → Backup
+            </Link>{" "}
+            to export a file you can restore on another device, or to clear everything.
+          </p>
+        </section>
+        <section>
+          <h2 className={H2}>
+            <Sparkles className="size-5 text-primary" aria-hidden />
+            AI features
+          </h2>
+          <p>
+            AI tools send the text you submit to an AI provider to produce the answer. We don&apos;t store prompts or answers. To keep
+            the free allowance fair, we count requests per device and per network address in a short-lived rate-limit store; the
+            counters reset daily and are not linked to any identity. Don&apos;t submit confidential information.
+          </p>
+        </section>
+        <section>
+          <h2 className={H2}>
+            <GitBranch className="size-5 text-primary" aria-hidden />
+            Flows
+          </h2>
+          <p>
+            Flow steps process files on your device and pass results directly between steps. Input files and results are not kept
+            after you leave the page; Flow definitions are saved in this browser.
+          </p>
+        </section>
+        <section>
+          <h2 className={H2}>
+            <BarChart3 className="size-5 text-primary" aria-hidden />
+            Website analytics
+          </h2>
+          <p>
+            We may use privacy-friendly analytics to count page views and tool usage. Events never include file contents or the text
+            you type into tools.
+          </p>
+        </section>
+        <section className="border-t pt-6">
+          <h2 className="mb-3 text-lg font-semibold text-foreground">Questions</h2>
+          <p>
+            Reach us through the{" "}
+            <Link href="/contact" className="text-primary underline">
+              Contact
+            </Link>{" "}
+            page.
+          </p>
+        </section>
+      </div>
+    </PageShell>
+  );
 }

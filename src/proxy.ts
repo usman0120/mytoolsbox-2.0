@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { consolidatedPath } from "@/lib/catalog/consolidation";
 
-// Redirects only. Auth is enforced client-side and by Firestore rules; AI routes
+// Redirects only. There are no accounts; AI routes
 // rate-limit themselves (src/server/quota.ts). Static redirects live in src/config/redirects.ts.
 // Blog and resources became Guides; role hubs became Spaces (blueprint section 25).
 const HUBS: Record<string, string> = {
@@ -23,7 +23,7 @@ const CATEGORY_SPACES: Record<string, string> = {
   calculators: "/calc", academic: "/study", writing: "/work", productivity: "/work", design: "/create", ai: "/ai", misc: "/tools",
 };
 
-// Old account pages now live in the Workspace at /me.
+// Old account pages now point to "Your stuff" at /me.
 const ACCOUNT_PAGES: Record<string, string> = { "/settings": "settings", "/favorites": "favorites", "/history": "history", "/account": "settings", "/dashboard": "" };
 const SETTINGS_TABS: Record<string, string> = { account: "settings", favorites: "favorites", history: "history" };
 
@@ -61,5 +61,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/tools", "/blog", "/blog/:slug", "/resources", "/resources/:slug", "/hubs", "/hubs/:slug", "/apps", "/settings", "/favorites", "/history", "/account", "/dashboard", "/workflows", "/tools/:slug", "/apps/:slug", "/ai/compare", "/ai/personas", "/ai/prompts"],
+  matcher: ["/tools", "/blog", "/blog/:slug", "/resources", "/resources/:slug", "/hubs", "/hubs/:slug", "/apps", "/settings", "/favorites", "/history", "/account", "/dashboard", "/workflows", "/tools/:slug", "/apps/:slug", "/ai/compare", "/ai/personas", "/ai/prompts", "/ai/chat", "/access-denied"],
 };

@@ -183,7 +183,6 @@ const UI: Record<string, ComponentType<Record<string, unknown>>> = {
   "ai.writer": ui(() => import("./ai/writer/ui").then((m) => m.AITextGeneratorEngine)),
   "ai.fitness-coach": ui(() => import("./ai/fitness-coach/ui").then((m) => m.FitnessAIEngine)),
   "ai.nutrition-guide": ui(() => import("./ai/nutrition-guide/ui").then((m) => m.NutritionAIEngine)),
-  "ai.chat": ui(() => import("./ai/chat/ui").then((m) => m.AIChatEngine)),
 };
 
 export function ToolUi({ id, name }: { id: string; name: string }) {

@@ -222,6 +222,6 @@ export function WorkflowsClient() {
           </div>
         </article>)}</div>
       </section>}
-    <p className="mt-8 text-center text-xs leading-6 text-muted-foreground">Definitions save locally, not to your account. Keep an exported JSON backup. Input files are not saved between page reloads.</p>
+    <p className="mt-8 text-center text-xs leading-6 text-muted-foreground">Definitions save in this browser. Keep an exported JSON backup. Input files are not saved between page reloads.</p>
   </div>;
 }

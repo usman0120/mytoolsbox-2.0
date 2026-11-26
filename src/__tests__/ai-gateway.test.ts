@@ -4,12 +4,6 @@ import { NextRequest } from "next/server";
 
 vi.mock("server-only", () => ({}));
 
-const verify = vi.hoisted(() => vi.fn());
-vi.mock("@/lib/auth/server-auth", () => ({
-  extractAuthUser: verify,
-  AuthVerificationUnavailableError: class extends Error {},
-}));
-
 const fetchMock = vi.fn();
 vi.stubGlobal("fetch", fetchMock);
 
@@ -30,36 +24,48 @@ describe("AI gateway /api/ai", () => {
   beforeEach(() => {
     vi.resetModules();
     fetchMock.mockReset();
-    verify.mockReset().mockResolvedValue(null);
     ip += 1;
     process.env.GEMINI_API_KEY = "test-gemini";
     process.env.GROQ_API_KEY = "test-groq";
     delete process.env.UPSTASH_REDIS_REST_URL;
+    delete process.env.VERCEL_ENV;
   });
 
-  it("serves signed-out users from the anonymous daily allowance", async () => {
+  it("serves every device from the same daily allowance (no accounts)", async () => {
     fetchMock.mockResolvedValue(geminiOk());
     const { POST } = await import("@/app/api/ai/route");
     const res = await POST(post({ prompt: "Hi", promptKey: "writer" }, { "x-device-id": "dev-a" }));
     const data = await res.json();
     expect(res.status).toBe(200);
     expect(data.text).toBe("Hello");
-    expect(data.quota).toMatchObject({ used: 1, limit: 10, remaining: 9 });
+    expect(data.quota).toMatchObject({ used: 1, limit: 20, remaining: 19 });
   });
 
-  it("gives signed-in users the higher allowance", async () => {
-    verify.mockResolvedValue({ userId: "user-1" });
-    fetchMock.mockResolvedValue(geminiOk());
+  it("caps a shared network at 60 a day across devices", async () => {
+    fetchMock.mockImplementation(async () => geminiOk());
     const { POST } = await import("@/app/api/ai/route");
-    const data = await (await POST(post({ prompt: "Hi", promptKey: "writer" }, { authorization: "Bearer t" }))).json();
-    expect(data.quota.limit).toBe(40);
+    const { consumeQuota } = await import("@/server/quota");
+    // Other devices on the same IP have used the network's allowance.
+    await consumeQuota({ device: "dev:other", ip: `10.0.0.${ip}` }, 60);
+    const res = await POST(post({ prompt: "Hi", promptKey: "writer" }, { "x-device-id": "dev-new" }));
+    expect(res.status).toBe(429);
+    expect((await res.json()).code).toBe("DAILY_LIMIT");
+  });
+
+  it("refuses AI in production when no shared quota store is configured", async () => {
+    process.env.VERCEL_ENV = "production";
+    const { POST } = await import("@/app/api/ai/route");
+    const res = await POST(post({ prompt: "Hi", promptKey: "writer" }, { "x-device-id": "dev-p" }));
+    expect(res.status).toBe(503);
+    expect((await res.json()).code).toBe("AI_UNAVAILABLE");
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 
   it("blocks after the daily allowance is used", async () => {
     fetchMock.mockImplementation(async () => geminiOk());
     const { POST } = await import("@/app/api/ai/route");
     const { consumeQuota } = await import("@/server/quota");
-    await consumeQuota({ key: `anon:dev-b:10.0.0.${ip}`, signedIn: false }, 10);
+    await consumeQuota({ device: "dev:dev-b", ip: `10.0.0.${ip}` }, 20);
     const res = await POST(post({ prompt: "Hi", promptKey: "writer" }, { "x-device-id": "dev-b" }));
     expect(res.status).toBe(429);
     expect((await res.json()).code).toBe("DAILY_LIMIT");

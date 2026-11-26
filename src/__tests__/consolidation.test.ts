@@ -21,14 +21,13 @@ describe("consolidated product catalog", () => {
     }
     for (const [slug, target] of Object.entries(RETIRED_APPS)) {
       const [, module, canonical] = resolveLegacy(target).split("?")[0].split("/");
-      expect(getManifest(module, canonical ?? ""), slug).toBeDefined();
+      expect(getManifest(module, canonical ?? "") ?? (canonical ? undefined : getSpace(module)), slug).toBeDefined();
     }
   });
   it("removes the comparison and persona features rather than just hiding their tabs", () => {
     expect(existsSync("src/app/ai/compare/page.tsx")).toBe(false);
     expect(existsSync("src/app/ai/personas/page.tsx")).toBe(false);
     expect(existsSync("src/features/ai/components/model-compare.tsx")).toBe(false);
-    expect(readFileSync("src/features/ai/components/chat-input.tsx", "utf8")).not.toContain("AI_PERSONAS");
     expect(readFileSync("src/components/shell/site-header.tsx", "utf8")).not.toMatch(/\/ai\/(compare|personas)/);
   });
   it("retains existing resume and CV storage keys without destructive migrations", () => {

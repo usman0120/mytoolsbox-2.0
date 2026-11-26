@@ -1,7 +1,6 @@
 "use client";
 
 // Browser client for server-side AI tasks (/api/ai/{task}). Prompts and models live on the server.
-import { getFirebaseAuth } from "@/lib/firebase";
 import { getDeviceId } from "./device-id";
 import type { AiQuota } from "./router";
 
@@ -14,12 +13,7 @@ export class AiTaskError extends Error {
 }
 
 async function headers(): Promise<Record<string, string>> {
-  const h: Record<string, string> = { "Content-Type": "application/json", "x-device-id": getDeviceId() };
-  try {
-    const token = await getFirebaseAuth()?.currentUser?.getIdToken();
-    if (token) h.Authorization = `Bearer ${token}`;
-  } catch {}
-  return h;
+  return { "Content-Type": "application/json", "x-device-id": getDeviceId() };
 }
 
 const announce = (quota: AiQuota | undefined) => {

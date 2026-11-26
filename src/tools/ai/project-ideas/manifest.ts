@@ -69,7 +69,6 @@ const manifest: ToolManifest = {
   "related": [
     "ai.planner",
     "create.diagram",
-    "ai.chat",
     "ai.farm-advisor"
   ],
   "legacySlugs": [

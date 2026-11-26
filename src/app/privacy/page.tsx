@@ -4,7 +4,7 @@ import { PrivacyPageClient } from "./page-client";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: `How ${SITE_CONFIG.name} handles data in local workflows, online AI apps and account services. Review processing requirements before submitting sensitive information.`,
+  description: `How ${SITE_CONFIG.name} handles data with no accounts: files are processed in your browser, your stuff stays on your device, and AI requests are rate-limited without identity.`,
 };
 
 export default function PrivacyPage() {

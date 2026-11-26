@@ -68,17 +68,18 @@ test("an unknown old tool URL lands on search", async ({ page }) => {
   await expect(page).toHaveURL(/\/search\?q=not/);
 });
 
-test("mobile sign-in and sign-up are usable", async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
+test("no sign-in anywhere; favorites stay in Your stuff on this device", async ({ page }) => {
   await page.goto("/?signin=true");
-  const dialog = page.getByRole("dialog", { name: "Welcome back" });
-  await expect(dialog).toBeVisible();
-  await dialog.getByRole("button", { name: "Sign Up", exact: true }).click();
-  await expect(page.getByRole("dialog", { name: "Create your account" })).toBeVisible();
-  await page.getByLabel("Confirm password", { exact: true }).fill("wrong");
-  await page.getByRole("button", { name: "Create Account", exact: true }).click();
-  await expect(page.getByText("Email is required.", { exact: true })).toBeVisible();
-  expect(await noOverflow(page)).toBe(true);
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: /sign in/i })).toHaveCount(0);
+  await page.goto("/calc/bmi-calculator");
+  await page.getByRole("button", { name: "Add BMI Calculator to favorites" }).click();
+  await expect(page.getByRole("button", { name: "Remove BMI Calculator from favorites" })).toBeVisible();
+  await page.goto("/me");
+  await expect(page.getByRole("heading", { name: "Your stuff", level: 1 })).toBeVisible();
+  await expect(page.getByRole("main").getByText("BMI Calculator").first()).toBeVisible({ timeout: 10_000 });
+  await page.reload();
+  await expect(page.getByRole("main").getByText("BMI Calculator").first()).toBeVisible({ timeout: 10_000 });
 });
 
 test("habit tracker brings over habits from the old tracker and keeps them", async ({ page }) => {

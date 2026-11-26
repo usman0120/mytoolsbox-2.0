@@ -69,8 +69,7 @@ const manifest: ToolManifest = {
   "related": [
     "study.pomodoro-timer",
     "work.habit-tracker",
-    "study.study-planner",
-    "ai.chat"
+    "study.study-planner"
   ],
   "legacySlugs": [
     "fitness-ai"

@@ -15,7 +15,7 @@ const ERROR_MESSAGES: Record<string, string> = {
   "network error": "Network error. Check your connection and try again.",
   "timeout": "Processing timed out. Try again with a smaller file.",
   "aborted": "Processing was cancelled.",
-  "unauthorized": "Please sign in to use this feature.",
+  "unauthorized": "This feature isn't available right now.",
   "payment required": "This feature requires a Pro subscription.",
 };
 

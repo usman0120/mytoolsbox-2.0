@@ -71,7 +71,7 @@ export function AskPalette() {
     },
     { id: "tray", label: "Open File Tray", icon: Workflow, run: () => setTray(true), words: "tray files" },
     { id: "flows", label: "Open Workflows", icon: Workflow, run: () => router.push("/flows"), words: "flows workflows chain" },
-    { id: "workspace", label: "Open your workspace", icon: Clock, run: () => router.push("/me"), words: "workspace me account settings" },
+    { id: "workspace", label: "Open Your stuff", icon: Clock, run: () => router.push("/me"), words: "your stuff saved favorites history backup settings" },
     { id: "favorites", label: "Open favorites", icon: Heart, run: () => router.push("/me?tab=favorites"), words: "favorites favourites saved" },
     { id: "history", label: "Open history", icon: Clock, run: () => router.push("/me?tab=history"), words: "history recent" },
   ].filter((a) => !q || `${a.label} ${a.words}`.toLowerCase().includes(q));

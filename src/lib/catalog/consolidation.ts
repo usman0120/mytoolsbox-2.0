@@ -17,7 +17,7 @@ export const RETIRED_TOOLS: Record<string, string> = {
   snagit: "/tools/screen-recorder",
   "awesome-screenshot": "/tools/screen-recorder",
   runway: "/apps/video-editor",
-  "julius-ai": "/apps/ai-chat",
+  "julius-ai": "/ai",
   photolemur: "/tools/auto-enhance-photo",
   "perfectly-clear": "/tools/auto-enhance-photo",
   "softcolor-auto-enhance": "/tools/auto-enhance-photo",
@@ -41,13 +41,20 @@ export const RETIRED_TOOLS: Record<string, string> = {
   "url-shortener": "/tools/api-request-builder",
   "webhook-tester": "/tools/api-request-builder",
   "plagiarism-checker": "/tools/grammar-checker",
-  "ai-image-generator": "/apps/ai-chat",
+  "ai-image-generator": "/ai",
 };
 export const RETIRED_APPS: Record<string, string> = {
+  "ai-chat": "/ai",
   "ai-quiz-generator": "/apps/quiz-maker?mode=ai",
   "diagram-maker": "/apps/ai-diagram-generator",
 };
 export const REMOVED_AI_PATHS = ["/ai/compare", "/ai/personas", "/ai/prompts"];
+
+/** Current-style tool URLs that were merged or retired (docs/finalization.md section 5): old path → new path. */
+export const RETIRED_PATHS: Record<string, string> = {
+  "/ai/chat": "/ai",
+  "/access-denied": "/",
+};
 
 /** Follows a retired target through the migrated-tool map so every old URL is one hop. */
 function resolveTarget(target: string): string {
@@ -63,7 +70,8 @@ export function consolidatedPath(pathname: string): string | undefined {
   if (pathname === `/tools/${slug}` && Object.hasOwn(RETIRED_TOOLS, slug)) return resolveTarget(RETIRED_TOOLS[slug]);
   if (pathname === `/apps/${slug}` && Object.hasOwn(LEGACY_APP_PATHS, slug)) return LEGACY_APP_PATHS[slug];
   if (pathname === `/apps/${slug}` && Object.hasOwn(RETIRED_APPS, slug)) return resolveTarget(RETIRED_APPS[slug]);
-  if (REMOVED_AI_PATHS.includes(pathname)) return "/ai/chat";
+  if (REMOVED_AI_PATHS.includes(pathname)) return "/ai";
+  if (Object.hasOwn(RETIRED_PATHS, pathname)) return RETIRED_PATHS[pathname];
 }
 
 export function canonicalAppId(id: string): string {

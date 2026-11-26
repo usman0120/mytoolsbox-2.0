@@ -6,10 +6,15 @@ import { GeistMono } from "geist/font/mono";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import { compactCatalog } from "@/tools/catalog";
-import { WorkspaceSync } from "@/lib/workspace/workspace-sync";
+import { WorkspaceBoot } from "@/lib/workspace/workspace-boot";
 import { PwaClient } from "@/components/pwa/pwa-client";
-import { SiteHeader, SiteFooter, BottomNav, AskPalette, FileTray } from "@/components/shell";
-import { AuthProvider } from "@/lib/auth";
+import {
+  SiteHeader,
+  SiteFooter,
+  BottomNav,
+  AskPalette,
+  FileTray,
+} from "@/components/shell";
 import { SITE_CONFIG } from "@/lib/constants";
 import { SkipLink } from "@/components/common/accessibility";
 import { GoogleAnalytics } from "@/components/analytics/google-analytics";
@@ -43,7 +48,15 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_CONFIG.name}`,
   },
   description: SITE_CONFIG.description,
-  keywords: ["online tools", "free tools", "pdf tools", "image tools", "developer tools", "calculators", "utilities"],
+  keywords: [
+    "online tools",
+    "free tools",
+    "pdf tools",
+    "image tools",
+    "developer tools",
+    "calculators",
+    "utilities",
+  ],
   authors: [{ name: SITE_CONFIG.name }],
   alternates: {
     canonical: SITE_CONFIG.url,
@@ -57,16 +70,20 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: `${SITE_CONFIG.name} - Free Online Tools`,
-    description: "Free online tools for documents, images, development, and more.",
+    description:
+      "Free online tools for documents, images, development, and more.",
     url: SITE_CONFIG.url,
     siteName: SITE_CONFIG.name,
     type: "website",
-    images: [{ url: "/api/og", width: 1200, height: 630, alt: SITE_CONFIG.name }],
+    images: [
+      { url: "/api/og", width: 1200, height: 630, alt: SITE_CONFIG.name },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: `${SITE_CONFIG.name} - Free Online Tools`,
-    description: "Free online tools for documents, images, development, and more.",
+    description:
+      "Free online tools for documents, images, development, and more.",
     images: ["/api/og"],
   },
   robots: {
@@ -83,18 +100,22 @@ export const metadata: Metadata = {
     title: SITE_CONFIG.name,
   },
   other: {
-    "distribution": "global",
-    "rating": "general",
+    distribution: "global",
+    rating: "general",
     "revisit-after": "1 days",
-    "target": "all",
+    target: "all",
     "geo.region": "US",
     "geo.placename": "Worldwide",
-    "HandheldFriendly": "True",
-    "MobileOptimized": "320",
+    HandheldFriendly: "True",
+    MobileOptimized: "320",
   },
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <html
       lang="en-US"
@@ -105,28 +126,32 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Google Analytics 4 Scripts & Route Navigation Tracker */}
         {GA_ID && <GoogleAnalytics measurementId={GA_ID} />}
         <SkipLink />
-          <ThemeProvider>
-            <AuthProvider>
-              <TooltipProvider>
-                <Suspense fallback={<div className="h-[var(--shell-header-height)] border-b" />}>
-                  <SiteHeader />
-                </Suspense>
-                <main id="main-content" className="flex-1" role="main">
-                  <Suspense fallback={null}><RequestNotice /></Suspense>
-                  {children}
-                </main>
-                <SiteFooter />
-                <BottomNav />
-                <AskPalette />
-                <FileTray catalog={compactCatalog()} />
-                <WorkspaceSync />
-                <Suspense fallback={null}>
-                  <PwaClient />
-                </Suspense>
-                <Toaster closeButton position="top-center" />
-              </TooltipProvider>
-            </AuthProvider>
-          </ThemeProvider>
+        <ThemeProvider>
+          <TooltipProvider>
+            <Suspense
+              fallback={
+                <div className="h-[var(--shell-header-height)] border-b" />
+              }
+            >
+              <SiteHeader />
+            </Suspense>
+            <main id="main-content" className="flex-1" role="main">
+              <Suspense fallback={null}>
+                <RequestNotice />
+              </Suspense>
+              {children}
+            </main>
+            <SiteFooter />
+            <BottomNav />
+            <AskPalette />
+            <FileTray catalog={compactCatalog()} />
+            <WorkspaceBoot />
+            <Suspense fallback={null}>
+              <PwaClient />
+            </Suspense>
+            <Toaster closeButton position="top-center" />
+          </TooltipProvider>
+        </ThemeProvider>
       </body>
     </html>
   );
