@@ -6,7 +6,7 @@ const manifest: ToolManifest = {
   "category": "docs-diagrams",
   "slug": "markdown-editor",
   "name": "Markdown Preview",
-  "tagline": "Real-time Markdown editor & preview.",
+  "tagline": "Write Markdown with a live preview.",
   "keywords": [
     "markdown preview",
     "markdown editor",

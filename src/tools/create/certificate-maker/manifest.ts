@@ -6,7 +6,7 @@ const manifest: ToolManifest = {
   "category": "design",
   "slug": "certificate-maker",
   "name": "Certificate Maker",
-  "tagline": "Design professional certificates.",
+  "tagline": "Make a certificate of completion or award and print it.",
   "keywords": [
     "certificate maker",
     "award certificate",

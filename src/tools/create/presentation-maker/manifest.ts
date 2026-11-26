@@ -6,7 +6,7 @@ const manifest: ToolManifest = {
   "category": "design",
   "slug": "presentation-maker",
   "name": "Presentation Maker",
-  "tagline": "Slide editor, presenter view & optional AI assistance.",
+  "tagline": "Build slides and present them from your browser.",
   "keywords": [
     "presentation maker",
     "slide creator",

@@ -6,7 +6,7 @@ const manifest: ToolManifest = {
   "category": "format-validate",
   "slug": "html-formatter",
   "name": "HTML Formatter",
-  "tagline": "Format & minify HTML.",
+  "tagline": "Format or minify HTML.",
   "keywords": [
     "html formatter",
     "format html",

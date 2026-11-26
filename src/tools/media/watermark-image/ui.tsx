@@ -323,16 +323,10 @@ export function ImageWatermarkerEngine() {
             if (e.dataTransfer.files[0]) handleLoadBaseFile(e.dataTransfer.files[0]);
           }}
         >
-          <div className="h-14 w-14 rounded-2xl bg-primary/10 text-primary flex items-center justify-center mx-auto mb-4">
-            <Upload className="h-7 w-7" />
-          </div>
-          <h3 className="font-semibold text-lg mb-1">Upload Photo to Watermark</h3>
-          <p className="text-sm text-muted-foreground max-w-sm mx-auto mb-4">
-            PNG, JPG, WebP, or AVIF. Full resolution and lossless processing.
-          </p>
           <Button variant="outline" className="rounded-xl shadow-xs">
             Browse Image
           </Button>
+          <p className="mt-3 text-sm text-muted-foreground">or drop an image here</p>
           <input
             ref={fileInputRef}
             type="file"

@@ -45,7 +45,7 @@ export default function Home() {
       url: SITE_CONFIG.url,
       potentialAction: { "@type": "SearchAction", target: `${SITE_CONFIG.url}/search?q={search_term_string}`, "query-input": "required name=search_term_string" },
     },
-    { "@context": "https://schema.org", "@type": "Organization", name: SITE_CONFIG.name, url: SITE_CONFIG.url, logo: `${SITE_CONFIG.url}/logo.png` },
+    { "@context": "https://schema.org", "@type": "Organization", name: SITE_CONFIG.name, url: SITE_CONFIG.url, logo: `${SITE_CONFIG.url}/brand/icon-512.png` },
   ];
 
   return (

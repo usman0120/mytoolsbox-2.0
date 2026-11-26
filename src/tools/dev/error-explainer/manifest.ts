@@ -6,7 +6,7 @@ const manifest: ToolManifest = {
   "category": "docs-diagrams",
   "slug": "error-explainer",
   "name": "AI Error Explainer",
-  "tagline": "AI-powered error explanations.",
+  "tagline": "Paste an error message and see what caused it.",
   "keywords": [
     "ai error",
     "error explainer",

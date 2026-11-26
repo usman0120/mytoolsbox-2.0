@@ -37,7 +37,7 @@ export const SPACES: Space[] = [
     color: "var(--color-space-docs)",
     tagline: "PDFs and office files",
     description: "Merge, split, compress, convert, sign and protect PDFs and office documents on your device.",
-    categories: c(["organize", "Organize"], ["convert", "Convert"], ["edit-sign", "Edit & sign"], ["secure", "Secure"], ["ocr", "OCR"]),
+    categories: c(["organize", "Organize"], ["optimize", "Optimize"], ["convert", "Convert"], ["edit-sign", "Edit & sign"], ["secure", "Secure"], ["ocr", "OCR"]),
     featured: ["compress-pdf", "merge-pdf", "pdf-to-jpg"],
     headline: "PDF tools that run on your device",
     about: [

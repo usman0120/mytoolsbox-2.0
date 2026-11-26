@@ -131,10 +131,6 @@ export function PPTToPDFEngine() {
           <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-orange-500/10 ring-1 ring-orange-500/20 text-orange-600">
             <Presentation className="h-7 w-7" />
           </div>
-          <h3 className="font-semibold text-base mb-1">Drop your PowerPoint presentation (.pptx)</h3>
-          <p className="text-sm text-muted-foreground max-w-md mx-auto mb-4">
-            Unpacks all slide titles and bullet points, and generates high quality 16:9 PDF presentation slides in your browser.
-          </p>
           <input
             ref={fileInputRef}
             type="file"
@@ -145,6 +141,7 @@ export function PPTToPDFEngine() {
           <Button onClick={(event) => { event.stopPropagation(); fileInputRef.current?.click(); }} className="rounded-lg gap-2 bg-orange-600 hover:bg-orange-700 text-white">
             <Upload className="h-4 w-4" /> Select Presentation
           </Button>
+          <p className="mt-3 text-sm text-muted-foreground">or drop a file here</p>
         </div>
       )}
 

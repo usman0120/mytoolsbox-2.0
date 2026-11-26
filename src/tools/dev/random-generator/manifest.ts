@@ -6,7 +6,7 @@ const manifest: ToolManifest = {
   "category": "generators",
   "slug": "random-generator",
   "name": "Random Generator",
-  "tagline": "Generate random numbers & strings.",
+  "tagline": "Generate random numbers, strings and picks.",
   "keywords": [
     "random generator",
     "random number",

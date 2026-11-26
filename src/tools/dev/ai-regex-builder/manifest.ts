@@ -6,7 +6,7 @@ const manifest: ToolManifest = {
   "category": "generators",
   "slug": "ai-regex-builder",
   "name": "AI Regex Builder",
-  "tagline": "AI-powered regex generation.",
+  "tagline": "Describe a pattern in words and get a regex to test.",
   "keywords": [
     "ai regex",
     "regex builder",

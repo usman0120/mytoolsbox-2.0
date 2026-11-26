@@ -6,7 +6,7 @@ const manifest: ToolManifest = {
   "category": "everyday",
   "slug": "nutrition-guide",
   "name": "AI Nutrition & Meal Planner",
-  "tagline": "7-day meal blueprints, aisle-sorted grocery lists & AI nutritionist.",
+  "tagline": "Weekly meal ideas and a grocery list for healthy eating.",
   "keywords": [
     "nutrition ai",
     "meal planner",

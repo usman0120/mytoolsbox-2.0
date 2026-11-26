@@ -6,7 +6,7 @@ const manifest: ToolManifest = {
   "category": "career",
   "slug": "resume-builder",
   "name": "Resume Builder",
-  "tagline": "Resume editor, academic CVs & optional AI assistance.",
+  "tagline": "Build a resume or CV and download it as a PDF.",
   "keywords": [
     "resume builder",
     "cv maker",

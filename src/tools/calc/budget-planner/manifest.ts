@@ -6,7 +6,7 @@ const manifest: ToolManifest = {
   "category": "finance",
   "slug": "budget-planner",
   "name": "Budget Planner",
-  "tagline": "Visual budget & expense tracker.",
+  "tagline": "Plan a monthly budget and see where the money goes.",
   "keywords": [
     "budget planner",
     "expense tracker",

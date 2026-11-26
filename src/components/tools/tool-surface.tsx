@@ -223,17 +223,3 @@ export function ToolSurface({ toolId, next, children }: Props) {
     </div>
   );
 }
-
-/** Small hint under file tools: where files go and how to add them. */
-export function SurfaceHint({ className }: { className?: string }) {
-  const setTray = useShell((s) => s.setTray);
-  return (
-    <p className={cn("mt-3 flex flex-wrap items-center gap-x-1.5 text-xs text-muted-foreground", className)}>
-      Drop files anywhere on the tool or paste with Ctrl+V. Results are kept in your
-      <button type="button" onClick={() => setTray(true)} className="inline-flex items-center gap-1 font-medium text-foreground underline-offset-4 hover:underline">
-        <Inbox className="size-3.5" /> Tray
-      </button>
-      on this device for 24 hours.
-    </p>
-  );
-}

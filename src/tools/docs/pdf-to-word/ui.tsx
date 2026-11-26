@@ -182,16 +182,10 @@ export function PDFToOfficeConverterEngine() {
           className="border-2 border-dashed rounded-2xl p-8 sm:p-10 text-center transition-all cursor-pointer border-border hover:border-primary/50 hover:bg-muted/30"
           onClick={() => fileInputRef.current?.click()}
         >
-          <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-primary/10 text-primary mx-auto mb-4">
-            <Upload className="h-8 w-8" />
-          </div>
-          <h3 className="text-lg font-semibold mb-1">Upload PDF to Convert to Office Formats</h3>
-          <p className="text-sm text-muted-foreground mb-4 max-w-md mx-auto">
-            Convert your PDF document into an editable Microsoft Word (.docx), Excel spreadsheet (.xlsx), or PowerPoint (.pptx).
-          </p>
           <Button variant="outline" onClick={(event) => { event.stopPropagation(); fileInputRef.current?.click(); }} className="rounded-lg">
             <Plus className="h-4 w-4 mr-1.5" /> Select PDF Document
           </Button>
+          <p className="mt-3 text-sm text-muted-foreground">or drop a file here</p>
           <input
             ref={fileInputRef}
             type="file"

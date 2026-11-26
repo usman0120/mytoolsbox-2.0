@@ -9,7 +9,7 @@ import { Breadcrumbs } from "@/components/tools/breadcrumbs";
 import { FaqList } from "@/components/tools/faq-list";
 import { ManifestCard } from "@/components/tools/manifest-card";
 import { ToolActions } from "@/components/tools/tool-actions";
-import { SurfaceHint, ToolSurface } from "@/components/tools/tool-surface";
+import { ToolSurface } from "@/components/tools/tool-surface";
 import { compactCatalog } from "@/tools/catalog";
 import { breadcrumbLd, faqLd, jsonLd, toolLd, toolMetadata } from "@/lib/seo/manifest";
 
@@ -26,6 +26,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const m = getManifest(space, tool);
   const s = getSpace(space);
   return m && s ? toolMetadata(m, s) : {};
+}
+
+/** Privacy line that matches what the tool actually does (finalization finding 2). */
+function privacyNote(tool: { engine: string; template: string }): string {
+  if (tool.engine === "ai") return "Your request is sent to our AI provider to write the answer. Don't include passwords or sensitive personal details.";
+  if (tool.template === "file") return "Files stay on this device. They are opened in this browser tab and never uploaded.";
+  return "Runs in your browser; nothing you type is sent anywhere.";
 }
 
 /** File/text tool template (blueprint S5): working tool above the fold, help and links below. */
@@ -60,7 +67,7 @@ export default async function ToolPage({ params }: Props) {
             <p className="mt-1.5 text-muted-foreground">{tool.tagline}</p>
           </div>
           <div className="flex items-center gap-2">
-            {tool.engine === "client" && (
+            {tool.engine === "client" && tool.template === "file" && (
               <span className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium text-muted-foreground">
                 <ShieldCheck className="size-3.5 text-success" />
                 Processed on your device
@@ -75,13 +82,12 @@ export default async function ToolPage({ params }: Props) {
         <ToolSurface toolId={tool.id} next={compactCatalog()}>
           <ToolUi id={tool.id} name={tool.name} />
         </ToolSurface>
-        {tool.template === "file" && <SurfaceHint />}
       </section>
 
       <div className="mx-auto mt-16 max-w-[1200px] space-y-14 px-4 pb-16 md:px-6 lg:px-8">
         {tool.howTo && (
           <section>
-            <h2 className="mb-5 text-2xl font-semibold">{tool.seo.h1 === tool.name ? `How to use ${tool.name}` : `How to ${tool.seo.h1.charAt(0).toLowerCase()}${tool.seo.h1.slice(1)}`}</h2>
+            <h2 className="mb-5 text-2xl font-semibold">{tool.howToTitle ?? `How to use ${tool.name}`}</h2>
             <ol className="grid gap-4 md:grid-cols-3">
               {tool.howTo.map((step, i) => (
                 <li key={step} className="flex gap-3 rounded-xl border bg-card p-4">
@@ -103,9 +109,7 @@ export default async function ToolPage({ params }: Props) {
           <aside className="space-y-3 text-sm text-muted-foreground lg:pt-12">
             <p className="flex gap-2">
               <ShieldCheck className="mt-0.5 size-4 shrink-0 text-success" />
-              {tool.engine === "ai"
-                ? "Your request is sent to our AI provider to write the answer. Don't include passwords or sensitive personal details."
-                : "Your files are opened and processed in this browser tab. They are not uploaded, stored or seen by anyone."}
+              {privacyNote(tool)}
             </p>
             <p>
               {tool.engine === "ai" ? "Free within a daily AI allowance, no sign-up needed." : "Free with no sign-up, no watermark and no daily limit."}{" "}

@@ -6,7 +6,7 @@ const manifest: ToolManifest = {
   "category": "docs-diagrams",
   "slug": "code-doc-generator",
   "name": "AI Documentation Generator",
-  "tagline": "AI-powered code documentation.",
+  "tagline": "Add comments and docs to a piece of code.",
   "keywords": [
     "ai documentation",
     "doc generator",

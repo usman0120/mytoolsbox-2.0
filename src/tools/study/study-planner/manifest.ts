@@ -6,7 +6,7 @@ const manifest: ToolManifest = {
   "category": "planning",
   "slug": "study-planner",
   "name": "Study Planner",
-  "tagline": "Smart study scheduler with progress tracking.",
+  "tagline": "Plan study sessions before an exam and track progress.",
   "keywords": [
     "study planner",
     "study schedule",

@@ -3,7 +3,7 @@ import type { ToolManifest } from "@/tools/types";
 const manifest: ToolManifest = {
   "id": "docs.compress-pdf",
   "space": "docs",
-  "category": "organize",
+  "category": "optimize",
   "slug": "compress-pdf",
   "name": "Compress PDF",
   "tagline": "Make a PDF smaller for email, portals and uploads.",

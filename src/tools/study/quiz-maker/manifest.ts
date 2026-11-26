@@ -6,7 +6,7 @@ const manifest: ToolManifest = {
   "category": "exam-prep",
   "slug": "quiz-maker",
   "name": "Quiz Maker",
-  "tagline": "Quiz editor, notes generation & optional AI assistance.",
+  "tagline": "Make a quiz from your notes and take it.",
   "keywords": [
     "quiz maker",
     "test creator",

@@ -6,7 +6,7 @@ const manifest: ToolManifest = {
   "category": "docs-diagrams",
   "slug": "api-doc-generator",
   "name": "AI API Documentation Generator",
-  "tagline": "AI-powered API documentation.",
+  "tagline": "Write API documentation from your endpoints.",
   "keywords": [
     "api documentation",
     "api docs",

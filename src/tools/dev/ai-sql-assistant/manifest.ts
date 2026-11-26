@@ -6,7 +6,7 @@ const manifest: ToolManifest = {
   "category": "generators",
   "slug": "ai-sql-assistant",
   "name": "AI SQL Assistant",
-  "tagline": "AI-powered SQL helper.",
+  "tagline": "Write and explain SQL queries from plain language.",
   "keywords": [
     "ai sql",
     "sql assistant",

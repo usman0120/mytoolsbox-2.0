@@ -6,7 +6,7 @@ const manifest: ToolManifest = {
   "category": "learn",
   "slug": "math-solver",
   "name": "AI Math Solver",
-  "tagline": "AI-powered step-by-step math solver with graphs & OCR.",
+  "tagline": "Solve a maths problem step by step, typed or from a photo.",
   "keywords": [
     "math solver",
     "equation solver",

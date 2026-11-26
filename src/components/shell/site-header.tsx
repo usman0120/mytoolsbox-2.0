@@ -85,8 +85,8 @@ export function SiteHeader() {
     <header className="sticky top-0 z-40 border-b bg-background/85 backdrop-blur-md supports-[backdrop-filter]:bg-background/75">
       <div className="mx-auto flex h-[var(--shell-header-height)] max-w-[1400px] items-center gap-2 px-4 md:px-6 lg:px-8">
         <Link href="/" aria-label={`${SITE_CONFIG.name} home`} className="mr-1 flex shrink-0 items-center gap-2">
-          <BrandLogo eager className="h-7" />
-          <span className="font-heading text-[15px] font-semibold tracking-tight max-[380px]:hidden">{SITE_CONFIG.name}</span>
+          <BrandLogo className="h-7 max-[380px]:hidden" />
+          <BrandLogo mark className="hidden h-7 max-[380px]:block" />
         </Link>
 
         <nav aria-label="Main" className="hidden items-center md:flex">

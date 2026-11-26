@@ -3,11 +3,11 @@
  * - Hashed build assets, pdf.js and fonts are cache-first (they never change under the same URL).
  * - Files shared from the phone's share sheet go straight into the File Tray (IndexedDB) on this device.
  * Bump VERSION to drop old caches on deploy. */
-const VERSION = "v3";
+const VERSION = "v4";
 const SHELL = `mtb-shell-${VERSION}`;
 const PAGES = `mtb-pages-${VERSION}`;
 const ASSETS = `mtb-assets-${VERSION}`;
-const PRECACHE = ["/", "/offline", "/icons/icon-192.png", "/icons/icon-512.png"];
+const PRECACHE = ["/", "/offline", "/brand/icon-192.png", "/brand/icon-512.png", "/brand/favicon.svg"];
 const MAX_PAGES = 60;
 
 self.addEventListener("install", (event) => {
@@ -133,7 +133,7 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(networkFirstPage(request));
     return;
   }
-  if (url.pathname.startsWith("/_next/static/") || url.pathname.startsWith("/pdfjs/") || url.pathname.startsWith("/icons/") || /\.(woff2?|wasm)$/.test(url.pathname)) {
+  if (url.pathname.startsWith("/_next/static/") || url.pathname.startsWith("/pdfjs/") || url.pathname.startsWith("/brand/") || /\.(woff2?|wasm)$/.test(url.pathname)) {
     event.respondWith(cacheFirst(request));
     return;
   }

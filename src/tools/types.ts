@@ -84,6 +84,8 @@ export interface ToolManifest<O extends z.ZodType = z.ZodType> {
   presets?: { id: string; label: string; values: z.infer<O> }[];
   engine: ToolEngineKind;
   aiTask?: string;
+  /** "How to …" heading on the tool page; defaults to "How to use {name}" (keeps acronyms intact). */
+  howToTitle?: string;
   load?: () => Promise<ToolEngine<O>>;
   ui?: () => Promise<{ default: React.ComponentType }>;
   seo: ToolSeo;

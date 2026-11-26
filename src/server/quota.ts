@@ -1,6 +1,6 @@
 import "server-only";
 import { AI_LIMITS } from "@/config/limits";
-import { counterStore } from "@/server/providers/ratelimit";
+import { counterStore, sharedCounters } from "@/server/providers/ratelimit";
 
 export interface QuotaIdentity {
   /** Firebase uid for signed-in users, otherwise `anon:{deviceId|ip}`. */
@@ -33,6 +33,11 @@ export type QuotaCheck =
 
 /** Checks the per-minute rate limit, the user's daily allowance and the global cap. */
 export async function checkQuota(identity: QuotaIdentity, ip: string, cost = 1): Promise<QuotaCheck> {
+  // On Vercel each serverless instance has its own memory, so in-memory limits would not hold.
+  // Production refuses AI until a shared store (Upstash) is configured; all other tools are unaffected.
+  if (!sharedCounters && process.env.VERCEL_ENV === "production") {
+    return { ok: false, status: 503, code: "AI_UNAVAILABLE", message: "AI is temporarily unavailable. All other tools work as usual." };
+  }
   const minute = Math.floor(Date.now() / 60_000);
   const [byId, byIp] = await Promise.all([
     counterStore.incr(`ai:min:${minute}:${identity.key}`, 70),

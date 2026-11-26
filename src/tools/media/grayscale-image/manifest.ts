@@ -6,7 +6,7 @@ const manifest: ToolManifest = {
   "category": "image-edit",
   "slug": "grayscale-image",
   "name": "Image Grayscale Converter",
-  "tagline": "Convert images to grayscale & sepia.",
+  "tagline": "Turn a photo black and white or sepia.",
   "keywords": [
     "grayscale image",
     "black and white",

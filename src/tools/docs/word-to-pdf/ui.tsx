@@ -202,13 +202,10 @@ export function WordToPDFConverterEngine() {
           className="border-2 border-dashed rounded-lg p-4 sm:p-6 text-center transition-colors cursor-pointer border-border hover:border-primary/50 hover:bg-muted/30"
           onClick={() => fileInputRef.current?.click()}
         >
-          <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-500/10 text-blue-500 mx-auto mb-4">
-            <Upload className="h-8 w-8" />
-          </div>
-          <h3 className="text-lg font-semibold mb-1">Upload Word Document to Convert</h3>
           <Button variant="outline" onClick={(event) => { event.stopPropagation(); fileInputRef.current?.click(); }} className="rounded-lg">
             <Plus className="h-4 w-4 mr-1.5" /> Select .DOCX Document
           </Button>
+          <p className="mt-3 text-sm text-muted-foreground">or drop a file here</p>
           <input
             ref={fileInputRef}
             type="file"

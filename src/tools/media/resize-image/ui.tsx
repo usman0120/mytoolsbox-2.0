@@ -203,10 +203,6 @@ export function ImageResizerEngine() {
           <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-500/10 ring-1 ring-blue-500/20 text-blue-600">
             <Maximize2 className="h-7 w-7" />
           </div>
-          <h3 className="font-semibold text-base mb-1">Drop image to resize</h3>
-          <p className="text-sm text-muted-foreground max-w-md mx-auto mb-4">
-            Supports custom pixels, aspect locking, and one-click presets for Instagram, YouTube, and X.
-          </p>
           <input
             ref={fileInputRef}
             type="file"
@@ -217,6 +213,7 @@ export function ImageResizerEngine() {
           <Button size="sm" className="rounded-xl gap-2 pointer-events-none bg-blue-600 hover:bg-blue-700 text-white">
             <Upload className="h-4 w-4" /> Select Image
           </Button>
+          <p className="mt-3 text-sm text-muted-foreground">or drop an image here</p>
         </div>
       )}
 

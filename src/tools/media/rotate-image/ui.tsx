@@ -145,10 +145,6 @@ export function ImageRotatorEngine() {
           <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-indigo-500/10 ring-1 ring-indigo-500/20 text-indigo-600">
             <RotateCw className="h-7 w-7" />
           </div>
-          <h3 className="font-semibold text-base mb-1">Drop image to rotate or flip</h3>
-          <p className="text-sm text-muted-foreground max-w-md mx-auto mb-4">
-            Correct orientation, straighten tilted scans, or mirror images with instant high-quality rendering.
-          </p>
           <input
             ref={fileInputRef}
             type="file"
@@ -159,6 +155,7 @@ export function ImageRotatorEngine() {
           <Button size="sm" className="rounded-xl gap-2 pointer-events-none bg-indigo-600 hover:bg-indigo-700 text-white">
             <Upload className="h-4 w-4" /> Select Image
           </Button>
+          <p className="mt-3 text-sm text-muted-foreground">or drop an image here</p>
         </div>
       )}
 

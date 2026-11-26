@@ -23,8 +23,7 @@ export function SiteFooter() {
         <div className="grid gap-10 lg:grid-cols-[minmax(0,280px)_1fr]">
           <div>
             <Link href="/" className="inline-flex items-center gap-2" aria-label={`${SITE_CONFIG.name} home`}>
-              <BrandLogo className="h-7" />
-              <span className="font-heading text-base font-semibold tracking-tight">{SITE_CONFIG.name}</span>
+              <BrandLogo className="h-8" />
             </Link>
             <p className="mt-3 max-w-xs text-sm text-muted-foreground">
               Get small jobs done. Free, private, no sign-up. Files are processed on your device.

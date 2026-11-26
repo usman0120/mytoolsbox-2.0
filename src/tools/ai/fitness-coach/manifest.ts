@@ -6,7 +6,7 @@ const manifest: ToolManifest = {
   "category": "everyday",
   "slug": "fitness-coach",
   "name": "AI Fitness & Gym Coach",
-  "tagline": "Scientific workout splits, 1RM calculator, TDEE macros & AI gym coach.",
+  "tagline": "Workout plans, rep targets and recovery tips for your level.",
   "keywords": [
     "fitness ai",
     "gym coach",

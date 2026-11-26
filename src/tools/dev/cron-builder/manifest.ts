@@ -6,7 +6,7 @@ const manifest: ToolManifest = {
   "category": "generators",
   "slug": "cron-builder",
   "name": "Cron Expression Helper",
-  "tagline": "Validate & explain cron expressions.",
+  "tagline": "Build a cron expression and see when it runs.",
   "keywords": [
     "cron helper",
     "cron expression",

@@ -6,7 +6,7 @@ const manifest: ToolManifest = {
   "category": "plan",
   "slug": "planner",
   "name": "AI Planning Assistant",
-  "tagline": "AI-powered planning with milestones & checklists.",
+  "tagline": "Turn a goal into a plan with milestones and checklists.",
   "keywords": [
     "ai planner",
     "planning assistant",

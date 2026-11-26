@@ -326,13 +326,10 @@ export function MergeVideosEngine() {
             className="cursor-pointer space-y-2"
           >
             <Plus className="h-10 w-10 text-primary opacity-80 mx-auto" />
-            <h3 className="font-semibold text-base">Add Videos to Combine</h3>
-            <p className="text-xs text-muted-foreground">
-              Select multiple videos in any order. MP4, WebM, MOV supported up to 500MB each.
-            </p>
             <Button size="sm" className="gap-1.5 mt-1">
               <Upload className="h-3.5 w-3.5" /> Add Video Files
             </Button>
+            <p className="mt-3 text-sm text-muted-foreground">or drop videos here</p>
           </div>
         </CardContent>
       </Card>

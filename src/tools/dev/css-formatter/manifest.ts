@@ -6,7 +6,7 @@ const manifest: ToolManifest = {
   "category": "format-validate",
   "slug": "css-formatter",
   "name": "CSS Formatter",
-  "tagline": "Format & minify CSS.",
+  "tagline": "Format or minify CSS.",
   "keywords": [
     "css formatter",
     "format css",

@@ -167,7 +167,6 @@ export function CSVToExcelEngine() {
           <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-500/10 ring-1 ring-emerald-500/20 text-emerald-600">
             <FileSpreadsheet className="h-7 w-7" />
           </div>
-          <h3 className="font-semibold text-base mb-1">Drop your CSV or TSV file here</h3>
           <input
             ref={fileInputRef}
             type="file"
@@ -178,6 +177,7 @@ export function CSVToExcelEngine() {
           <Button onClick={(event) => { event.stopPropagation(); fileInputRef.current?.click(); }} className="rounded-lg gap-2 bg-emerald-600 hover:bg-emerald-700 text-white">
             <Upload className="h-4 w-4" /> Select CSV File
           </Button>
+          <p className="mt-3 text-sm text-muted-foreground">or drop a file here</p>
         </div>
       )}
 

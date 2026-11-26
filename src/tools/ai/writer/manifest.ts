@@ -6,7 +6,7 @@ const manifest: ToolManifest = {
   "category": "everyday",
   "slug": "writer",
   "name": "AI Text Generator",
-  "tagline": "Generate text content with AI chat.",
+  "tagline": "Draft emails, posts and short documents with AI.",
   "keywords": [
     "ai text generator",
     "ai writer",

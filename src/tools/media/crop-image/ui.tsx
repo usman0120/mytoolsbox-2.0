@@ -213,10 +213,6 @@ export function ImageCropperEngine() {
           <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-500/10 ring-1 ring-amber-500/20 text-amber-600">
             <CropIcon className="h-7 w-7" />
           </div>
-          <h3 className="font-semibold text-base mb-1">Drop image to crop</h3>
-          <p className="text-sm text-muted-foreground max-w-md mx-auto mb-4">
-            Crop photos, social banners, or create round avatar profile pictures with live canvas boundaries.
-          </p>
           <input
             ref={fileInputRef}
             type="file"
@@ -227,6 +223,7 @@ export function ImageCropperEngine() {
           <Button size="sm" className="rounded-xl gap-2 pointer-events-none bg-amber-600 hover:bg-amber-700 text-white">
             <Upload className="h-4 w-4" /> Select Image
           </Button>
+          <p className="mt-3 text-sm text-muted-foreground">or drop an image here</p>
         </div>
       )}
 

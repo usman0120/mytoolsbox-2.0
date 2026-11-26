@@ -3,178 +3,47 @@ import { NextRequest } from "next/server";
 
 export const runtime = "nodejs";
 
+// Brand mark (public/brand/logo-mark.svg): ink tile, open box, lime lid.
+const BOX = "M18 28v12.5a8.5 8.5 0 0 0 8.5 8.5h11a8.5 8.5 0 0 0 8.5-8.5V28";
+
+/** Social preview image in the brand style. ?title=&description=&category= */
 export async function GET(request: NextRequest) {
   try {
     const { searchParams } = new URL(request.url);
-
-    const title = searchParams.get("title")?.slice(0, 90) || "MyToolsBox";
-    const description =
-      searchParams.get("description")?.slice(0, 160) ||
-      "Fast, private, client-side tools and utilities that run directly in your browser.";
-    const category = searchParams.get("category") || "Tools";
-    const badge = searchParams.get("badge") || "100% Client-Side";
+    const title = searchParams.get("title")?.slice(0, 90) || "Get small jobs done.";
+    const description = searchParams.get("description")?.slice(0, 160) || "Free tools for PDFs, images, video, code, maths and more. Files never leave your device.";
+    const category = searchParams.get("category")?.slice(0, 30) || "";
 
     return new ImageResponse(
       (
-        <div
-          style={{
-            height: "100%",
-            width: "100%",
-            display: "flex",
-            flexDirection: "column",
-            justifyContent: "space-between",
-            padding: "60px 70px",
-            backgroundColor: "#070b14",
-            backgroundImage:
-              "radial-gradient(circle at 15% 20%, rgba(59, 130, 246, 0.22) 0%, transparent 45%), radial-gradient(circle at 85% 80%, rgba(139, 92, 246, 0.22) 0%, transparent 45%)",
-            color: "#ffffff",
-            fontFamily: "sans-serif",
-          }}
-        >
-          {/* Top Header */}
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-              width: "100%",
-            }}
-          >
-            <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
-              <div
-                style={{
-                  width: "48px",
-                  height: "48px",
-                  borderRadius: "14px",
-                  background: "linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%)",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  fontSize: "24px",
-                  fontWeight: 900,
-                  color: "#ffffff",
-                  boxShadow: "0 8px 24px rgba(59, 130, 246, 0.4)",
-                }}
-              >
-                M
-              </div>
-              <div style={{ display: "flex", alignItems: "baseline", gap: "2px" }}>
-                <span style={{ fontSize: "28px", fontWeight: 800, letterSpacing: "-0.5px" }}>
-                  MyToolsBox
-                </span>
-                <span style={{ fontSize: "20px", fontWeight: 700, color: "#60a5fa" }}>
-                  .me
-                </span>
-              </div>
-            </div>
-
-            {/* Privacy Badge */}
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: "8px",
-                padding: "8px 18px",
-                borderRadius: "999px",
-                backgroundColor: "rgba(16, 185, 129, 0.12)",
-                border: "1px solid rgba(16, 185, 129, 0.3)",
-                color: "#34d399",
-                fontSize: "15px",
-                fontWeight: 600,
-              }}
-            >
-              <span>🔒</span>
-              <span>{badge}</span>
-            </div>
+        <div style={{ height: "100%", width: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "64px 72px", backgroundColor: "#141416", color: "#FAFAF9", fontFamily: "sans-serif" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "18px" }}>
+            <svg width="64" height="64" viewBox="0 0 64 64">
+              <rect width="64" height="64" rx="15" fill="#232327" />
+              <path d={BOX} fill="none" stroke="#FFFFFF" strokeWidth="7" strokeLinecap="round" />
+              <rect x="17" y="14.5" width="30" height="7.5" rx="3.75" fill="#C6F432" transform="rotate(-9 32 18.25)" />
+            </svg>
+            <span style={{ fontSize: "34px", fontWeight: 700, letterSpacing: "-0.5px" }}>MyToolsBox</span>
           </div>
 
-          {/* Center Main Content */}
-          <div
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              gap: "18px",
-              maxWidth: "1050px",
-            }}
-          >
-            {/* Category Tag */}
-            <div style={{ display: "flex" }}>
-              <span
-                style={{
-                  padding: "6px 14px",
-                  borderRadius: "8px",
-                  backgroundColor: "rgba(59, 130, 246, 0.15)",
-                  border: "1px solid rgba(59, 130, 246, 0.35)",
-                  color: "#93c5fd",
-                  fontSize: "14px",
-                  fontWeight: 700,
-                  textTransform: "uppercase",
-                  letterSpacing: "1px",
-                }}
-              >
-                {category}
-              </span>
-            </div>
-
-            {/* Title */}
-            <h1
-              style={{
-                fontSize: title.length > 35 ? "50px" : "58px",
-                fontWeight: 800,
-                lineHeight: 1.15,
-                letterSpacing: "-1.5px",
-                margin: 0,
-                color: "#f8fafc",
-              }}
-            >
-              {title}
-            </h1>
-
-            {/* Description */}
-            <p
-              style={{
-                fontSize: "22px",
-                lineHeight: 1.45,
-                color: "#94a3b8",
-                margin: 0,
-              }}
-            >
-              {description}
-            </p>
+          <div style={{ display: "flex", flexDirection: "column", gap: "20px", maxWidth: "1000px" }}>
+            {category && <span style={{ display: "flex", fontSize: "20px", fontWeight: 600, color: "#C6F432", textTransform: "uppercase", letterSpacing: "2px" }}>{category}</span>}
+            <span style={{ fontSize: title.length > 35 ? "60px" : "72px", fontWeight: 800, lineHeight: 1.08, letterSpacing: "-2px" }}>{title}</span>
+            <span style={{ fontSize: "26px", lineHeight: 1.4, color: "#A8A29E" }}>{description}</span>
           </div>
 
-          {/* Bottom Trust Indicators */}
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: "28px",
-              paddingTop: "24px",
-              borderTop: "1px solid rgba(255, 255, 255, 0.1)",
-            }}
-          >
-            <div style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "16px", color: "#cbd5e1" }}>
-              <span style={{ color: "#38bdf8" }}>⚡</span>
-              <span>Instant In-Browser Execution</span>
-            </div>
-            <div style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "16px", color: "#cbd5e1" }}>
-              <span style={{ color: "#34d399" }}>🛡️</span>
-              <span>Files Never Leave Your Device</span>
-            </div>
-            <div style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "16px", color: "#cbd5e1" }}>
-              <span style={{ color: "#a78bfa" }}>✨</span>
-              <span>Free & Unlimited Use</span>
-            </div>
+          <div style={{ display: "flex", gap: "32px", fontSize: "20px", color: "#D6D3D1" }}>
+            <span>Files stay on your device</span>
+            <span style={{ color: "#57534E" }}>·</span>
+            <span>No sign-up</span>
+            <span style={{ color: "#57534E" }}>·</span>
+            <span>No ads</span>
           </div>
         </div>
       ),
-      {
-        width: 1200,
-        height: 630,
-      }
+      { width: 1200, height: 630 },
     );
   } catch (e: unknown) {
-    const errorMsg = e instanceof Error ? e.message : "Error generating OG image";
-    return new Response(errorMsg, { status: 500 });
+    return new Response(e instanceof Error ? e.message : "Error generating image", { status: 500 });
   }
 }

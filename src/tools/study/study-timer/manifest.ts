@@ -6,7 +6,7 @@ const manifest: ToolManifest = {
   "category": "planning",
   "slug": "study-timer",
   "name": "Study Timer",
-  "tagline": "Track study time with subjects & streaks.",
+  "tagline": "Track study time by subject and keep a streak.",
   "keywords": [
     "study timer",
     "study tracker",

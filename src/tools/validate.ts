@@ -48,6 +48,8 @@ export function validateManifests(manifests: ToolManifest[]): Issue[] {
     if (!title || title.length > 60) err(m.id, `SEO title must be 1–60 chars (has ${title?.length ?? 0})`);
     if (description.length < 140 || description.length > 160) err(m.id, `meta description must be 140–160 chars (has ${description.length})`);
     if (!h1) err(m.id, "missing h1");
+    // Taglines are plain, job-first one-liners (docs/finalization.md finding 18).
+    if (/ai-powered|&/i.test(m.tagline)) err(m.id, `tagline must not use "AI-powered" or "&": ${m.tagline}`);
     if (/mytoolsbox/i.test(title)) err(m.id, "SEO title must not contain the brand (the layout adds it)");
     const text = [m.name, title, description, ...m.keywords, ...m.faq.flatMap((f) => [f.q, f.a])].join(" ");
     if (BRAND_WORDS.test(text)) err(m.id, "names another company's product");

@@ -198,7 +198,7 @@ export function SignInDialog({ open, onOpenChange }: SignInDialogProps) {
         {/* Header */}
         <div className="px-7 pt-8 pb-6 border-b border-border/50 bg-linear-to-br from-primary/10 via-primary/5 to-background text-center">
           <div className="flex justify-center mb-4">
-            <BrandLogo className="h-14" eager />
+            <BrandLogo className="h-14" />
           </div>
           <DialogTitle className="text-2xl font-semibold tracking-tight text-foreground">
             {mode === "signin" && "Welcome back"}

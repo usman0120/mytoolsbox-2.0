@@ -74,3 +74,8 @@
 | 2026-11-22 | Lint passes repo-wide: vendored public/pdfjs and public/excalidraw ignored; 67 legacy errors fixed | Definition of done |
 | 2026-11-22 | e2e suite rewritten for the new URLs: every sitemap page (200, h1, no runtime/hydration errors), phone fit, 404, sign-in, persistence, share links, flashcards; the old inventory-based specs removed | The old specs depended on a deleted audit script and pre-restructure URLs |
 | 2026-11-22 | Habit tracker migrates data from the old /tools/habit-tracker format (separate habit and entry keys) on first open; old keys kept as backup | The two live trackers were consolidated; without this, users of the old one would lose their habits |
+| 2026-11-26 | v1.0 polish (docs/finalization.md) runs on branch polish/v1, one commit per step | Each step shippable on its own |
+| 2026-11-26 | New logo from public/brand wired as an inline SVG (tile colour via --logo-tile, wordmark in currentColor) so one asset serves light and dark; favicon, PWA icons, JSON-LD and the OG image use the brand files; public/logo.png and public/icons removed | Finalization section 3 |
+| 2026-11-26 | How-to heading uses manifest howToTitle or "How to use {name}"; privacy copy is per template; the device badge shows only on file tools; Compress PDF moves to a new Docs "Optimize" category | Findings 1, 2, 8 (part), 15 |
+| 2026-11-26 | Production (VERCEL_ENV=production) refuses AI when Upstash isn't configured | Finding 3: in-memory counters don't hold on serverless |
+| 2026-11-26 | Taglines are job-first; check:tools rejects "AI-powered" and "&" in taglines; drop zones no longer repeat the H1 and the Tray hint line is gone | Findings 5 and 18 |

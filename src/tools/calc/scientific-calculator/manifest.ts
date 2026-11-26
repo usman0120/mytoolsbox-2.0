@@ -6,7 +6,7 @@ const manifest: ToolManifest = {
   "category": "maths",
   "slug": "scientific-calculator",
   "name": "Scientific Calculator",
-  "tagline": "Advanced calculator with trig, log, and more.",
+  "tagline": "A full scientific calculator with trig, logs and powers.",
   "keywords": [
     "scientific calculator",
     "trig calculator",

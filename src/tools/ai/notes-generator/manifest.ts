@@ -6,7 +6,7 @@ const manifest: ToolManifest = {
   "category": "learn",
   "slug": "notes-generator",
   "name": "AI Notes Generator",
-  "tagline": "AI-powered study notes generation.",
+  "tagline": "Turn a topic into clear study notes with key points.",
   "keywords": [
     "ai notes generator",
     "study notes",

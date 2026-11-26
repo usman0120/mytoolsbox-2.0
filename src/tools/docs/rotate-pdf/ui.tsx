@@ -233,10 +233,6 @@ export function RotatePdfEngine({ initialTool = "rotate" }: { initialTool?: Quic
           <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-500/10 ring-1 ring-emerald-500/20 text-emerald-600">
             <Paperclip className="h-7 w-7" />
           </div>
-          <h3 className="font-semibold text-base mb-1">Drop your PDF here for quick actions</h3>
-          <p className="text-sm text-muted-foreground max-w-md mx-auto mb-4">
-            Compress, watermark, rotate, or convert your PDF to Word & Text instantly with zero uploads.
-          </p>
           <input
             ref={fileInputRef}
             type="file"
@@ -247,6 +243,7 @@ export function RotatePdfEngine({ initialTool = "rotate" }: { initialTool?: Quic
           <Button onClick={(event) => { event.stopPropagation(); fileInputRef.current?.click(); }} className="rounded-lg gap-2 bg-emerald-600 hover:bg-emerald-700 text-white">
             <Upload className="h-4 w-4" /> Select PDF
           </Button>
+          <p className="mt-3 text-sm text-muted-foreground">or drop an image here</p>
         </div>
       )}
 

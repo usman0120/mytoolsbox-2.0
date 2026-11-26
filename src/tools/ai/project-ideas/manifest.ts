@@ -6,7 +6,7 @@ const manifest: ToolManifest = {
   "category": "build",
   "slug": "project-ideas",
   "name": "AI Project Ideas",
-  "tagline": "AI-generated project ideas with full specs.",
+  "tagline": "Get a buildable project idea with features and milestones.",
   "keywords": [
     "project ideas",
     "coding projects",

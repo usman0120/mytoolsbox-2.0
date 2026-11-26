@@ -6,7 +6,7 @@ const manifest: ToolManifest = {
   "category": "business-docs",
   "slug": "quotation-generator",
   "name": "Quotation Generator",
-  "tagline": "Create professional quotations.",
+  "tagline": "Make a price quote for a client and download it.",
   "keywords": [
     "quotation generator",
     "quote maker",

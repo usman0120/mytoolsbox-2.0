@@ -6,7 +6,7 @@ const manifest: ToolManifest = {
   "category": "business-docs",
   "slug": "invoice-generator",
   "name": "Invoice Maker",
-  "tagline": "Create professional invoices instantly.",
+  "tagline": "Make an invoice and download it as a PDF.",
   "keywords": [
     "invoice maker",
     "invoice generator",

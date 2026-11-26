@@ -6,7 +6,7 @@ const manifest: ToolManifest = {
   "category": "qr-barcodes",
   "slug": "barcode-generator",
   "name": "Barcode Generator",
-  "tagline": "Generate barcodes & QR codes.",
+  "tagline": "Make barcodes in common formats and download them.",
   "keywords": [
     "barcode generator",
     "ean13",

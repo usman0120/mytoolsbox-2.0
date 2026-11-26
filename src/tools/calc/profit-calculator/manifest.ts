@@ -6,7 +6,7 @@ const manifest: ToolManifest = {
   "category": "finance",
   "slug": "profit-calculator",
   "name": "Profit Calculator",
-  "tagline": "Calculate business profit & margins.",
+  "tagline": "Calculate profit and margin from revenue and costs.",
   "keywords": [
     "profit calculator",
     "profit margin",

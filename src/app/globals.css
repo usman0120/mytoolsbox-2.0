@@ -94,6 +94,7 @@
 }
 
 :root {
+  --logo-tile: #141416;
   --shell-header-height: 3.5rem;
   --shell-bottom-nav-height: 3.75rem;
 
@@ -149,6 +150,7 @@
 }
 
 .dark {
+  --logo-tile: #232327;
   --background: #0e0e10;
   --foreground: #f5f5f4;
   --card: #17171a;

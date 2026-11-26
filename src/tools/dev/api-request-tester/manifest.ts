@@ -6,7 +6,7 @@ const manifest: ToolManifest = {
   "category": "web-seo",
   "slug": "api-request-tester",
   "name": "API Request Builder",
-  "tagline": "Build & send HTTP requests.",
+  "tagline": "Send HTTP requests and inspect the response.",
   "keywords": [
     "api request",
     "http request",

@@ -75,3 +75,6 @@ const memoryStore: CounterStore = {
 };
 
 export const counterStore: CounterStore = url && token ? upstashStore : memoryStore;
+
+/** True when counters are shared across server instances (Upstash). In-memory counters are per instance. */
+export const sharedCounters = Boolean(url && token);

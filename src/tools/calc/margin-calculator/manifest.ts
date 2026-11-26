@@ -6,7 +6,7 @@ const manifest: ToolManifest = {
   "category": "finance",
   "slug": "margin-calculator",
   "name": "Margin Calculator",
-  "tagline": "Calculate profit margins & markup.",
+  "tagline": "Work out profit margin and markup from cost and price.",
   "keywords": [
     "margin calculator",
     "profit margin",
