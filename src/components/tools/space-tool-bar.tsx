@@ -15,8 +15,8 @@ const MAX_TABS = 8;
 function siblingTabs(space: Space, tools: ToolManifest[], current: ToolManifest): ToolManifest[] {
   const out: ToolManifest[] = [];
   const add = (t?: ToolManifest) => t && !out.includes(t) && out.length < MAX_TABS && out.push(t);
-  // The current tool leads unless it is already featured, so it's visible without scrolling on phones.
-  if (!space.featured.includes(current.slug)) add(current);
+  // The current tool always leads, so it's visible without scrolling on phones.
+  add(current);
   space.featured.forEach((slug) => add(tools.find((t) => t.slug === slug)));
   const byCat = space.categories.map((c) => tools.filter((t) => t.category === c.id));
   for (let i = 0; out.length < MAX_TABS && byCat.some((g) => g[i]); i++) byCat.forEach((g) => add(g[i]));

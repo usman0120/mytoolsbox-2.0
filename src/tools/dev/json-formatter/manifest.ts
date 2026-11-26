@@ -23,7 +23,7 @@ const manifest: ToolManifest = {
     "validate json",
     "tree view"
   ],
-  "template": "file",
+  "template": "text",
   "input": [
     {
       "type": "json",

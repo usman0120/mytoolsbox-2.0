@@ -1,18 +1,22 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight, Check, Inbox, Upload } from "lucide-react";
 import { addToTray, getTrayFile, type TrayItem } from "@/runtime/file-store";
 import { acceptsFile, portTypeOf, type CatalogEntry } from "@/runtime/ports";
 import { useShell } from "@/components/shell/shell-store";
 import { cn } from "@/lib/utils";
 import { recordCompletedTask } from "@/components/pwa/pwa-client";
+import { ToolContext, type ToolLink } from "./tool-context";
 
 interface Props {
   toolId: string;
   /** Tools that can take this tool's results, for "Continue with…". */
   next: CatalogEntry[];
+  /** Same-category tools and Flows for the result rail. */
+  siblings?: ToolLink[];
+  flows?: ToolLink[];
   children: React.ReactNode;
 }
 
@@ -35,13 +39,21 @@ function pickInput(root: HTMLElement, file: File): HTMLInputElement | null {
  * drop or paste files anywhere on the tool, open files sent from the Tray (?tray=id),
  * keep added files and downloaded results in the Tray, and offer "Continue with…".
  */
-export function ToolSurface({ toolId, next, children }: Props) {
+export function ToolSurface({ toolId, next, siblings = [], flows = [], children }: Props) {
   const root = useRef<HTMLDivElement>(null);
   const feeding = useRef(false);
   const [dragging, setDragging] = useState(false);
   const [result, setResult] = useState<TrayItem | null>(null);
   const [notice, setNotice] = useState("");
   const setTray = useShell((s) => s.setTray);
+  // Templates with their own result card (FileTool) take over "Continue with…".
+  const [owned, setOwned] = useState(false);
+  const ctx = useMemo(() => ({ toolId, next, siblings, flows, ownResults: () => setOwned(true) }), [toolId, next, siblings, flows]);
+  const ownedRef = useRef(false);
+  useEffect(() => {
+    ownedRef.current = owned;
+  }, [owned]);
+
 
   /** Hands files to the tool's own file input, as if the user had picked them. */
   const feed = useCallback((files: File[]): boolean => {
@@ -119,7 +131,7 @@ export function ToolSurface({ toolId, next, children }: Props) {
       void addToTray(blob, { origin: toolId, kind: "result", name })
         .then((item) => {
           if (!item) return;
-          setResult(item);
+          if (!ownedRef.current) setResult(item);
           recordCompletedTask();
         })
         .catch(() => {});
@@ -152,6 +164,33 @@ export function ToolSurface({ toolId, next, children }: Props) {
     return () => document.removeEventListener("paste", onPaste);
   }, [feed]);
 
+  // Drop files anywhere on the page, not only on the tool (the whole page is a drop target).
+  useEffect(() => {
+    const isFiles = (e: DragEvent) => [...(e.dataTransfer?.types ?? [])].includes("Files");
+    const over = (e: DragEvent) => {
+      if (!isFiles(e) || !root.current || !fileInputs(root.current).length || root.current.contains(e.target as Node)) return;
+      e.preventDefault();
+      setDragging(true);
+    };
+    const drop = (e: DragEvent) => {
+      if (!isFiles(e) || !root.current || root.current.contains(e.target as Node) || !fileInputs(root.current).length) return;
+      e.preventDefault();
+      setDragging(false);
+      feed([...(e.dataTransfer?.files ?? [])]);
+    };
+    const leave = (e: DragEvent) => {
+      if (!e.relatedTarget) setDragging(false);
+    };
+    window.addEventListener("dragover", over);
+    window.addEventListener("drop", drop);
+    window.addEventListener("dragleave", leave);
+    return () => {
+      window.removeEventListener("dragover", over);
+      window.removeEventListener("drop", drop);
+      window.removeEventListener("dragleave", leave);
+    };
+  }, [feed]);
+
   const hasFiles = (e: React.DragEvent) => [...e.dataTransfer.types].includes("Files");
   const resultType = result ? portTypeOf(result.mime, result.name) : null;
   const continueWith = resultType ? next.filter((t) => t.id !== toolId && acceptsFile(t, resultType)).slice(0, 5) : [];
@@ -177,7 +216,7 @@ export function ToolSurface({ toolId, next, children }: Props) {
         feed([...e.dataTransfer.files]);
       }}
     >
-      {children}
+      <ToolContext.Provider value={ctx}>{children}</ToolContext.Provider>
 
       {dragging && (
         <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center rounded-2xl border-2 border-dashed border-[var(--space,var(--ring))] bg-background/85 backdrop-blur-sm">

@@ -133,7 +133,7 @@ const UI: Record<string, ComponentType<Record<string, unknown>>> = {
   "calc.roi-calculator": ui(() => import("./calc/roi-calculator/ui").then((m) => m.ROICalculatorEngine)),
   "calc.break-even-calculator": ui(() => import("./calc/break-even-calculator/ui").then((m) => m.BreakEvenCalculatorEngine)),
   "calc.budget-planner": ui(() => import("./calc/budget-planner/ui").then((m) => m.BudgetPlannerEngine)),
-  "calc.bmi-calculator": ui(() => import("./calc/bmi-calculator/ui").then((m) => m.BMICalculatorEngine)),
+  "calc.bmi-calculator": clientUi(() => import("./calc/bmi-calculator/ui").then((m) => m.BMICalculatorEngine)),
   "calc.percentage-calculator": ui(() => import("./calc/percentage-calculator/ui").then((m) => m.PercentageCalculatorEngine)),
   "calc.scientific-calculator": ui(() => import("./calc/scientific-calculator/ui").then((m) => m.ScientificCalculatorEngine)),
   "calc.statistics-calculator": ui(() => import("./calc/statistics-calculator/ui").then((m) => m.StatisticsCalculatorEngine)),

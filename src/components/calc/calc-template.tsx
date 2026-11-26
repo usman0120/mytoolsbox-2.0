@@ -7,6 +7,8 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { useSavedItem } from "@/lib/workspace/use-saved-item";
+import Link from "next/link";
+import { useToolContext } from "@/components/tools/tool-context";
 import { cn } from "@/lib/utils";
 import type { CalcDef, CalcResult, Chart, Field, Values } from "@/lib/calc/types";
 
@@ -87,6 +89,7 @@ export function CalcTemplate({ def, toolId, title }: { def: CalcDef; toolId: str
   }, [def, raw, units]);
 
   const { save, saving } = useSavedItem("calc", toolId, () => undefined);
+  const siblings = useToolContext()?.siblings ?? [];
   const ok = !("error" in result);
 
   const summary = () => {
@@ -97,19 +100,28 @@ export function CalcTemplate({ def, toolId, title }: { def: CalcDef; toolId: str
   };
 
   return (
-    <div className="grid gap-4 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)]">
-      <form className="space-y-4 self-start rounded-xl border bg-card p-4" onSubmit={(e) => e.preventDefault()} aria-label="Inputs">
+    <div className="grid gap-4 lg:grid-cols-12 lg:gap-6">
+      <form className="space-y-4 self-start rounded-xl border bg-card p-4 md:p-5 lg:col-span-5" onSubmit={(e) => e.preventDefault()} aria-label="Inputs">
         {def.fields.map((f) => (
           <FieldInput key={f.key} f={f} value={raw[f.key] ?? ""} unit={units[f.key]} onChange={(v) => set(f.key, v)} onUnit={(u) => setUnit(f.key, u)} />
         ))}
       </form>
 
-      <div className="min-w-0 space-y-4">
-        <section aria-live="polite" className="rounded-xl border bg-card p-5">
+      <div className="min-w-0 space-y-4 lg:sticky lg:top-[calc(var(--shell-header-height)+3.75rem)] lg:col-span-7 lg:self-start">
+        <section aria-live="polite" className="rounded-xl border bg-card p-5 md:p-6">
           {ok ? (
             <ResultView r={result as CalcResult} />
           ) : (
             <p className="text-sm text-muted-foreground">{(result as { error: string }).error}</p>
+          )}
+          {(def.formulas?.length || def.method) && (
+            <details className="mt-4 border-t pt-3" open>
+              <summary className="cursor-pointer text-sm font-semibold">How it&apos;s calculated</summary>
+              {def.formulas?.map((tex) => (
+                <div key={tex} className="mt-3 overflow-x-auto" dangerouslySetInnerHTML={{ __html: katex.renderToString(tex, { displayMode: true, throwOnError: false }) }} />
+              ))}
+              {def.method && <p className="mt-2 text-sm leading-6 text-muted-foreground">{def.method}</p>}
+            </details>
           )}
           <div className="mt-4 flex flex-wrap gap-2 border-t pt-3">
             <Button variant="outline" size="sm" disabled={!ok} onClick={() => navigator.clipboard.writeText(location.href).then(() => toast.success("Link copied. It opens with these numbers."))}>
@@ -123,16 +135,6 @@ export function CalcTemplate({ def, toolId, title }: { def: CalcDef; toolId: str
             </Button>
           </div>
         </section>
-
-        {(def.formulas?.length || def.method) && (
-          <section className="rounded-xl border bg-card p-5">
-            <h2 className="text-sm font-semibold">How it&apos;s calculated</h2>
-            {def.formulas?.map((tex) => (
-              <div key={tex} className="mt-3 overflow-x-auto" dangerouslySetInnerHTML={{ __html: katex.renderToString(tex, { displayMode: true, throwOnError: false }) }} />
-            ))}
-            {def.method && <p className="mt-3 text-sm leading-6 text-muted-foreground">{def.method}</p>}
-          </section>
-        )}
 
         {def.disclaimer && (
           <p className="text-xs leading-5 text-muted-foreground">
@@ -155,6 +157,21 @@ export function CalcTemplate({ def, toolId, title }: { def: CalcDef; toolId: str
               </>
             ) : null}
           </p>
+        )}
+
+        {siblings.length > 0 && (
+          <nav aria-label="Related calculators" className="text-sm">
+            <p className="mb-2 font-semibold">Related calculators</p>
+            <ul className="flex flex-wrap gap-2">
+              {siblings.map((s) => (
+                <li key={s.url}>
+                  <Link href={s.url} className="inline-flex rounded-full border px-3 py-1.5 transition-colors duration-150 hover:border-foreground/30 hover:bg-muted">
+                    {s.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         )}
       </div>
     </div>
@@ -219,8 +236,9 @@ function ResultView({ r }: { r: CalcResult }) {
       <div>
         <p className="text-sm text-muted-foreground">{r.primary.label}</p>
         <p className="tabular mt-1 text-[34px] leading-tight font-bold break-words md:text-[40px]">{r.primary.value}</p>
-        {r.primary.sub && <p className="mt-1 text-sm text-muted-foreground">{r.primary.sub}</p>}
+        {r.primary.sub && <p className="mt-1 text-base font-medium">{r.primary.sub}</p>}
       </div>
+      {r.scale && <ScaleView s={r.scale} />}
       {r.rows && r.rows.length > 0 && (
         <dl className="grid gap-x-6 gap-y-2 sm:grid-cols-2">
           {r.rows.map((x) => (
@@ -323,5 +341,30 @@ function ChartView({ c }: { c: Chart }) {
         ))}
       </figcaption>
     </figure>
+  );
+}
+
+function ScaleView({ s }: { s: NonNullable<CalcResult["scale"]> }) {
+  const span = s.max - s.min;
+  const widths = s.bands.map((b, i) => ((Math.min(b.to, s.max) - (i ? s.bands[i - 1].to : s.min)) / span) * 100);
+  const at = `${Math.min(100, Math.max(0, ((s.value - s.min) / span) * 100))}%`;
+  return (
+    <div aria-hidden className="pt-2">
+      <div className="relative">
+        <div className="flex h-2.5 overflow-hidden rounded-full">
+          {s.bands.map((b, i) => (
+            <span key={b.label} style={{ width: `${widths[i]}%`, background: b.color }} />
+          ))}
+        </div>
+        <span className="absolute -top-1 size-4.5 -translate-x-1/2 rounded-full border-2 border-background bg-foreground shadow" style={{ left: at }} />
+      </div>
+      <div className="mt-2 flex text-[13px] text-muted-foreground">
+        {s.bands.map((b, i) => (
+          <span key={b.label} style={{ width: `${widths[i]}%` }} className="truncate">
+            {b.label}
+          </span>
+        ))}
+      </div>
+    </div>
   );
 }

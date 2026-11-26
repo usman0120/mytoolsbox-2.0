@@ -33,6 +33,8 @@ export interface CalcResult {
   chart?: Chart;
   /** One or two plain sentences describing what the numbers mean. */
   note?: string;
+  /** Where the value sits on a banded scale (BMI, eGFR…). Bands run from `min` up to each `to`. */
+  scale?: { min: number; max: number; value: number; bands: { to: number; label: string; color: string }[] };
 }
 
 export interface CalcDef {

@@ -47,9 +47,11 @@ for (let chunk = 0; chunk < CHUNKS; chunk++) {
 }
 
 test("key templates fit a phone screen", async ({ page }) => {
+  // Eight pages while the sitemap crawls share one local server: allow for that load.
+  test.setTimeout(120_000);
   await page.setViewportSize({ width: 375, height: 812 });
-  for (const path of ["/", "/media", "/docs/merge-pdf", "/calc/mortgage-calculator", "/create/design", "/study/periodic-table", "/me", "/guides"]) {
-    await page.goto(path);
+  for (const path of ["/", "/media", "/docs/merge-pdf", "/docs/compress-pdf", "/dev/json-formatter", "/calc/bmi-calculator", "/ai/math-solver", "/create/design", "/study/periodic-table", "/me", "/guides"]) {
+    await page.goto(path, { waitUntil: "domcontentloaded" });
     await expect(page.locator("h1").first()).toBeVisible();
     expect(await noOverflow(page), `${path} scrolls sideways`).toBe(true);
   }
@@ -75,10 +77,10 @@ test("no sign-in anywhere; favorites stay in Your stuff on this device", async (
   await page.goto("/calc/bmi-calculator");
   await page.getByRole("button", { name: "Add BMI Calculator to favorites" }).click();
   await expect(page.getByRole("button", { name: "Remove BMI Calculator from favorites" })).toBeVisible();
-  await page.goto("/me");
+  await page.goto("/me", { waitUntil: "domcontentloaded" });
   await expect(page.getByRole("heading", { name: "Your stuff", level: 1 })).toBeVisible();
   await expect(page.getByRole("main").getByText("BMI Calculator").first()).toBeVisible({ timeout: 10_000 });
-  await page.reload();
+  await page.reload({ waitUntil: "domcontentloaded" });
   await expect(page.getByRole("main").getByText("BMI Calculator").first()).toBeVisible({ timeout: 10_000 });
 });
 

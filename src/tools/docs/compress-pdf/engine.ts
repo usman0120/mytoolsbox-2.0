@@ -76,3 +76,26 @@ export async function compressPDF(
     };
   }
 }
+export interface RasterPage {
+  /** JPEG bytes of the rendered page. */
+  jpeg: Uint8Array;
+  /** Page size in PDF points, as displayed. */
+  width: number;
+  height: number;
+}
+
+/**
+ * "Smallest" level: rebuilds a PDF from page images rendered elsewhere (pdf.js in the browser).
+ * Much smaller for scans and image-heavy files; text is no longer selectable.
+ */
+export async function pdfFromPageImages(pages: RasterPage[]): Promise<Uint8Array> {
+  if (!pages.length) throw new Error("No pages to rebuild.");
+  const doc = await PDFDocument.create();
+  doc.setProducer("MyToolsBox");
+  doc.setCreator("MyToolsBox");
+  for (const p of pages) {
+    const img = await doc.embedJpg(p.jpeg);
+    doc.addPage([p.width, p.height]).drawImage(img, { x: 0, y: 0, width: p.width, height: p.height });
+  }
+  return doc.save({ useObjectStreams: true });
+}
