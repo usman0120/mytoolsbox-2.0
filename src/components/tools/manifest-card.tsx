@@ -10,7 +10,7 @@ export function ManifestCard({ tool, className }: { tool: ToolManifest; classNam
     <Link
       href={toolUrl(tool)}
       className={cn(
-        "group flex flex-col gap-3 rounded-xl border bg-card p-4 transition-[border-color,box-shadow] duration-150 hover:border-foreground/20 hover:shadow-md focus-visible:outline-2",
+        "group flex flex-col gap-3 rounded-xl border bg-card p-4 transition-[border-color] duration-150 hover:border-foreground/30 focus-visible:outline-2",
         className,
       )}
     >

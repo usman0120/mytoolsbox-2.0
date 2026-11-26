@@ -52,7 +52,7 @@ export default function Home() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(ld) }} />
 
-      <section className="mx-auto flex max-w-[1200px] flex-col items-start px-4 pt-12 pb-6 md:px-6 md:pt-20 lg:px-8">
+      <section className="container-content flex flex-col items-start pt-12 pb-6 md:pt-20">
         <h1 className="max-w-3xl text-[40px] leading-[1.05] font-bold md:text-[60px]">Get small jobs done.</h1>
         <p className="mt-4 max-w-xl text-lg text-muted-foreground md:text-xl">
           Shrink a PDF, resize a photo, solve an equation, format JSON. {TOOL_MANIFESTS.length} free tools that run on your device.
@@ -70,7 +70,7 @@ export default function Home() {
 
       <JumpBackIn tools={jumpIndex} />
 
-      <section aria-labelledby="spaces" className="mx-auto max-w-[1200px] px-4 py-12 md:px-6 lg:px-8">
+      <section aria-labelledby="spaces" className="container-content py-12">
         <h2 id="spaces" className="mb-5 text-2xl font-semibold md:text-[32px]">
           Pick a Space
         </h2>
@@ -102,7 +102,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section aria-labelledby="popular" className="mx-auto max-w-[1200px] px-4 pb-12 md:px-6 lg:px-8">
+      <section aria-labelledby="popular" className="container-content pb-12">
         <div className="mb-5 flex items-baseline justify-between gap-4">
           <h2 id="popular" className="text-2xl font-semibold md:text-[32px]">
             Popular right now
@@ -119,7 +119,7 @@ export default function Home() {
       </section>
 
       <section aria-labelledby="flows" className="border-y bg-card">
-        <div className="mx-auto max-w-[1200px] px-4 py-12 md:px-6 lg:px-8">
+        <div className="container-content py-12">
           <div className="max-w-xl">
             <h2 id="flows" className="text-2xl font-semibold md:text-[32px]">
               Chain tools into Flows
@@ -147,7 +147,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section aria-labelledby="why" className="mx-auto max-w-[1200px] px-4 py-14 md:px-6 lg:px-8">
+      <section aria-labelledby="why" className="container-content py-14">
         <h2 id="why" className="text-2xl font-semibold md:text-[32px]">
           Why {SITE_CONFIG.name}
         </h2>

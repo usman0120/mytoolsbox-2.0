@@ -68,7 +68,7 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 border-b bg-background/85 backdrop-blur-md supports-[backdrop-filter]:bg-background/75">
-      <div className="mx-auto flex h-[var(--shell-header-height)] max-w-[1400px] items-center gap-2 px-4 md:px-6 lg:px-8">
+      <div className="container-wide flex h-[var(--shell-header-height)] items-center gap-2">
         <Link href="/" aria-label={`${SITE_CONFIG.name} home`} className="mr-1 flex shrink-0 items-center gap-2">
           <BrandLogo className="h-7 max-[380px]:hidden" />
           <BrandLogo mark className="hidden h-7 max-[380px]:block" />

@@ -19,7 +19,7 @@ export function SiteFooter() {
   const apps = FOOTER_PLATFORM_SECTIONS.slice(0, 4);
   return (
     <footer className="border-t bg-card pb-[calc(var(--shell-bottom-nav-height)+env(safe-area-inset-bottom))] md:pb-0">
-      <div className="mx-auto max-w-[1400px] px-4 py-12 md:px-6 lg:px-8">
+      <div className="container-wide py-12">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,280px)_1fr]">
           <div>
             <Link href="/" className="inline-flex items-center gap-2" aria-label={`${SITE_CONFIG.name} home`}>

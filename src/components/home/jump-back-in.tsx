@@ -35,7 +35,7 @@ export function JumpBackIn({ tools }: { tools: Entry[] }) {
   if (!items.length) return null;
 
   return (
-    <section aria-labelledby="jump-back-in" className="mx-auto max-w-[1200px] px-4 pt-6 md:px-6 lg:px-8">
+    <section aria-labelledby="jump-back-in" className="container-content pt-6">
       <div className="mb-3 flex items-center justify-between">
         <h2 id="jump-back-in" className="font-sans text-sm font-semibold text-muted-foreground">
           Jump back in

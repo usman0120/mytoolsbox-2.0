@@ -13,8 +13,11 @@ export interface Space {
   name: string;
   /** URL segment; `ai` lives at /ai. */
   slug: string;
-  /** CSS colour token, e.g. `var(--color-space-docs)`. */
+  /** CSS colour token, e.g. `var(--color-space-docs)`. Bars, chips and glyphs. */
   color: string;
+  /** Strong colour for primary buttons (4.5:1 with `strongForeground`), e.g. `var(--color-space-docs-strong)`. */
+  strong: string;
+  strongForeground: string;
   tagline: string;
   description: string;
   categories: SpaceCategory[];
@@ -35,6 +38,8 @@ export const SPACES: Space[] = [
     name: "Docs",
     slug: "docs",
     color: "var(--color-space-docs)",
+    strong: "var(--color-space-docs-strong)",
+    strongForeground: "#ffffff",
     tagline: "PDFs and office files",
     description: "Merge, split, compress, convert, sign and protect PDFs and office documents on your device.",
     categories: c(["organize", "Organize"], ["optimize", "Optimize"], ["convert", "Convert"], ["edit-sign", "Edit & sign"], ["secure", "Secure"], ["ocr", "OCR"]),
@@ -57,6 +62,8 @@ export const SPACES: Space[] = [
     name: "Media",
     slug: "media",
     color: "var(--color-space-media)",
+    strong: "var(--color-space-media-strong)",
+    strongForeground: "#ffffff",
     tagline: "Images, video and audio",
     description: "Compress, resize and convert photos, trim video, make GIFs and edit audio without uploading.",
     categories: c(["image-edit", "Image edit"], ["image-convert", "Image convert"], ["video", "Video"], ["audio", "Audio"], ["ai-image", "AI image"]),
@@ -79,6 +86,8 @@ export const SPACES: Space[] = [
     name: "Create",
     slug: "create",
     color: "var(--color-space-create)",
+    strong: "var(--color-space-create-strong)",
+    strongForeground: "#ffffff",
     tagline: "Design and visual thinking",
     description: "Design social posts, draw diagrams, sketch on a whiteboard and make QR codes and palettes.",
     categories: c(["design", "Design canvas"], ["diagrams", "Diagrams"], ["whiteboard", "Whiteboard"], ["qr-barcodes", "QR & barcodes"], ["social-sizes", "Social sizes"]),
@@ -101,6 +110,8 @@ export const SPACES: Space[] = [
     name: "Dev",
     slug: "dev",
     color: "var(--color-space-dev)",
+    strong: "var(--color-space-dev-strong)",
+    strongForeground: "#ffffff",
     tagline: "Developer utilities",
     description: "Format JSON, test regex, decode JWTs, hash, encode and generate. Fast, keyboard-first and offline.",
     categories: c(["format-validate", "Format & validate"], ["encode-decode", "Encode & decode"], ["generators", "Generators"], ["web-seo", "Web & SEO"], ["docs-diagrams", "Docs & diagrams"]),
@@ -123,6 +134,8 @@ export const SPACES: Space[] = [
     name: "Study",
     slug: "study",
     color: "var(--color-space-study)",
+    strong: "var(--color-space-study-strong)",
+    strongForeground: "#ffffff",
     tagline: "Learning and academic work",
     description: "Solve maths step by step, cite sources, make flashcards, plan study time and calculate grades.",
     categories: c(["maths", "Maths"], ["writing-citing", "Writing & citing"], ["exam-prep", "Exam prep"], ["planning", "Planning"], ["grades", "Grades"]),
@@ -145,6 +158,8 @@ export const SPACES: Space[] = [
     name: "Calc",
     slug: "calc",
     color: "var(--color-space-calc)",
+    strong: "var(--color-space-calc-strong)",
+    strongForeground: "#ffffff",
     tagline: "Calculators and converters",
     description: "Finance, health, maths, science, engineering, date and farming calculators with the formula shown.",
     categories: c(
@@ -170,6 +185,8 @@ export const SPACES: Space[] = [
     name: "Work",
     slug: "work",
     color: "var(--color-space-work)",
+    strong: "var(--color-space-work-strong)",
+    strongForeground: "#ffffff",
     tagline: "Writing, office and productivity",
     description: "Count and clean text, make invoices and resumes, write emails and keep tasks and habits on track.",
     categories: c(["text", "Text tools"], ["business-docs", "Business docs"], ["career", "Career"], ["productivity", "Productivity"]),
@@ -192,6 +209,8 @@ export const SPACES: Space[] = [
     name: "AI Studio",
     slug: "ai",
     color: "var(--color-space-ai)",
+    strong: "var(--color-space-ai-strong)",
+    strongForeground: "var(--ai-strong-foreground)",
     tagline: "Focused AI assistants",
     description: "Task-tuned AI apps for maths, farming, projects, planning, writing and careers. Free daily allowance.",
     categories: c(["learn", "Learn"], ["build", "Build"], ["plan", "Plan"], ["grow", "Grow"], ["everyday", "Everyday"]),

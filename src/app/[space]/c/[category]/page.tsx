@@ -57,7 +57,7 @@ export default async function CategoryPage({ params }: Props) {
     <div style={{ "--space": space.color } as React.CSSProperties}>
       <div className="h-1 bg-[var(--space)]" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbLd(crumbs)) }} />
-      <div className="mx-auto max-w-[1200px] px-4 py-8 md:px-6 lg:px-8">
+      <div className="container-content py-8">
         <Breadcrumbs items={crumbs} />
         <h1 className="mt-4 text-[32px] leading-tight font-bold">
           {category.name} <span className="text-muted-foreground">· {space.name}</span>

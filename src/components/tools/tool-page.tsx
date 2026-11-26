@@ -9,6 +9,7 @@ import { FaqList } from "@/components/tools/faq-list";
 import { ManifestCard } from "@/components/tools/manifest-card";
 import { ToolActions } from "@/components/tools/tool-actions";
 import { ToolSurface } from "@/components/tools/tool-surface";
+import { SpaceToolBar } from "@/components/tools/space-tool-bar";
 import { compactCatalog } from "@/tools/catalog";
 import { breadcrumbLd, faqLd, jsonLd, toolLd } from "@/lib/seo/manifest";
 
@@ -38,18 +39,21 @@ export function ToolPageView({ tool, space, variant }: { tool: ToolManifest; spa
   ];
 
   return (
-    <div style={{ "--space": space.color } as React.CSSProperties}>
-      <div className="h-1 bg-[var(--space)]" />
+    <div
+      className="space-scope"
+      style={{ "--space": space.color, "--space-strong": space.strong, "--space-strong-foreground": space.strongForeground } as React.CSSProperties}
+    >
+      <SpaceToolBar space={space} current={tool} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLd([...toolLd(tool), faqLd(tool.faq), breadcrumbLd(crumbs)]) }}
       />
 
-      <div className="mx-auto max-w-[1400px] px-4 pt-5 md:px-6 lg:px-8">
+      <div className="container-wide pt-5">
         <Breadcrumbs items={crumbs} />
         <header className="mt-4 flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
           <div className="min-w-0">
-            <h1 className="text-[28px] leading-tight font-bold md:text-[32px]">{variant?.h1 ?? tool.seo.h1}</h1>
+            <h1 className="text-[26px] leading-tight font-bold md:text-[32px]">{variant?.h1 ?? tool.seo.h1}</h1>
             <p className="mt-1.5 text-muted-foreground">{variant?.tagline ?? tool.tagline}</p>
           </div>
           <div className="flex items-center gap-2">
@@ -64,13 +68,13 @@ export function ToolPageView({ tool, space, variant }: { tool: ToolManifest; spa
         </header>
       </div>
 
-      <section aria-label={tool.name} className="tool-surface mx-auto mt-5 max-w-[1400px] px-4 md:px-6 lg:px-8">
+      <section aria-label={tool.name} className="tool-surface container-wide mt-5">
         <ToolSurface toolId={tool.id} next={compactCatalog()}>
           <ToolUi id={tool.id} name={tool.name} preset={variant?.presetId} />
         </ToolSurface>
       </section>
 
-      <div className="mx-auto mt-16 max-w-[1200px] space-y-14 px-4 pb-16 md:px-6 lg:px-8">
+      <div className="container-content mt-10 space-y-10 pb-16 md:mt-16 md:space-y-16">
         {tool.howTo && (
           <section>
             <h2 className="mb-5 text-2xl font-semibold">{tool.howToTitle ?? `How to use ${tool.name}`}</h2>

@@ -17,7 +17,7 @@ export function ModeSwitch({ modes, preset, label }: { modes: ToolMode[]; preset
   const [mode, setMode] = useState(() => (modes.some((m) => m.id === preset) ? preset! : modes[0].id));
   return (
     <Tabs value={mode} onValueChange={(v) => setMode(String(v))}>
-      <TabsList aria-label={label} className="mb-4 max-w-full overflow-x-auto">
+      <TabsList aria-label={label} className="mb-4 max-w-full overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {modes.map((m) => (
           <TabsTrigger key={m.id} value={m.id}>
             {m.label}

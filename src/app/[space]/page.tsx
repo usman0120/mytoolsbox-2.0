@@ -49,7 +49,7 @@ export default async function SpacePage({ params }: Props) {
       <div className="h-1 bg-[var(--space)]" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd([breadcrumbLd([{ name: "Home", path: "/" }, { name: space.name, path: `/${space.slug}` }]), ...(space.faq ? [faqLd(space.faq)] : [])]) }} />
 
-      <section className="mx-auto max-w-[1200px] px-4 pt-10 pb-8 md:px-6 md:pt-14 lg:px-8">
+      <section className="container-content pt-10 pb-8 md:pt-14">
         <div className="flex items-center gap-2.5 text-sm font-medium">
           <SpaceChip space={space.id} color={space.color} className="size-8" />
           {space.name}
@@ -71,7 +71,7 @@ export default async function SpacePage({ params }: Props) {
               <Link
                 key={t.id}
                 href={toolUrl(t)}
-                className="group relative flex items-center gap-4 overflow-hidden rounded-2xl border bg-card p-4 sm:flex-col sm:items-start sm:gap-5 sm:p-5 transition-[border-color,box-shadow] hover:border-foreground/20 hover:shadow-md"
+                className="group relative flex items-center gap-4 overflow-hidden rounded-xl border bg-card p-4 sm:flex-col sm:items-start sm:gap-5 sm:p-5 transition-[border-color] duration-150 hover:border-foreground/30"
               >
                 <ToolArt tool={t} className="h-12 w-[120px] shrink-0 sm:h-16 sm:w-40" />
                 <span className="min-w-0 flex-1 sm:w-full">
@@ -88,7 +88,7 @@ export default async function SpacePage({ params }: Props) {
       </section>
 
       <nav aria-label={`${space.name} categories`} className="sticky top-[var(--shell-header-height)] z-30 border-y bg-background/90 backdrop-blur-md">
-        <div className="mx-auto flex max-w-[1200px] gap-1 overflow-x-auto px-4 py-2 md:px-6 lg:px-8 [scrollbar-width:none]">
+        <div className="container-content flex gap-1 overflow-x-auto py-2 [scrollbar-width:none]">
           {groups.map((g) => (
             <a key={g.id} href={`#${g.id}`} className="shrink-0 rounded-full px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground">
               {g.name} <span className="tabular text-xs opacity-60">{g.tools.length}</span>
@@ -97,7 +97,7 @@ export default async function SpacePage({ params }: Props) {
         </div>
       </nav>
 
-      <div className="mx-auto max-w-[1200px] space-y-12 px-4 py-10 md:px-6 lg:px-8">
+      <div className="container-content space-y-12 py-10">
         {groups.map((g) => (
           <section key={g.id} id={g.id} className="scroll-mt-32">
             <div className="mb-4 flex items-baseline justify-between gap-4">
