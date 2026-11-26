@@ -66,7 +66,7 @@ const manifest: ToolManifest = {
     "dev.hash-generator",
     "dev.password-generator",
     "dev.base64-encoder",
-    "dev.ai-regex-builder"
+    "dev.regex-tester"
   ],
   "legacySlugs": [
     "uuid-generator"

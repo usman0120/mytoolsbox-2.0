@@ -60,7 +60,7 @@ const manifest: ToolManifest = {
     "calc.bmi-calculator",
     "calc.body-fat-calculator",
     "calc.ideal-weight-calculator",
-    "ai.nutrition-guide"
+    "ai.fitness-coach"
   ],
   "legacySlugs": [],
   "status": "live",

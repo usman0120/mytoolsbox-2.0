@@ -57,7 +57,6 @@ const manifest: ToolManifest = {
   ],
   "related": [
     "study.study-planner",
-    "study.study-timer",
     "study.citation-generator",
     "study.equation-solver"
   ],

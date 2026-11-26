@@ -41,7 +41,7 @@ export function JumpBackIn({ tools }: { tools: Entry[] }) {
           Jump back in
         </h2>
         <Link href="/me" className="text-sm text-muted-foreground hover:text-foreground">
-          Your workspace
+          Your stuff
         </Link>
       </div>
       <div className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]">

@@ -66,9 +66,8 @@ const manifest: ToolManifest = {
     }
   ],
   "related": [
-    "docs.text-to-word",
-    "docs.pdf-to-word",
     "docs.text-to-pdf",
+    "docs.pdf-to-word",
     "docs.merge-pdf"
   ],
   "legacySlugs": [

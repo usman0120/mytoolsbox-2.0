@@ -61,7 +61,11 @@ export interface ToolSeo {
   /** 140–160 characters including the benefit and "free, private, no sign-up". */
   description: string;
   h1: string;
-  variants?: { slug: string; title: string; h1: string; presetId: string }[];
+  /**
+   * Variant pages at /{space}/{slug}/{variant.slug}: the same tool opened with `presetId` (passed to the UI as
+   * `preset`), for a job people search by its own name (e.g. "stopwatch" on the Timer tool).
+   */
+  variants?: { slug: string; title: string; h1: string; presetId: string; tagline?: string; description?: string }[];
 }
 
 export interface ToolManifest<O extends z.ZodType = z.ZodType> {

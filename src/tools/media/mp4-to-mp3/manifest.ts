@@ -48,7 +48,17 @@ const manifest: ToolManifest = {
   "seo": {
     "title": "MP4 to MP3 Converter – Free, Private, No Upload",
     "description": "Convert MP4 videos to MP3 audio at 128 to 320 kbps. Also works with MOV, WebM and MKV. Trim before saving. Free, private, runs on your device.",
-    "h1": "MP4 to MP3 Converter"
+    "h1": "MP4 to MP3 Converter",
+    "variants": [
+      {
+        "slug": "extract-audio",
+        "presetId": "extract-audio",
+        "title": "Extract Audio from Video – MP3, M4A, WAV",
+        "h1": "Extract Audio from Video",
+        "tagline": "Save a video's soundtrack as MP3, M4A, WAV or Ogg.",
+        "description": "Extract the audio from MP4, MOV, WebM or MKV videos and save it as MP3, M4A, WAV or Ogg. Trim it first if you like. Free, private, runs on your device."
+      }
+    ]
   },
   "howTo": [
     "Add an MP4 video, or drop it on the page.",
@@ -78,7 +88,6 @@ const manifest: ToolManifest = {
     }
   ],
   "related": [
-    "media.extract-audio",
     "media.audio-cutter",
     "media.audio-converter",
     "media.speech-to-text"

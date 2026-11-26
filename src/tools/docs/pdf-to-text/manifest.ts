@@ -6,7 +6,7 @@ const manifest: ToolManifest = {
   "category": "convert",
   "slug": "pdf-to-text",
   "name": "PDF to Text",
-  "tagline": "Copy all the text out of a PDF.",
+  "tagline": "Copy all the text out of a PDF, as plain text or Markdown.",
   "keywords": [
     "pdf to text",
     "extract text from pdf",
@@ -39,7 +39,17 @@ const manifest: ToolManifest = {
   "seo": {
     "title": "PDF to Text Online – Extract Text from a PDF",
     "description": "Extract all the text from a PDF to copy or download as a .txt file. Free, private, no sign-up. Works on PDFs with selectable text; nothing is uploaded.",
-    "h1": "Extract text from a PDF"
+    "h1": "Extract text from a PDF",
+    "variants": [
+      {
+        "slug": "pdf-to-markdown",
+        "presetId": "markdown",
+        "title": "PDF to Markdown – Convert PDF Text to MD",
+        "h1": "Convert PDF to Markdown",
+        "tagline": "Get the text of a PDF with headings and lists as Markdown.",
+        "description": "Convert a PDF to Markdown with headings and lists detected, ready to paste into docs or notes. Free, private, no sign-up. Runs in your browser."
+      }
+    ]
   },
   "howTo": [
     "Open a PDF.",
@@ -66,7 +76,6 @@ const manifest: ToolManifest = {
   ],
   "related": [
     "docs.pdf-to-word",
-    "docs.pdf-to-markdown",
     "docs.compare-pdf",
     "docs.split-pdf"
   ],

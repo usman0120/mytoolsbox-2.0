@@ -56,9 +56,8 @@ const manifest: ToolManifest = {
     }
   ],
   "related": [
-    "work.countdown-timer",
-    "work.daily-planner",
-    "work.file-organizer",
+    "work.timer",
+    "work.task-board",
     "work.habit-tracker"
   ],
   "legacySlugs": [

@@ -65,8 +65,7 @@ const manifest: ToolManifest = {
   "related": [
     "dev.timestamp-converter",
     "dev.regex-tester",
-    "dev.ai-regex-builder",
-    "dev.ai-sql-assistant"
+    "dev.sql-formatter"
   ],
   "legacySlugs": [
     "cron-helper"

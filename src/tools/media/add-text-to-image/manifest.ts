@@ -78,7 +78,7 @@ const manifest: ToolManifest = {
     "media.watermark-image",
     "media.convert-image",
     "media.resize-image",
-    "media.auto-enhance-photo"
+    "media.photo-editor"
   ],
   "legacySlugs": [
     "image-text-overlay"

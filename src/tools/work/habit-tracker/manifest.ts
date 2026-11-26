@@ -59,8 +59,8 @@ const manifest: ToolManifest = {
   "related": [
     "study.pomodoro-timer",
     "study.study-planner",
-    "work.countdown-timer",
-    "work.daily-planner"
+    "work.timer",
+    "work.task-board"
   ],
   "legacySlugs": [
     "habit-tracker"

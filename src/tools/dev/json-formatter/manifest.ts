@@ -44,7 +44,17 @@ const manifest: ToolManifest = {
   "seo": {
     "title": "JSON Formatter & Validator – Beautify, Minify & Repair",
     "description": "Format, validate and minify JSON with clear error messages. Sort keys, repair common mistakes, or convert to YAML or CSV. Free, private; data stays local.",
-    "h1": "Format and validate JSON"
+    "h1": "Format and validate JSON",
+    "variants": [
+      {
+        "slug": "validate",
+        "presetId": "validate",
+        "title": "JSON Validator – Check JSON Syntax Online",
+        "h1": "JSON Validator",
+        "tagline": "Find the exact line and column of a JSON error.",
+        "description": "Validate JSON syntax with clear error messages, line and column, and a one-click repair for common mistakes. Free, private; data stays local."
+      }
+    ]
   },
   "howTo": [
     "Paste JSON or open a .json file.",
@@ -70,7 +80,6 @@ const manifest: ToolManifest = {
     }
   ],
   "related": [
-    "dev.json-validator",
     "dev.css-formatter",
     "dev.diff-checker",
     "dev.html-formatter"

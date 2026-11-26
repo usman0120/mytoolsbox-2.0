@@ -69,8 +69,7 @@ const manifest: ToolManifest = {
   "related": [
     "docs.pdf-to-text",
     "docs.word-to-pdf",
-    "docs.pdf-to-powerpoint",
-    "docs.pdf-to-markdown"
+    "docs.pdf-to-powerpoint"
   ],
   "legacySlugs": [
     "pdf-to-office-converter"

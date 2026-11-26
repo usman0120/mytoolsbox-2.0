@@ -32,6 +32,16 @@ export function validateManifests(manifests: ToolManifest[]): Issue[] {
     if (paths.has(path)) err(m.id, `duplicate path ${path}`);
     paths.add(path);
 
+    const variantSlugs = new Set<string>();
+    for (const v of m.seo.variants ?? []) {
+      if (!SLUG.test(v.slug)) err(m.id, `variant slug "${v.slug}" is not kebab-case`);
+      if (variantSlugs.has(v.slug)) err(m.id, `duplicate variant "${v.slug}"`);
+      variantSlugs.add(v.slug);
+      if (v.title.length > 60) err(m.id, `variant "${v.slug}" title is over 60 characters`);
+      if (!v.h1.trim() || !v.presetId.trim()) err(m.id, `variant "${v.slug}" needs an h1 and a presetId`);
+      if (v.description && (v.description.length < 120 || v.description.length > 170)) warn(m.id, `variant "${v.slug}" description should be 120–170 characters`);
+    }
+
     for (const slug of m.legacySlugs ?? []) {
       const owner = legacy.get(slug);
       if (owner) err(m.id, `legacy slug "${slug}" already claimed by ${owner}`);

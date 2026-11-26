@@ -9,13 +9,12 @@ import PdfToPowerpoint from "./pdf-to-powerpoint/manifest";
 import WordToPdf from "./word-to-pdf/manifest";
 import PowerpointToPdf from "./powerpoint-to-pdf/manifest";
 import TextToPdf from "./text-to-pdf/manifest";
-import TextToWord from "./text-to-word/manifest";
 import CsvToExcel from "./csv-to-excel/manifest";
 import RotatePdf from "./rotate-pdf/manifest";
 import SignPdf from "./sign-pdf/manifest";
+import EditPdf from "./edit-pdf/manifest";
 import WatermarkPdf from "./watermark-pdf/manifest";
 import PdfToText from "./pdf-to-text/manifest";
-import PdfToMarkdown from "./pdf-to-markdown/manifest";
 import ComparePdf from "./compare-pdf/manifest";
 
 export const DOCS_TOOLS = [
@@ -29,12 +28,11 @@ export const DOCS_TOOLS = [
   WordToPdf,
   PowerpointToPdf,
   TextToPdf,
-  TextToWord,
   CsvToExcel,
   RotatePdf,
   SignPdf,
+  EditPdf,
   WatermarkPdf,
   PdfToText,
-  PdfToMarkdown,
   ComparePdf,
 ];

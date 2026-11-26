@@ -58,7 +58,6 @@ const manifest: ToolManifest = {
   ],
   "related": [
     "study.pomodoro-timer",
-    "study.study-timer",
     "study.citation-generator",
     "study.equation-solver"
   ],

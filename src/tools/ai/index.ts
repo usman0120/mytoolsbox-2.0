@@ -7,7 +7,6 @@ import Planner from "./planner/manifest";
 import FarmAdvisor from "./farm-advisor/manifest";
 import Writer from "./writer/manifest";
 import FitnessCoach from "./fitness-coach/manifest";
-import NutritionGuide from "./nutrition-guide/manifest";
 
 export const AI_TOOLS = [
   MathSolver,
@@ -18,5 +17,4 @@ export const AI_TOOLS = [
   FarmAdvisor,
   Writer,
   FitnessCoach,
-  NutritionGuide,
 ];

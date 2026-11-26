@@ -23,6 +23,15 @@ export function toolMetadata(tool: ToolManifest, space: Space): Metadata {
   return pageMetadata({ title: tool.seo.title, description: tool.seo.description, path: `/${tool.space}/${tool.slug}`, category: space.name });
 }
 
+export function variantMetadata(tool: ToolManifest, space: Space, variant: NonNullable<ToolManifest["seo"]["variants"]>[number]): Metadata {
+  return pageMetadata({
+    title: variant.title,
+    description: variant.description ?? tool.seo.description,
+    path: `/${tool.space}/${tool.slug}/${variant.slug}`,
+    category: space.name,
+  });
+}
+
 export function breadcrumbLd(items: { name: string; path: string }[]) {
   return {
     "@context": "https://schema.org",

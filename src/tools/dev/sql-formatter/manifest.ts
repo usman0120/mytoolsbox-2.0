@@ -38,7 +38,17 @@ const manifest: ToolManifest = {
   "seo": {
     "title": "SQL Formatter – Beautify SQL Queries Online",
     "description": "Format and beautify SQL for MySQL, PostgreSQL, SQLite and T-SQL in your browser, with optional AI explanations. Free, no sign-up, any device.",
-    "h1": "SQL Formatter"
+    "h1": "SQL Formatter",
+    "variants": [
+      {
+        "slug": "ai-sql-assistant",
+        "presetId": "ai",
+        "title": "AI SQL Assistant – Explain and Write Queries",
+        "h1": "AI SQL Assistant",
+        "tagline": "Explain a query or write one from a description.",
+        "description": "Explain what a SQL query does or write one from a plain-English description, for MySQL, PostgreSQL, SQLite and T-SQL. Free daily AI allowance, no sign-up."
+      }
+    ]
   },
   "howTo": [
     "Describe what you need, or start from an example.",
@@ -52,7 +62,7 @@ const manifest: ToolManifest = {
     },
     {
       "q": "Is it free?",
-      "a": "Yes. AI features are free within a daily allowance: 10 requests a day without an account and 40 when you sign in."
+      "a": "Yes. AI features are free within a daily allowance of 20 requests per device, with no sign-up."
     },
     {
       "q": "Can AI answers be wrong?",

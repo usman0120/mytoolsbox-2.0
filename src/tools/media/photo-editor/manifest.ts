@@ -5,14 +5,19 @@ const manifest: ToolManifest = {
   "space": "media",
   "category": "image-edit",
   "slug": "photo-editor",
-  "name": "Image Editor",
-  "tagline": "Full-featured browser image editor.",
+  "name": "Photo Editor",
+  "tagline": "Crop, adjust, add text, or fix a photo in one click.",
   "keywords": [
     "image editor",
     "photo editor",
     "online image editor",
     "picture editor",
-    "free photo editor"
+    "free photo editor",
+    "black and white photo",
+    "grayscale image",
+    "sharpen image",
+    "blur image",
+    "auto enhance photo"
   ],
   "synonyms": [
     "photo editor",
@@ -22,7 +27,10 @@ const manifest: ToolManifest = {
   "jobs": [
     "crop & rotate",
     "filters & effects",
-    "text overlays"
+    "text overlays",
+    "make a photo black and white",
+    "sharpen or blur an image",
+    "auto-enhance a photo"
   ],
   "template": "editor",
   "input": [],
@@ -38,14 +46,40 @@ const manifest: ToolManifest = {
   ],
   "engine": "client",
   "seo": {
-    "title": "Image Editor – Edit Photos in Your Browser",
-    "description": "Full-featured image editor with filters, text, drawing, and adjustments. All processing in your browser. Free, private, no sign-up. Runs in your browser.",
-    "h1": "Image Editor"
+    "title": "Photo Editor – Edit Images in Your Browser",
+    "description": "Edit photos with crop, filters, text and drawing, or one-click black and white, sharpen and auto-enhance. Free, private, no sign-up. Runs in your browser.",
+    "h1": "Photo Editor",
+    "variants": [
+      {
+        "slug": "black-and-white",
+        "presetId": "black-and-white",
+        "title": "Black and White Photo – Grayscale Converter",
+        "h1": "Make a Photo Black and White",
+        "tagline": "Turn any photo grayscale, sepia or high-contrast.",
+        "description": "Convert a photo to black and white with grayscale, sepia or high-contrast methods and download it. Free, private, no sign-up. Runs on your device."
+      },
+      {
+        "slug": "sharpen",
+        "presetId": "sharpen",
+        "title": "Sharpen or Blur an Image Online",
+        "h1": "Sharpen or Blur an Image",
+        "tagline": "Sharpen soft photos or blur backgrounds.",
+        "description": "Sharpen a soft photo or blur an image with adjustable strength and a before/after preview. Free, private, no sign-up. Runs on your device."
+      },
+      {
+        "slug": "auto-enhance",
+        "presetId": "auto-enhance",
+        "title": "Auto Enhance Photo – One-Click Fix",
+        "h1": "Auto-Enhance a Photo",
+        "tagline": "Fix exposure, contrast and color in one click.",
+        "description": "Fix exposure, contrast and color in one click, then fine-tune and download. Free, private, no sign-up. Your photo never leaves your device."
+      }
+    ]
   },
   "howTo": [
-    "Start from a template or a blank page.",
-    "Edit the content and layout.",
-    "Export or save your work."
+    "Pick a mode: Editor, Black & white, Blur & sharpen or Auto-enhance.",
+    "Add your photo and adjust it.",
+    "Download the result."
   ],
   "faq": [
     {

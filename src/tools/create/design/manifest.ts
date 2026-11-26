@@ -85,7 +85,7 @@ const manifest: ToolManifest = {
     },
     {
       "q": "Will I lose my work if I close the tab?",
-      "a": "No. The current design autosaves in this browser. You can also download the project file, or save it to your account when signed in."
+      "a": "No. The current design autosaves in this browser. You can also download the project file, or save it to Your stuff in this browser."
     },
     {
       "q": "Can I remove a photo's background?",

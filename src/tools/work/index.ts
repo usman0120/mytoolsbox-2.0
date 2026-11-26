@@ -2,7 +2,6 @@
 import WordCounter from "./word-counter/manifest";
 import CaseConverter from "./case-converter/manifest";
 import TextCleaner from "./text-cleaner/manifest";
-import TextAnnotator from "./text-annotator/manifest";
 import GrammarChecker from "./grammar-checker/manifest";
 import Paraphraser from "./paraphraser/manifest";
 import Summarizer from "./summarizer/manifest";
@@ -14,20 +13,15 @@ import BusinessNameGenerator from "./business-name-generator/manifest";
 import SocialMediaPostGenerator from "./social-media-post-generator/manifest";
 import ResumeBuilder from "./resume-builder/manifest";
 import CoverLetterGenerator from "./cover-letter-generator/manifest";
-import TodoList from "./todo-list/manifest";
-import KanbanBoard from "./kanban-board/manifest";
+import TaskBoard from "./task-board/manifest";
 import Notepad from "./notepad/manifest";
-import DailyPlanner from "./daily-planner/manifest";
-import Stopwatch from "./stopwatch/manifest";
-import CountdownTimer from "./countdown-timer/manifest";
-import FileOrganizer from "./file-organizer/manifest";
+import Timer from "./timer/manifest";
 import HabitTracker from "./habit-tracker/manifest";
 
 export const WORK_TOOLS = [
   WordCounter,
   CaseConverter,
   TextCleaner,
-  TextAnnotator,
   GrammarChecker,
   Paraphraser,
   Summarizer,
@@ -39,12 +33,8 @@ export const WORK_TOOLS = [
   SocialMediaPostGenerator,
   ResumeBuilder,
   CoverLetterGenerator,
-  TodoList,
-  KanbanBoard,
+  TaskBoard,
   Notepad,
-  DailyPlanner,
-  Stopwatch,
-  CountdownTimer,
-  FileOrganizer,
+  Timer,
   HabitTracker,
 ];

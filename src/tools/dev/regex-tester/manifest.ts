@@ -37,7 +37,17 @@ const manifest: ToolManifest = {
   "seo": {
     "title": "Regex Tester – Test Regular Expressions Online",
     "description": "Test regex patterns in real-time with highlighting and group extraction. Free, private, no sign-up. Runs in your browser. Works on any device.",
-    "h1": "Regex Tester"
+    "h1": "Regex Tester",
+    "variants": [
+      {
+        "slug": "ai-regex-generator",
+        "presetId": "ai",
+        "title": "AI Regex Generator – Describe It in Words",
+        "h1": "AI Regex Generator",
+        "tagline": "Describe what to match and get a tested pattern.",
+        "description": "Describe what you want to match in plain words and get a regular expression with an explanation, then test it. Free daily AI allowance, no sign-up."
+      }
+    ]
   },
   "howTo": [
     "Paste or type your input.",

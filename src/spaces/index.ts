@@ -38,7 +38,7 @@ export const SPACES: Space[] = [
     tagline: "PDFs and office files",
     description: "Merge, split, compress, convert, sign and protect PDFs and office documents on your device.",
     categories: c(["organize", "Organize"], ["optimize", "Optimize"], ["convert", "Convert"], ["edit-sign", "Edit & sign"], ["secure", "Secure"], ["ocr", "OCR"]),
-    featured: ["compress-pdf", "merge-pdf", "pdf-to-jpg"],
+    featured: ["compress-pdf", "merge-pdf", "edit-pdf"],
     headline: "PDF tools that run on your device",
     about: [
       "Docs collects everyday PDF and office jobs in one place: merging and splitting, making a PDF small enough for an email or an upload portal, turning pages into images and photos into a PDF, and moving text between PDF, Word, Excel and PowerPoint.",
@@ -131,7 +131,7 @@ export const SPACES: Space[] = [
     about: [
       "Study helps with the work around learning: solving and checking equations, writing maths in LaTeX, citing sources in APA, MLA and Chicago, making flashcards and quizzes, planning study time and calculating your GPA.",
       "Most tools run on your device and keep your notes in this browser. AI-powered helpers, such as the math solver and notes generator in AI Studio, explain steps rather than just giving answers, and use a free daily allowance.",
-      "Everything is free, with no account needed. Sign in only if you want favorites and history across devices.",
+      "Everything is free, with no account. Favorites and history stay in your browser; export a backup to move them.",
     ],
     faq: [
       { q: "Are the citation formats up to date?", a: "The generator follows APA 7, MLA 9 and Chicago author-date. Always check your institution's specific rules." },
@@ -200,7 +200,7 @@ export const SPACES: Space[] = [
     about: [
       "AI Studio is a set of focused assistants rather than one general chat box: a math solver that explains each step, a farm advisor for crops and fertilizer, a project-ideas helper, a planner, notes and research help, and an everyday chat assistant.",
       "Each assistant has its own instructions and examples, so answers stay on task. Requests are sent to our AI provider to generate the reply; please don't include passwords or sensitive personal details.",
-      "AI Studio is free within a daily allowance: 10 requests a day without an account and 40 when you sign in. Health, nutrition and farming answers are general guidance, not professional advice.",
+      "AI Studio is free within a daily allowance of 20 requests per device, with no sign-up. Health, nutrition and farming answers are general guidance, not professional advice.",
     ],
     faq: [
       { q: "Is AI Studio free?", a: "Yes, within a daily allowance that resets at midnight UTC." },

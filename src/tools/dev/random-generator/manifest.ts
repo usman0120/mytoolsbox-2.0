@@ -58,8 +58,8 @@ const manifest: ToolManifest = {
   "related": [
     "dev.password-generator",
     "dev.uuid-generator",
-    "dev.ai-regex-builder",
-    "dev.ai-sql-assistant"
+    "dev.regex-tester",
+    "dev.sql-formatter"
   ],
   "legacySlugs": [
     "random-generator"

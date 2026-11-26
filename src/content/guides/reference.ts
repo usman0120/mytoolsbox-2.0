@@ -69,7 +69,7 @@ export const RESOURCE_GUIDES: ResourceGuide[] = [
     ],
     recommendedTools: [
       { name: "Notes", slug: "notes-app", description: "Quick text editor with auto-save" },
-      { name: "Todo List", slug: "todo-list", description: "Manage daily tasks and checklists" },
+      { name: "Task Board", slug: "todo-list", description: "To-do list, kanban board and day planner" },
       { name: "Unit Converter", slug: "unit-converter", description: "Convert length, mass, and temperature" }
     ],
     sections: [
@@ -104,8 +104,8 @@ export const RESOURCE_GUIDES: ResourceGuide[] = [
       "Extract annotations and highlights for research synthesis"
     ],
     recommendedTools: [
-      { name: "PDF Highlighter & Notes", slug: "pdf-highlighter-notes", description: "Annotate PDFs and extract notes" },
-      { name: "File Organizer", slug: "file-organizer", description: "Sort and batch rename documents" },
+      { name: "Edit PDF", slug: "pdf-highlighter-notes", description: "Highlight, add text and sign PDFs" },
+      { name: "Merge PDF", slug: "pdf-merger", description: "Combine PDFs into one file" },
       { name: "Base64 Encoder", slug: "base64-encoder", description: "Embed PDF files as data URIs" }
     ],
     sections: [

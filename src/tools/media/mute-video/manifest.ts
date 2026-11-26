@@ -75,7 +75,7 @@ const manifest: ToolManifest = {
   ],
   "related": [
     "media.trim-video",
-    "media.extract-audio",
+    "media.mp4-to-mp3",
     "media.compress-video",
     "media.video-to-gif"
   ],

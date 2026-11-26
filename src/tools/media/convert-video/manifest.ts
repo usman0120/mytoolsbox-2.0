@@ -82,7 +82,7 @@ const manifest: ToolManifest = {
   "related": [
     "media.compress-video",
     "media.resize-video",
-    "media.extract-audio",
+    "media.mp4-to-mp3",
     "media.trim-video"
   ],
   "legacySlugs": [],

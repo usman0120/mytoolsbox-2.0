@@ -25,6 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ...s.categories.filter((c) => manifestsInSpace(s.id).some((t) => t.category === c.id)).map((c) => page(`/${s.slug}/c/${c.id}`, 0.7)),
     ]),
     ...TOOL_MANIFESTS.filter((m) => m.status !== "soon").map((m) => page(toolUrl(m), 0.9)),
+    ...TOOL_MANIFESTS.filter((m) => m.status !== "soon").flatMap((m) => (m.seo.variants ?? []).map((v) => page(`${toolUrl(m)}/${v.slug}`, 0.8))),
     ...WORKFLOW_PRESETS.map((f) => page(`/flows/${f.id}`, 0.8)),
     ...GUIDES.map((g) => page(`/guides/${g.slug}`, 0.7, g.date ? new Date(g.date) : now)),
   ];

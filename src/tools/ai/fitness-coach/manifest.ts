@@ -5,8 +5,8 @@ const manifest: ToolManifest = {
   "space": "ai",
   "category": "everyday",
   "slug": "fitness-coach",
-  "name": "AI Fitness & Gym Coach",
-  "tagline": "Workout plans, rep targets and recovery tips for your level.",
+  "name": "AI Fitness Coach",
+  "tagline": "Workout plans and meal plans for your level and goals.",
   "keywords": [
     "fitness ai",
     "gym coach",
@@ -14,7 +14,11 @@ const manifest: ToolManifest = {
     "1rm calculator",
     "ppl split",
     "tdee calculator",
-    "hypertrophy planner"
+    "hypertrophy planner",
+    "meal planner",
+    "nutrition ai",
+    "macro calculator",
+    "diet plan"
   ],
   "synonyms": [
     "gym coach",
@@ -39,9 +43,19 @@ const manifest: ToolManifest = {
   "engine": "ai",
   "aiTask": "general",
   "seo": {
-    "title": "AI Fitness & Gym Coach – Workout Splits & 1RM Calculator",
-    "description": "Build a workout split, estimate your one-rep max and get exercise guidance from an AI coach. Educational, not medical advice. Free daily AI allowance.",
-    "h1": "AI Fitness & Gym Coach"
+    "title": "AI Fitness Coach – Workout and Meal Plans",
+    "description": "Build a workout split, estimate your one-rep max and plan meals and macros with an AI coach. Educational, not medical advice. Free daily AI allowance.",
+    "h1": "AI Fitness Coach",
+    "variants": [
+      {
+        "slug": "meal-planner",
+        "presetId": "meals",
+        "title": "AI Meal Planner – Macros and Nutrition",
+        "h1": "AI Meal Planner",
+        "tagline": "Meal plans and macros for your goal.",
+        "description": "Plan meals and daily macros for your goal with an AI nutrition coach. Educational, not medical or dietary advice. Free daily AI allowance, no sign-up."
+      }
+    ]
   },
   "howTo": [
     "Describe what you need, or start from an example.",

@@ -589,7 +589,7 @@ import {
   exportToMarkdown, searchHighlights, sortHighlightsByPosition,
   HIGHLIGHT_COLORS, NOTE_TAGS,
   type Highlight,
-} from "@/tools/study/pdf-highlighter/engine";
+} from "@/tools/docs/edit-pdf/notes-engine";
 
 describe("PDF Highlighter Notes", () => {
   const highlights: Highlight[] = [

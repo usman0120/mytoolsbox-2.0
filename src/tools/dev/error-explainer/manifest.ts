@@ -52,7 +52,7 @@ const manifest: ToolManifest = {
     },
     {
       "q": "Is it free?",
-      "a": "Yes. AI features are free within a daily allowance: 10 requests a day without an account and 40 when you sign in."
+      "a": "Yes. AI features are free within a daily allowance of 20 requests per device, with no sign-up."
     },
     {
       "q": "Can AI answers be wrong?",
@@ -64,10 +64,9 @@ const manifest: ToolManifest = {
     }
   ],
   "related": [
-    "dev.ai-sql-assistant",
+    "dev.sql-formatter",
     "dev.regex-tester",
-    "dev.api-doc-generator",
-    "dev.code-doc-generator"
+    "dev.docs-generator"
   ],
   "legacySlugs": [
     "ai-error-explainer"

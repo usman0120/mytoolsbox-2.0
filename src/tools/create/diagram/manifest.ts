@@ -82,7 +82,7 @@ const manifest: ToolManifest = {
     },
     {
       "q": "Where is my diagram saved?",
-      "a": "In this browser, automatically. Signed-in users can also save diagrams to their account."
+      "a": "In this browser, automatically. You can also save diagrams to Your stuff."
     },
     {
       "q": "Which diagram types are supported?",

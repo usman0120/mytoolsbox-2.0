@@ -105,7 +105,7 @@ test("todo list keeps saved tasks across reloads", async ({ page }) => {
   const todos = [{ id: "legacy-task", text: "Saved task", completed: true, priority: "high", createdAt: 1700000000000, dueDate: "2024-01-01", category: "Work" }];
   await page.goto("/privacy");
   await page.evaluate((t) => localStorage.setItem("mytoolsbox-todo-list-v2", JSON.stringify(t)), todos);
-  await page.goto("/work/todo-list");
+  await page.goto("/work/task-board");
   await expect(page.getByText("Saved task", { exact: true })).toBeVisible({ timeout: 15_000 });
   await page.reload();
   await expect(page.getByText("Saved task", { exact: true })).toBeVisible({ timeout: 15_000 });

@@ -48,7 +48,7 @@ const manifest: ToolManifest = {
   "faq": [
     {
       "q": "How do I create questions?",
-      "a": "Write multiple-choice or true/false questions, generate questions locally from definitions and Q: / A: notes, or use optional account-based AI assistance."
+      "a": "Write multiple-choice or true/false questions, generate questions locally from definitions and Q: / A: notes, or let AI write questions from your notes."
     },
     {
       "q": "How do I share my quiz?",

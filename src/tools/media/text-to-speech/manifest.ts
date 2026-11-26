@@ -66,7 +66,7 @@ const manifest: ToolManifest = {
     "work.word-counter",
     "media.audio-converter",
     "media.audio-cutter",
-    "media.extract-audio"
+    "media.mp4-to-mp3"
   ],
   "legacySlugs": [
     "text-to-speech"

@@ -47,8 +47,8 @@ export function proxy(request: NextRequest) {
   }
   const replacement = consolidatedPath(pathname);
   if (!replacement) {
-    // An old /tools/{slug} we no longer have: search for it instead of a dead end.
-    const unknown = /^\/tools\/([a-z0-9-]+)$/.exec(pathname);
+    // An old /tools/{slug} or /apps/{slug} we no longer have: search for it instead of a dead end.
+    const unknown = /^\/(?:tools|apps)\/([a-z0-9-]+)$/.exec(pathname);
     if (unknown) return NextResponse.redirect(new URL(`/search?q=${encodeURIComponent(unknown[1].replace(/-/g, " "))}`, request.url), 307);
     return NextResponse.next();
   }

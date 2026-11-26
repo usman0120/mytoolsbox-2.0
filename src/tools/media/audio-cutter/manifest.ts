@@ -76,7 +76,6 @@ const manifest: ToolManifest = {
   "related": [
     "media.mp4-to-mp3",
     "media.audio-converter",
-    "media.extract-audio",
     "media.speech-to-text"
   ],
   "legacySlugs": [

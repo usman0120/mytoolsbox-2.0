@@ -195,58 +195,12 @@ describe("Proposal Generator", () => {
 });
 
 // ─────────────────────────────────────────────────────────────
-// 5. Study Timer
-// ─────────────────────────────────────────────────────────────
-import {
-  getStreak, getSubjectTotals, getProgressPercent, type StudySession
-} from "@/tools/study/study-timer/engine";
-
-describe("Study Timer", () => {
-  it("computes active study streak correctly", () => {
-    const today = new Date().toISOString();
-    const yesterdayDate = new Date();
-    yesterdayDate.setDate(yesterdayDate.getDate() - 1);
-    const yesterday = yesterdayDate.toISOString();
-
-    const sessions: StudySession[] = [
-      { id: "1", subject: "Math", duration: 60, date: today, completed: true },
-      { id: "2", subject: "History", duration: 45, date: yesterday, completed: true },
-    ];
-    expect(getStreak(sessions)).toBe(2);
-  });
-
-  it("returns 0 streak if last study session was days ago", () => {
-    const pastDate = new Date("2020-01-01").toISOString();
-    const sessions: StudySession[] = [
-      { id: "1", subject: "Physics", duration: 30, date: pastDate, completed: true },
-    ];
-    expect(getStreak(sessions)).toBe(0);
-  });
-
-  it("aggregates study time by subject", () => {
-    const sessions: StudySession[] = [
-      { id: "1", subject: "Math", duration: 45, date: new Date().toISOString(), completed: true },
-      { id: "2", subject: "Science", duration: 30, date: new Date().toISOString(), completed: true },
-      { id: "3", subject: "Math", duration: 60, date: new Date().toISOString(), completed: true },
-    ];
-    const totals = getSubjectTotals(sessions);
-    expect(totals["Math"]).toBe(105);
-    expect(totals["Science"]).toBe(30);
-  });
-
-  it("calculates progress percentage capped at 100", () => {
-    expect(getProgressPercent(30, 60)).toBe(50);
-    expect(getProgressPercent(80, 60)).toBe(100);
-  });
-});
-
-// ─────────────────────────────────────────────────────────────
-// 6. Kanban Board
+// Task Board: board view (Kanban)
 // ─────────────────────────────────────────────────────────────
 import {
   moveCard, isWipLimitExceeded, filterCards, exportBoardToCSV,
   type KanbanBoard, type KanbanCard
-} from "@/tools/work/kanban-board/engine";
+} from "@/tools/work/task-board/board-engine";
 
 describe("Kanban Board", () => {
   const sampleCard: KanbanCard = {
@@ -375,7 +329,7 @@ describe("Notes App", () => {
 // ─────────────────────────────────────────────────────────────
 import {
   formatStopwatchTime, analyzeLaps, exportLapsCSV
-} from "@/tools/work/stopwatch/engine";
+} from "@/tools/work/timer/stopwatch-engine";
 
 describe("Stopwatch", () => {
   it("formats milliseconds into MM:SS.hundredths", () => {
@@ -448,7 +402,7 @@ describe("Online Notepad", () => {
 // ─────────────────────────────────────────────────────────────
 import {
   isTodoOverdue, getTodoMetrics, filterAndSortTodos, type TodoItem
-} from "@/tools/work/todo-list/engine";
+} from "@/tools/work/task-board/list-engine";
 
 describe("Todo List", () => {
   const todos: TodoItem[] = [
@@ -510,44 +464,11 @@ describe("Habit Tracker", () => {
 });
 
 // ─────────────────────────────────────────────────────────────
-// 13. File Organizer
-// ─────────────────────────────────────────────────────────────
-import {
-  classifyFile, formatFileSize, generateNewFilename
-} from "@/tools/work/file-organizer/engine";
-
-describe("File Organizer", () => {
-  it("classifies file extensions into appropriate media/doc categories", () => {
-    expect(classifyFile("photo.png")).toBe("images");
-    expect(classifyFile("report.pdf")).toBe("documents");
-    expect(classifyFile("song.mp3")).toBe("audio");
-    expect(classifyFile("video.mp4")).toBe("video");
-    expect(classifyFile("data.zip")).toBe("archives");
-    expect(classifyFile("script.py")).toBe("code");
-    expect(classifyFile("unknown.xyz123")).toBe("other");
-  });
-
-  it("formats file sizes cleanly", () => {
-    expect(formatFileSize(0)).toBe("0 B");
-    expect(formatFileSize(1024)).toBe("1 KB");
-    expect(formatFileSize(1024 * 1024 * 5.5)).toBe("5.5 MB");
-  });
-
-  it("generates batch renamed filename with patterns", () => {
-    const result = generateNewFilename("my_vacation_photo.JPG", 0, {
-      pattern: "trip_{nnn}",
-      caseTransform: "lowercase",
-    });
-    expect(result).toBe("trip_001.jpg");
-  });
-});
-
-// ─────────────────────────────────────────────────────────────
-// 14. Daily Planner
+// Task Board: today view (Daily Planner)
 // ─────────────────────────────────────────────────────────────
 import {
   calculateProductivityScore, exportPlanMarkdown, type DayPlan
-} from "@/tools/work/daily-planner/engine";
+} from "@/tools/work/task-board/today-engine";
 
 describe("Daily Planner", () => {
   it("calculates productivity score based on completed slots and priorities", () => {
@@ -591,7 +512,7 @@ describe("Daily Planner", () => {
 // ─────────────────────────────────────────────────────────────
 import {
   calculateTimeLeft, getUpcomingPresetEvents
-} from "@/tools/work/countdown-timer/engine";
+} from "@/tools/work/timer/countdown-engine";
 
 describe("Countdown Timer", () => {
   it("calculates days, hours, minutes, and seconds difference accurately", () => {

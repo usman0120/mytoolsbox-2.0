@@ -65,8 +65,8 @@ const manifest: ToolManifest = {
   "related": [
     "work.word-counter",
     "work.text-cleaner",
-    "dev.ai-regex-builder",
-    "dev.ai-sql-assistant"
+    "dev.regex-tester",
+    "dev.sql-formatter"
   ],
   "legacySlugs": [
     "lorem-ipsum"

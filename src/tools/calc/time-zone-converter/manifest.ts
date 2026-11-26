@@ -49,7 +49,7 @@ const manifest: ToolManifest = {
     },
     {
       "q": "Can I share or save the result?",
-      "a": "Yes. Copy link opens the calculator with the same numbers. Signed-in users can save results to their Workspace."
+      "a": "Yes. Copy link opens the calculator with the same numbers. You can also save results to Your stuff in this browser."
     },
     {
       "q": "Is it free?",
@@ -59,7 +59,7 @@ const manifest: ToolManifest = {
   "related": [
     "calc.date-difference-calculator",
     "calc.age-calculator",
-    "work.stopwatch",
+    "work.timer",
     "calc.unit-converter"
   ],
   "legacySlugs": [],

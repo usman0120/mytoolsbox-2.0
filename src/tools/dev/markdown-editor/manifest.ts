@@ -73,7 +73,7 @@ const manifest: ToolManifest = {
     "dev.json-formatter",
     "dev.diff-checker",
     "work.notepad",
-    "dev.api-doc-generator"
+    "dev.docs-generator"
   ],
   "legacySlugs": [
     "markdown-preview"

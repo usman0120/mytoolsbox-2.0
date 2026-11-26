@@ -5,8 +5,8 @@ const manifest: ToolManifest = {
   "space": "docs",
   "category": "convert",
   "slug": "text-to-pdf",
-  "name": "Text to PDF",
-  "tagline": "Turn plain text or Markdown into a clean PDF.",
+  "name": "Text to PDF or Word",
+  "tagline": "Turn plain text or Markdown into a clean PDF or Word file.",
   "keywords": [
     "text to pdf",
     "txt to pdf",
@@ -39,7 +39,17 @@ const manifest: ToolManifest = {
   "seo": {
     "title": "Text to PDF Online – Convert TXT or Markdown",
     "description": "Turn plain text or Markdown into a neatly formatted PDF with your font size, margins and page numbers. Free, private, no sign-up; nothing is uploaded.",
-    "h1": "Convert text to PDF"
+    "h1": "Convert text to PDF or Word",
+    "variants": [
+      {
+        "slug": "text-to-word",
+        "presetId": "word",
+        "title": "Text to Word – Convert TXT to DOCX Online",
+        "h1": "Convert text to Word",
+        "tagline": "Turn plain text into an editable .docx file.",
+        "description": "Convert plain text or a .txt file into an editable Word document with headings and paragraphs kept. Free, private, no sign-up. Runs in your browser."
+      }
+    ]
   },
   "howTo": [
     "Paste text or open a .txt or .md file.",
@@ -66,7 +76,6 @@ const manifest: ToolManifest = {
   ],
   "related": [
     "docs.word-to-pdf",
-    "docs.text-to-word",
     "docs.merge-pdf",
     "docs.pdf-to-text"
   ],

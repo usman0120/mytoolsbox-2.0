@@ -65,7 +65,7 @@ const manifest: ToolManifest = {
   "related": [
     "work.word-counter",
     "ai.research-assistant",
-    "study.pdf-highlighter",
+    "docs.edit-pdf",
     "study.equation-solver"
   ],
   "legacySlugs": [

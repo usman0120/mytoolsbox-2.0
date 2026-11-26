@@ -58,8 +58,8 @@ const manifest: ToolManifest = {
   "related": [
     "dev.base64-encoder",
     "dev.url-encoder",
-    "dev.ai-regex-builder",
-    "dev.ai-sql-assistant"
+    "dev.regex-tester",
+    "dev.sql-formatter"
   ],
   "legacySlugs": [
     "password-generator"
