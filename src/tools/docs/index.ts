@@ -16,6 +16,12 @@ import EditPdf from "./edit-pdf/manifest";
 import WatermarkPdf from "./watermark-pdf/manifest";
 import PdfToText from "./pdf-to-text/manifest";
 import ComparePdf from "./compare-pdf/manifest";
+import OrganizePdf from "./organize-pdf/manifest";
+import AddPageNumbers from "./add-page-numbers/manifest";
+import ProtectPdf from "./protect-pdf/manifest";
+import OcrPdf from "./ocr-pdf/manifest";
+import PdfToExcel from "./pdf-to-excel/manifest";
+import ExcelToPdf from "./excel-to-pdf/manifest";
 
 export const DOCS_TOOLS = [
   MergePdf,
@@ -35,4 +41,10 @@ export const DOCS_TOOLS = [
   WatermarkPdf,
   PdfToText,
   ComparePdf,
+  OrganizePdf,
+  AddPageNumbers,
+  ProtectPdf,
+  OcrPdf,
+  PdfToExcel,
+  ExcelToPdf,
 ];

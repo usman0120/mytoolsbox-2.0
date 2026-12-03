@@ -14,6 +14,12 @@ const clientUi = <P extends object>(loader: () => Promise<ComponentType<P>>) =>
 
 const UI: Record<string, ComponentType<Record<string, unknown>>> = {
   "docs.compare-pdf": ui(() => import("./docs/compare-pdf/ui").then((m) => m.PDFCompareEngine)),
+  "docs.organize-pdf": ui(() => import("./docs/organize-pdf/ui").then((m) => m.OrganizePdfEngine)),
+  "docs.add-page-numbers": ui(() => import("./docs/add-page-numbers/ui").then((m) => m.AddPageNumbersEngine)),
+  "docs.protect-pdf": ui(() => import("./docs/protect-pdf/ui").then((m) => m.ProtectPdfEngine)),
+  "docs.ocr-pdf": ui(() => import("./docs/ocr-pdf/ui").then((m) => m.OcrPdfEngine)),
+  "docs.pdf-to-excel": ui(() => import("./docs/pdf-to-excel/ui").then((m) => m.PdfToExcelEngine)),
+  "docs.excel-to-pdf": ui(() => import("./docs/excel-to-pdf/ui").then((m) => m.ExcelToPdfEngine)),
   "docs.compress-pdf": ui(() => import("./docs/compress-pdf/ui").then((m) => m.PDFCompressorEngine)),
   "docs.csv-to-excel": ui(() => import("./docs/csv-to-excel/ui").then((m) => m.CSVToExcelEngine)),
   "docs.jpg-to-pdf": ui(() => import("./docs/jpg-to-pdf/ui").then((m) => m.ImagesToPDFEngine)),
