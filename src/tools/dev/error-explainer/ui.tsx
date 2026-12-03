@@ -1,27 +1,12 @@
 "use client";
 
-import { useState, useCallback } from "react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Label } from "@/components/ui/label";
-import { Badge } from "@/components/ui/badge";
-import { Card, CardContent } from "@/components/ui/card";
-import {
-  Copy,
-  Check,
-  Loader2,
-  Sparkles,
-  Bug,
-  AlertTriangle,
-  Lightbulb,
-  ArrowRight,
-  ShieldCheck,
-  Code2,
-} from "lucide-react";
+import { useState } from "react";
+import { toast } from "sonner";
+import { AiTool } from "@/components/templates/ai-tool";
 import { explainError, type ErrorExplainerOutput } from "@/lib/ai/services/error-explainer";
 import { useAiQuota } from "@/lib/ai/use-ai-quota";
-import { toast } from "sonner";
+import { cn } from "@/lib/utils";
+import { AnswerCard } from "@/components/templates/answer-card";
 
 interface ErrorRule {
   pattern: RegExp;
@@ -113,210 +98,120 @@ function ruleBasedErrorExplain(errorText: string): ErrorExplainerOutput {
   };
 }
 
-const ERROR_PRESETS = [
+const EXAMPLES = [
   "TypeError: Cannot read properties of undefined (reading 'map')",
-  "Error: Hydration failed because the initial UI does not match that rendered on the server",
-  "Error: Cannot find module 'axios' or its corresponding type declarations",
-  "Access to fetch at 'https://api.external.com' from origin has been blocked by CORS policy",
-  "Error: Maximum update depth exceeded. This can happen when a component repeatedly calls setState",
+  "Error: Hydration failed because the initial UI does not match what was rendered on the server",
+  "Error: Cannot find module 'axios'",
+  "Access to fetch has been blocked by CORS policy",
   "connect ECONNREFUSED 127.0.0.1:5432",
 ];
 
-const SEVERITY_COLORS = {
-  low: "bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/30",
-  medium: "bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/30",
-  high: "bg-orange-500/10 text-orange-600 dark:text-orange-400 border-orange-500/30",
-  critical: "bg-destructive/10 text-destructive border-destructive/30",
+const SEVERITY: Record<ErrorExplainerOutput["severity"], string> = {
+  low: "text-info",
+  medium: "text-warning",
+  high: "text-warning",
+  critical: "text-destructive",
 };
 
+interface Entry {
+  id: string;
+  error: string;
+  result: ErrorExplainerOutput;
+  offline: boolean;
+}
+
+const asText = (e: Entry) =>
+  [`Error: ${e.error}`, `${e.result.summary} (${e.result.severity} severity)`, `Cause:\n${e.result.cause}`, `Fix:\n${e.result.solution}`, e.result.codeExample ? `Example:\n${e.result.codeExample}` : ""]
+    .filter(Boolean)
+    .join("\n\n");
+
+/** Error explainer: cause, fix and a code example for a pasted error. Falls back to built-in rules offline. */
 export function AIErrorExplainerEngine() {
-  const [errorInput, setErrorInput] = useState(
-    "TypeError: Cannot read properties of undefined (reading 'map')"
-  );
-  const [language, setLanguage] = useState("typescript");
-  const [context, setContext] = useState("Rendering user list component from API data");
-  const [result, setResult] = useState<ErrorExplainerOutput>(() =>
-    ruleBasedErrorExplain("TypeError: Cannot read properties of undefined (reading 'map')")
-  );
-  const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState("");
-  const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const [input, setInput] = useState("");
+  const [language, setLanguage] = useState("");
+  const [context, setContext] = useState("");
+  const [entries, setEntries] = useState<Entry[]>([]);
+  const [busy, setBusy] = useState(false);
   const { refresh } = useAiQuota();
 
-  const handleExplain = useCallback(async () => {
-    if (!errorInput.trim()) return;
-    setIsLoading(true);
-    setError("");
+  const run = async () => {
+    const error = input.trim();
+    if (!error) return;
+    setBusy(true);
     try {
-      const r = await explainError({
-        error: errorInput.trim(),
-        language: language || undefined,
-        context: context || undefined,
-      });
-      setResult(r);
-      toast.success("AI diagnosis generated!");
-      await refresh();
-    } catch {
-      setResult(ruleBasedErrorExplain(errorInput.trim()));
-      setError("AI service unavailable. Showing expert diagnosis from knowledgebase.");
+      let entry: Entry;
+      try {
+        const result = await explainError({ error, language: language || undefined, context: context || undefined });
+        entry = { id: `${Date.now()}`, error, result, offline: false };
+        await refresh();
+      } catch {
+        entry = { id: `${Date.now()}`, error, result: ruleBasedErrorExplain(error), offline: true };
+        toast.info("AI is unavailable, so this used built-in rules.");
+      }
+      setEntries((p) => [...p, entry]);
+      setInput("");
+    } finally {
+      setBusy(false);
     }
-    setIsLoading(false);
-  }, [errorInput, language, context, refresh]);
-
-  const handleCopy = async (text: string, key: string) => {
-    await navigator.clipboard.writeText(text);
-    setCopiedKey(key);
-    setTimeout(() => setCopiedKey(null), 2000);
-    toast.success("Copied to clipboard!");
   };
 
+  const small = "h-8 w-40 rounded-md border bg-background px-2 text-[13px]";
+
   return (
-    <div className="space-y-5">
-      {/* Error Input */}
-      <div className="space-y-1.5">
-        <div className="flex items-center justify-between">
-          <Label className="text-sm font-semibold flex items-center gap-1.5">
-            <Bug className="h-4 w-4 text-primary" /> Error Message or Stack Trace
-          </Label>
-          <div className="flex items-center gap-1.5">
-            <Badge className="bg-primary/10 text-primary border-primary/20 text-[11px] gap-1">
-              <Sparkles className="h-3 w-3" /> AI Active
-            </Badge>
-          </div>
-        </div>
-        <Textarea
-          placeholder="Paste console error message, exception, or stack trace here..."
-          value={errorInput}
-          onChange={(e) => setErrorInput(e.target.value)}
-          className="min-h-24 font-mono text-xs leading-relaxed"
-        />
-
-        {/* Presets */}
-        <div className="flex flex-wrap items-center gap-1.5 pt-1">
-          <span className="text-xs text-muted-foreground mr-1">Common Errors:</span>
-          {ERROR_PRESETS.map((p) => (
-            <button
-              key={p}
-              type="button"
-              onClick={() => {
-                setErrorInput(p);
-                setResult(ruleBasedErrorExplain(p));
-              }}
-              className="px-2 py-0.5 rounded-full bg-muted hover:bg-primary/10 border text-[11px] font-medium transition-colors truncate max-w-xs text-left"
-              title={p}
+    <AiTool
+      examples={EXAMPLES}
+      input={input}
+      onInput={setInput}
+      onSubmit={run}
+      busy={busy}
+      busyLabel="Analyzing"
+      placeholder="Paste an error message or stack trace"
+      extras={
+        <>
+          <input value={language} onChange={(e) => setLanguage(e.target.value)} placeholder="Language or framework" aria-label="Language or framework" className={small} />
+          <input value={context} onChange={(e) => setContext(e.target.value)} placeholder="What you were doing" aria-label="What you were doing" className={cn(small, "hidden sm:block")} />
+        </>
+      }
+    >
+      {entries.length
+        ? entries.map((e) => (
+            <AnswerCard
+              key={e.id}
+              title={e.result.summary}
+              meta={
+                <>
+                  <span className={cn("font-medium capitalize", SEVERITY[e.result.severity])}>{e.result.severity} severity</span>
+                  {e.offline ? " · built-in rules" : ""}
+                </>
+              }
+              copyText={asText(e)}
+              filename="error-explanation.txt"
             >
-              {p.split(":")[0] || p}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* Language and Context */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <div className="space-y-1">
-          <Label className="text-xs text-muted-foreground">Framework / Language</Label>
-          <Input
-            value={language}
-            onChange={(e) => setLanguage(e.target.value)}
-            placeholder="e.g. Next.js, React, Node.js, Python"
-            className="text-xs h-8"
-          />
-        </div>
-        <div className="space-y-1">
-          <Label className="text-xs text-muted-foreground">What were you trying to do? (Optional)</Label>
-          <Input
-            value={context}
-            onChange={(e) => setContext(e.target.value)}
-            placeholder="e.g. Fetching data in useEffect"
-            className="text-xs h-8"
-          />
-        </div>
-      </div>
-
-      <Button onClick={handleExplain} disabled={isLoading} className="w-full gap-2 h-9 text-xs">
-        {isLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Bug className="h-4 w-4" />}
-        Analyze & Explain Error
-      </Button>
-
-      {error && <p className="text-xs text-amber-500">{error}</p>}
-
-      {/* Result Display */}
-      {result && (
-        <div className="space-y-4 pt-2">
-          {/* Header Card */}
-          <Card className={`border-2 ${SEVERITY_COLORS[result.severity] || ""}`}>
-            <CardContent className="p-4 space-y-2">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <AlertTriangle className="h-4 w-4" />
-                  <span className="text-xs font-bold uppercase tracking-wider">
-                    {result.severity} Severity Error
-                  </span>
+              <div className="space-y-4 text-sm leading-relaxed">
+                <p className="break-words font-mono text-[13px] text-muted-foreground">{e.error}</p>
+                <div>
+                  <p className="mb-1 font-semibold">Why it happens</p>
+                  <p className="whitespace-pre-wrap">{e.result.cause}</p>
                 </div>
-              </div>
-              <h3 className="font-bold text-base text-foreground">{result.summary}</h3>
-            </CardContent>
-          </Card>
-
-          {/* Root Cause */}
-          <Card>
-            <CardContent className="p-4 space-y-1">
-              <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider block">
-                Why This Happens (Root Cause)
-              </span>
-              <p className="text-xs text-foreground/90 leading-relaxed whitespace-pre-wrap">
-                {result.cause}
-              </p>
-            </CardContent>
-          </Card>
-
-          {/* Solution & Fix */}
-          <div className="p-4 rounded-xl border border-green-500/30 bg-green-500/5 space-y-3">
-            <span className="text-xs font-bold text-green-700 dark:text-green-300 flex items-center gap-1.5">
-              <Lightbulb className="h-4 w-4" /> Step-by-Step Resolution
-            </span>
-            <p className="text-xs text-foreground/90 leading-relaxed whitespace-pre-wrap">
-              {result.solution}
-            </p>
-
-            {/* Code example */}
-            {result.codeExample && (
-              <div className="space-y-1 pt-1">
-                <div className="flex items-center justify-between">
-                  <Label className="text-[11px] font-semibold text-muted-foreground">Code Fix Example</Label>
-                  <Button
-                    size="sm"
-                    variant="ghost"
-                    className="h-6 text-xs gap-1"
-                    onClick={() => handleCopy(result.codeExample!, "fix-code")}
-                  >
-                    {copiedKey === "fix-code" ? <Check className="h-3 w-3 text-green-500" /> : <Copy className="h-3 w-3" />}
-                    Copy Fix
-                  </Button>
+                <div>
+                  <p className="mb-1 font-semibold">How to fix it</p>
+                  <p className="whitespace-pre-wrap">{e.result.solution}</p>
                 </div>
-                <pre className="p-3 rounded-lg bg-background border font-mono text-xs overflow-x-auto whitespace-pre-wrap">
-                  {result.codeExample}
-                </pre>
-              </div>
-            )}
-          </div>
-
-          {/* Related Errors */}
-          {result.relatedErrors && result.relatedErrors.length > 0 && (
-            <div className="space-y-1.5">
-              <span className="text-xs font-semibold text-muted-foreground block">Related Symptoms & Errors</span>
-              <div className="border rounded-xl divide-y text-xs overflow-hidden">
-                {result.relatedErrors.map((re, i) => (
-                  <div key={i} className="flex items-center gap-2 p-2 hover:bg-muted/20">
-                    <ArrowRight className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
-                    <code className="text-xs font-mono">{re}</code>
+                {e.result.codeExample && <pre className="overflow-x-auto whitespace-pre-wrap rounded-lg border bg-muted/40 p-3 font-mono text-[13px]">{e.result.codeExample}</pre>}
+                {e.result.relatedErrors && e.result.relatedErrors.length > 0 && (
+                  <div>
+                    <p className="mb-1 font-semibold">Related errors</p>
+                    <ul className="space-y-1 font-mono text-[13px] text-muted-foreground">
+                      {e.result.relatedErrors.map((r) => (
+                        <li key={r}>{r}</li>
+                      ))}
+                    </ul>
                   </div>
-                ))}
+                )}
               </div>
-            </div>
-          )}
-        </div>
-      )}
-    </div>
+            </AnswerCard>
+          ))
+        : null}
+    </AiTool>
   );
 }

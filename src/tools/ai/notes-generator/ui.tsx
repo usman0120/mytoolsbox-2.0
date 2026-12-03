@@ -6,16 +6,12 @@ import { generateStudyNotes } from "@/lib/ai/study-generators";
 import { AiMarkdown } from "@/components/ai/ai-markdown";
 
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Label } from "@/components/ui/label";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { AiTool } from "@/components/templates/ai-tool";
 import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
-  Sparkles, Copy, Check, Download, FileText, BookOpen,
-  ListChecks, Lightbulb, RotateCcw, Brain, PenLine,
+  Copy, Check, Download, FileText, BookOpen,
+  ListChecks, Lightbulb, PenLine,
 } from "lucide-react";
 
 interface GeneratedNote {
@@ -55,12 +51,11 @@ export function AINotesGeneratorEngine() {
   const [topic, setTopic] = useState("");
   const [format, setFormat] = useState("bullet");
   const [isGenerating, setIsGenerating] = useState(false);
-  const [generatedNote, setGeneratedNote] = useState<GeneratedNote | null>(null);
-  const [history, setHistory] = useState<GeneratedNote[]>([]);
+  const [notes, setNotes] = useState<GeneratedNote[]>([]);
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
   const handleGenerate = async () => {
-    if (!topic) return;
+    if (!topic.trim()) return;
     setIsGenerating(true);
 
     let result;
@@ -83,8 +78,8 @@ export function AINotesGeneratorEngine() {
       createdAt: new Date().toISOString(),
     };
 
-    setGeneratedNote(note);
-    setHistory(prev => [note, ...prev].slice(0, 20));
+    setNotes(prev => [...prev, note]);
+    setTopic("");
     setIsGenerating(false);
   };
 
@@ -105,148 +100,68 @@ export function AINotesGeneratorEngine() {
   };
 
   return (
-    <div className="space-y-4">
-      <Tabs defaultValue="generate">
-        <TabsList className="w-full">
-          <TabsTrigger value="generate" className="flex-1">Generate</TabsTrigger>
-          <TabsTrigger value="history" className="flex-1">History ({history.length})</TabsTrigger>
-        </TabsList>
-
-        <TabsContent value="generate" className="space-y-4 mt-4">
-          {/* Sample topics */}
-          <div className="flex flex-wrap gap-2">
-            {SAMPLE_TOPICS.map(t => (
-              <Button
-                key={t}
-                variant="outline"
-                size="sm"
-                className="text-xs h-7"
-                onClick={() => setTopic(t)}
-              >
-                {t}
-              </Button>
+    <AiTool
+      examples={SAMPLE_TOPICS}
+      input={topic}
+      onInput={setTopic}
+      onSubmit={handleGenerate}
+      busy={isGenerating}
+      busyLabel="Writing notes"
+      placeholder="Type a topic to make notes on"
+      extras={
+        <Select value={format} onValueChange={(v) => setFormat(v || "bullet")}>
+          <SelectTrigger className="h-9 w-auto gap-2 text-[13px]" aria-label="Note format">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            {NOTE_FORMATS.map(f => (
+              <SelectItem key={f.value} value={f.value}>
+                <span className="flex items-center gap-2">
+                  <f.icon className="h-3.5 w-3.5" /> {f.label}
+                </span>
+              </SelectItem>
             ))}
-          </div>
-
-          <div>
-            <Label className="text-xs mb-1 block">Topic</Label>
-            <Input
-              value={topic}
-              onChange={e => setTopic(e.target.value)}
-              placeholder="Enter a topic to generate notes for..."
-            />
-          </div>
-
-          <div className="grid grid-cols-2 gap-3">
-            <div>
-              <Label className="text-xs mb-1 block">Format</Label>
-              <Select value={format} onValueChange={(v) => setFormat(v || "bullet")}>
-                <SelectTrigger className="h-9">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  {NOTE_FORMATS.map(f => (
-                    <SelectItem key={f.value} value={f.value}>
-                      <span className="flex items-center gap-2">
-                        <f.icon className="h-3.5 w-3.5" /> {f.label}
-                      </span>
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-            <div className="flex items-end">
-              <Button
-                onClick={handleGenerate}
-                disabled={!topic || isGenerating}
-                className="w-full gap-2"
-              >
-                {isGenerating ? (
-                  <>
-                    <Sparkles className="h-4 w-4 animate-pulse" /> Generating...
-                  </>
-                ) : (
-                  <>
-                    <Brain className="h-4 w-4" /> Generate Notes
-                  </>
-                )}
-              </Button>
-            </div>
-          </div>
-
-          {generatedNote && (
-            <Card>
-              <CardHeader className="pb-2 flex flex-row items-center justify-between">
-                <div>
-                  <CardTitle className="text-sm">{generatedNote.title}</CardTitle>
-                  <Badge variant="outline" className="text-xs mt-1">
-                    {NOTE_FORMATS.find(f => f.value === generatedNote.format)?.label}
+          </SelectContent>
+        </Select>
+      }
+    >
+      {notes.length > 0
+        ? notes.map(note => (
+            <article key={note.id} className="rounded-xl border bg-card">
+              <header className="flex items-start gap-3 border-b p-4">
+                <div className="min-w-0 flex-1">
+                  <h3 className="text-sm font-semibold">{note.title}</h3>
+                  <Badge variant="outline" className="mt-1 text-[13px]">
+                    {NOTE_FORMATS.find(f => f.value === note.format)?.label}
                   </Badge>
                 </div>
-                <div className="flex gap-1">
-                  <Button variant="ghost" size="icon" className="h-7 w-7" onClick={() => copyContent(generatedNote)}>
-                    {copiedId === generatedNote.id ? <Check className="h-3.5 w-3.5 text-green-400" /> : <Copy className="h-3.5 w-3.5" />}
+                <div className="flex shrink-0 gap-1">
+                  <Button variant="ghost" size="icon-sm" aria-label="Copy notes" onClick={() => copyContent(note)}>
+                    {copiedId === note.id ? <Check /> : <Copy />}
                   </Button>
-                  <Button variant="ghost" size="icon" className="h-7 w-7" onClick={() => downloadNote(generatedNote)}>
-                    <Download className="h-3.5 w-3.5" />
+                  <Button variant="ghost" size="icon-sm" aria-label="Download notes" onClick={() => downloadNote(note)}>
+                    <Download />
                   </Button>
                 </div>
-              </CardHeader>
-              <CardContent>
-                {/* Key Points */}
-                <div className="mb-3">
-                  <p className="text-xs font-medium text-muted-foreground mb-1 flex items-center gap-1">
-                    <Lightbulb className="h-3 w-3" /> Key Points
-                  </p>
-                  <div className="flex flex-wrap gap-1">
-                    {generatedNote.keyPoints.map((kp, i) => (
-                      <Badge key={i} variant="secondary" className="text-xs">{kp}</Badge>
-                    ))}
+              </header>
+              <div className="space-y-4 p-4">
+                {note.keyPoints.length > 0 && (
+                  <div>
+                    <p className="mb-1 flex items-center gap-1 text-[13px] font-medium text-muted-foreground">
+                      <Lightbulb className="h-3.5 w-3.5" /> Key points
+                    </p>
+                    <div className="flex flex-wrap gap-1">
+                      {note.keyPoints.map((kp, i) => (
+                        <Badge key={i} variant="secondary" className="text-[13px]">{kp}</Badge>
+                      ))}
+                    </div>
                   </div>
-                </div>
-
-                {/* Content */}
-                <div className="bg-muted/50 rounded-lg p-3 max-h-75 overflow-y-auto">
-                  <AiMarkdown text={generatedNote.content} className="text-sm" />
-                </div>
-              </CardContent>
-            </Card>
-          )}
-        </TabsContent>
-
-        <TabsContent value="history" className="mt-4">
-          {history.length === 0 ? (
-            <p className="text-sm text-muted-foreground text-center py-8">No notes generated yet</p>
-          ) : (
-            <div className="space-y-2">
-              {history.map(note => (
-                <Card key={note.id} className="hover:bg-muted/30 cursor-pointer" onClick={() => setGeneratedNote(note)}>
-                  <CardContent className="p-3 flex items-center justify-between">
-                    <div>
-                      <p className="text-sm font-medium">{note.title}</p>
-                      <div className="flex gap-2 mt-0.5">
-                        <span className="text-xs text-muted-foreground">{note.topic}</span>
-                        <span className="text-xs text-muted-foreground">•</span>
-                        <Badge variant="outline" className="text-xs">
-                          {NOTE_FORMATS.find(f => f.value === note.format)?.label}
-                        </Badge>
-                      </div>
-                    </div>
-                    <div className="flex gap-1">
-                      <Button variant="ghost" size="icon" className="h-7 w-7" onClick={(e) => { e.stopPropagation(); copyContent(note); }}>
-                        {copiedId === note.id ? <Check className="h-3.5 w-3.5 text-green-400" /> : <Copy className="h-3.5 w-3.5" />}
-                      </Button>
-                      <Button variant="ghost" size="icon" className="h-7 w-7" onClick={(e) => { e.stopPropagation(); downloadNote(note); }}>
-                        <Download className="h-3.5 w-3.5" />
-                      </Button>
-                    </div>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          )}
-        </TabsContent>
-      </Tabs>
-    </div>
+                )}
+                <AiMarkdown text={note.content} className="text-sm" />
+              </div>
+            </article>
+          ))
+        : null}
+    </AiTool>
   );
 }

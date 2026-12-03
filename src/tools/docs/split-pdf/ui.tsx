@@ -1,427 +1,124 @@
 "use client";
 
-import { useState, useRef, useCallback, useEffect } from "react";
-import {
-  FileText,
-  Download,
-  Trash2,
-  Scissors,
-  CheckCircle2,
-  ExternalLink,
-  Plus,
-  Loader2,
-  Layers,
-  Archive,
-} from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { useState } from "react";
+import { FileTool, type FileResult } from "@/components/templates/file-tool";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { HelpDisclosure } from "@/components/common/workload-layouts";
-import { toast } from "sonner";
-import { PDFDocument } from "pdf-lib";
-import { splitPDF, extractAllPages, SplitRange } from "@/tools/docs/split-pdf/engine";
+import { cn } from "@/lib/utils";
+import { splitPDF, extractAllPages, type SplitRange } from "@/tools/docs/split-pdf/engine";
+
+type Mode = "range" | "custom" | "all";
+
+const MODES: { id: Mode; label: string }[] = [
+  { id: "range", label: "Single range" },
+  { id: "custom", label: "Custom ranges" },
+  { id: "all", label: "Every page" },
+];
+
+async function countPages(file: File): Promise<number> {
+  const { PDFDocument } = await import("pdf-lib");
+  return (await PDFDocument.load(await file.arrayBuffer(), { ignoreEncryption: true })).getPageCount();
+}
+
+function parseCustomRanges(input: string, maxPages: number): SplitRange[] {
+  const parsed: SplitRange[] = [];
+  for (const part of input.split(",").map((p) => p.trim()).filter(Boolean)) {
+    if (part.includes("-")) {
+      const [s, e] = part.split("-").map((x) => parseInt(x.trim(), 10));
+      if (!isNaN(s) && !isNaN(e) && s >= 1 && e <= maxPages && s <= e) parsed.push({ start: s, end: e });
+    } else {
+      const p = parseInt(part, 10);
+      if (!isNaN(p) && p >= 1 && p <= maxPages) parsed.push({ start: p, end: p });
+    }
+  }
+  return parsed;
+}
+
+async function blobOf(res: { outputBlob?: Blob; outputUrl?: string }): Promise<Blob> {
+  if (res.outputBlob) return res.outputBlob;
+  if (res.outputUrl) return (await fetch(res.outputUrl)).blob();
+  throw new Error("No output was produced.");
+}
 
 export function PDFSplitterEngine() {
-  const [file, setFile] = useState<File | null>(null);
-  const [dragOver, setDragOver] = useState(false);
-  const [totalPages, setTotalPages] = useState<number>(0);
-  const [mode, setMode] = useState<"range" | "all" | "custom">("range");
+  const [mode, setMode] = useState<Mode>("range");
   const [rangeStart, setRangeStart] = useState("1");
   const [rangeEnd, setRangeEnd] = useState("1");
-  const [customRangeString, setCustomRangeString] = useState("1-3, 5");
-  const [ranges, setRanges] = useState<SplitRange[]>([]);
-  const [isProcessing, setIsProcessing] = useState(false);
-  const [result, setResult] = useState<{
-    url: string;
-    isZip: boolean;
-    message: string;
-  } | null>(null);
+  const [custom, setCustom] = useState("1-3, 5");
 
-  const fileInputRef = useRef<HTMLInputElement>(null);
-
-  const loadFile = useCallback(async (selected: File) => {
-    if (selected.type !== "application/pdf" && !selected.name.toLowerCase().endsWith(".pdf")) {
-      toast.error("Please upload a valid PDF document.");
-      return;
+  const run = async (files: File[], progress: (m: string) => void): Promise<FileResult[]> => {
+    const file = files[0];
+    const base = file.name.replace(/\.pdf$/i, "");
+    const total = await countPages(file);
+    progress("Splitting…");
+    if (mode === "all") {
+      const res = await extractAllPages(file);
+      if (res.status !== "success") throw new Error(res.error || "Couldn't extract the pages.");
+      return [{ name: `${base}-pages.zip`, blob: await blobOf(res) }];
     }
-
-    try {
-      const buf = await selected.arrayBuffer();
-      const doc = await PDFDocument.load(buf, { ignoreEncryption: true });
-      const pages = doc.getPageCount();
-      setFile(selected);
-      setTotalPages(pages);
-      setRangeStart("1");
-      setRangeEnd(String(Math.min(pages, 5)));
-      setRanges([{ start: 1, end: Math.min(pages, 5) }]);
-      setCustomRangeString(pages > 1 ? `1-${Math.min(pages, 3)}` : "1");
-      setResult(null);
-      toast.success(`Loaded PDF with ${pages} pages.`);
-    } catch {
-      toast.error("Could not read PDF. It might be password-protected or corrupted.");
+    let ranges: SplitRange[];
+    if (mode === "custom") {
+      ranges = parseCustomRanges(custom, total);
+      if (!ranges.length) throw new Error(`Enter page ranges between 1 and ${total}, like 1-3, 5.`);
+    } else {
+      const start = parseInt(rangeStart, 10);
+      const end = parseInt(rangeEnd, 10);
+      if (isNaN(start) || isNaN(end) || start < 1 || end > total || start > end) throw new Error(`Pages must be between 1 and ${total}.`);
+      ranges = [{ start, end }];
     }
-  }, []);
-
-  const parseCustomRanges = (input: string, maxPages: number): SplitRange[] => {
-    const parts = input.split(",").map((p) => p.trim()).filter(Boolean);
-    const parsed: SplitRange[] = [];
-
-    for (const part of parts) {
-      if (part.includes("-")) {
-        const [startStr, endStr] = part.split("-").map((s) => parseInt(s.trim(), 10));
-        if (!isNaN(startStr) && !isNaN(endStr) && startStr >= 1 && endStr <= maxPages && startStr <= endStr) {
-          parsed.push({ start: startStr, end: endStr });
-        }
-      } else {
-        const page = parseInt(part, 10);
-        if (!isNaN(page) && page >= 1 && page <= maxPages) {
-          parsed.push({ start: page, end: page });
-        }
-      }
-    }
-    return parsed;
+    const res = await splitPDF(file, ranges, true);
+    if (res.status !== "success") throw new Error(res.error || "Couldn't split this PDF.");
+    const isZip = Boolean(res.metadata?.isZip);
+    return [{ name: isZip ? `${base}-split.zip` : `${base}-split.pdf`, blob: await blobOf(res) }];
   };
-
-  const handleSplit = async () => {
-    if (!file || totalPages === 0) return;
-    setIsProcessing(true);
-    setResult(null);
-
-    try {
-      if (mode === "all") {
-        const res = await extractAllPages(file);
-        if (res.status === "success" && res.outputUrl) {
-          setResult({
-            url: res.outputUrl,
-            isZip: true,
-            message: res.message || "All pages extracted into ZIP archive.",
-          });
-          toast.success("Extraction completed!");
-        } else {
-          toast.error(res.error || "Failed to extract pages.");
-        }
-      } else if (mode === "custom") {
-        const parsed = parseCustomRanges(customRangeString, totalPages);
-        if (parsed.length === 0) {
-          toast.error(`Please enter valid page ranges between 1 and ${totalPages} (e.g. 1-3, 5).`);
-          setIsProcessing(false);
-          return;
-        }
-        const res = await splitPDF(file, parsed, true);
-        if (res.status === "success" && res.outputUrl) {
-          setResult({
-            url: res.outputUrl,
-            isZip: Boolean(res.metadata?.isZip),
-            message: res.message || "Pages extracted successfully.",
-          });
-          toast.success("Split completed!");
-        } else {
-          toast.error(res.error || "Failed to split PDF.");
-        }
-      } else {
-        // Range mode
-        const start = parseInt(rangeStart, 10);
-        const end = parseInt(rangeEnd, 10);
-        if (isNaN(start) || isNaN(end) || start < 1 || end > totalPages || start > end) {
-          toast.error(`Invalid range. Start must be ≥ 1 and End must be ≤ ${totalPages}.`);
-          setIsProcessing(false);
-          return;
-        }
-        const res = await splitPDF(file, [{ start, end }], true);
-        if (res.status === "success" && res.outputUrl) {
-          setResult({
-            url: res.outputUrl,
-            isZip: false,
-            message: res.message || "Pages extracted successfully.",
-          });
-          toast.success("Split completed!");
-        } else {
-          toast.error(res.error || "Failed to split PDF.");
-        }
-      }
-    } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Error splitting PDF.");
-    } finally {
-      setIsProcessing(false);
-    }
-  };
-
-  const handleDownload = () => {
-    if (!result || !file) return;
-    const a = document.createElement("a");
-    a.href = result.url;
-    const baseName = file.name.replace(/\.pdf$/i, "");
-    a.download = result.isZip ? `${baseName}-extracted-pages.zip` : `${baseName}-split.pdf`;
-    a.click();
-  };
-
-  const handleReset = () => {
-    setFile(null);
-    setTotalPages(0);
-    setResult(null);
-  };
-
-  // Clean up object URLs
-  useEffect(() => {
-    return () => {
-      if (result?.url) URL.revokeObjectURL(result.url);
-    };
-  }, [result]);
 
   return (
-    <div className="w-full min-w-0 space-y-4">
-      {/* Upload Drop Zone */}
-      {!file && (
-        <div
-          className={`border-2 border-dashed rounded-lg p-4 sm:p-6 text-center transition-colors cursor-pointer ${
-            dragOver
-              ? "border-primary bg-primary/5 scale-[0.99]"
-              : "border-border hover:border-primary/50 hover:bg-muted/30"
-          }`}
-          onDragOver={(e) => {
-            e.preventDefault();
-            setDragOver(true);
-          }}
-          onDragLeave={() => setDragOver(false)}
-          onDrop={(e) => {
-            e.preventDefault();
-            setDragOver(false);
-            if (e.dataTransfer.files[0]) loadFile(e.dataTransfer.files[0]);
-          }}
-          onClick={() => fileInputRef.current?.click()}
-        >
-          <Scissors className="h-6 w-6 text-primary mx-auto mb-2" />
-          <h3 className="text-base font-semibold mb-3">Split PDF</h3>
-          <Button variant="outline" className="rounded-lg" onClick={(event) => {
-            event.stopPropagation();
-            fileInputRef.current?.click();
-          }}>
-            <Plus className="h-4 w-4 mr-1.5" /> Select PDF Document
-          </Button>
-          <input
-            ref={fileInputRef}
-            type="file"
-            accept="application/pdf"
-            className="hidden"
-            onChange={(e) => {
-              if (e.target.files?.[0]) loadFile(e.target.files[0]);
-              e.target.value = "";
-            }}
-          />
-        </div>
-      )}
-
-      {/* Document Loaded & Splitting Configuration */}
-      {file && (
-        <section className="min-w-0 overflow-hidden">
-          {/* File Header */}
-          <div className="p-4 bg-muted/40 border-b border-border/60 flex items-center justify-between gap-3">
-            <div className="flex items-center gap-3 min-w-0">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-red-500/10 text-red-500 shrink-0">
-                <FileText className="h-5 w-5" />
-              </div>
-              <div className="min-w-0">
-                <p className="text-sm font-semibold text-foreground truncate">{file.name}</p>
-                <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                  <span>{(file.size / 1024).toFixed(1)} KB</span>
-                  <span>•</span>
-                  <Badge variant="secondary" className="rounded-full text-[10px]">
-                    {totalPages} {totalPages === 1 ? "page" : "pages"} total
-                  </Badge>
-                </div>
-              </div>
-            </div>
-
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={handleReset}
-              className="text-xs h-8 text-destructive hover:text-destructive rounded-lg shrink-0"
-            >
-              <Trash2 className="h-3.5 w-3.5 mr-1" /> Change PDF
-            </Button>
-          </div>
-
-          <div className="py-4 space-y-4">
-            {/* Split Mode Selector */}
-            <div className="space-y-2">
-              <Label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                Select Splitting Method
-              </Label>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <button
-                  type="button"
-                  aria-pressed={mode === "range"}
-                  onClick={() => setMode("range")}
-                  className={`min-h-11 p-3 rounded-lg border text-left transition-colors ${
-                    mode === "range"
-                      ? "border-primary bg-primary/5 ring-1 ring-primary"
-                      : "border-border hover:border-border/80 bg-card"
-                  }`}
-                >
-                  <div className="flex items-center gap-2 mb-1">
-                    <Scissors className="h-4 w-4 text-primary" />
-                    <span className="text-sm font-semibold">Single Range</span>
-                  </div>
-                </button>
-
-                <button
-                  type="button"
-                  aria-pressed={mode === "custom"}
-                  onClick={() => setMode("custom")}
-                  className={`min-h-11 p-3 rounded-lg border text-left transition-colors ${
-                    mode === "custom"
-                      ? "border-primary bg-primary/5 ring-1 ring-primary"
-                      : "border-border hover:border-border/80 bg-card"
-                  }`}
-                >
-                  <div className="flex items-center gap-2 mb-1">
-                    <Layers className="h-4 w-4 text-primary" />
-                    <span className="text-sm font-semibold">Custom Ranges</span>
-                  </div>
-                </button>
-
-                <button
-                  type="button"
-                  aria-pressed={mode === "all"}
-                  onClick={() => setMode("all")}
-                  className={`min-h-11 p-3 rounded-lg border text-left transition-colors ${
-                    mode === "all"
-                      ? "border-primary bg-primary/5 ring-1 ring-primary"
-                      : "border-border hover:border-border/80 bg-card"
-                  }`}
-                >
-                  <div className="flex items-center gap-2 mb-1">
-                    <Archive className="h-4 w-4 text-primary" />
-                    <span className="text-sm font-semibold">Extract Every Page</span>
-                  </div>
-                </button>
-              </div>
-            </div>
-
-            {/* Mode-Specific Controls */}
-            {mode === "range" && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <Label htmlFor="startPage" className="text-xs font-medium">
-                    Start Page
-                  </Label>
-                  <Input
-                    id="startPage"
-                    type="number"
-                    min={1}
-                    max={totalPages}
-                    value={rangeStart}
-                    onChange={(e) => setRangeStart(e.target.value)}
-                    className="mt-1 h-9 rounded-xl text-xs font-mono"
-                  />
-                </div>
-                <div>
-                  <Label htmlFor="endPage" className="text-xs font-medium">
-                    End Page (Max: {totalPages})
-                  </Label>
-                  <Input
-                    id="endPage"
-                    type="number"
-                    min={1}
-                    max={totalPages}
-                    value={rangeEnd}
-                    onChange={(e) => setRangeEnd(e.target.value)}
-                    className="mt-1 h-9 rounded-xl text-xs font-mono"
-                  />
-                </div>
-              </div>
-            )}
-
-            {mode === "custom" && (
-              <div className="p-4 rounded-xl bg-muted/20 border border-border/50 space-y-2">
-                <Label htmlFor="customRanges" className="text-xs font-medium">
-                  Enter Page Numbers or Ranges (Separated by commas)
-                </Label>
-                <Input
-                  id="customRanges"
-                  value={customRangeString}
-                  onChange={(e) => setCustomRangeString(e.target.value)}
-                  placeholder={`e.g. 1-2, 4, 6-${totalPages}`}
-                  className="h-9 rounded-xl text-xs font-mono"
-                />
-                <HelpDisclosure title="Page range syntax">
-                  Valid page range: 1 to {totalPages}. Example: <code className="bg-muted px-1 rounded">1-3, 5, 7</code> extracts pages 1, 2, 3, 5, and 7.
-                </HelpDisclosure>
-              </div>
-            )}
-
-            {mode === "all" && (
-              <div className="p-4 rounded-xl bg-muted/20 border border-border/50">
-                <p className="text-xs text-foreground font-medium mb-1">
-                  Ready to split {totalPages} individual pages
-                </p>
-                <p className="text-xs text-muted-foreground">
-                  Each page from 1 to {totalPages} will be rendered into its own PDF file and packaged into a convenient ZIP archive.
-                </p>
-              </div>
-            )}
-
-            {/* Split Action Button */}
-            <div className="pt-2 flex justify-end">
-              <Button
-                onClick={handleSplit}
-                disabled={isProcessing}
-                className="rounded-xl px-6 font-semibold"
+    <FileTool
+      noun={{ one: "PDF", many: "PDFs" }}
+      accept="application/pdf,.pdf"
+      describe={async (f) => {
+        const n = await countPages(f);
+        return `${n} ${n === 1 ? "page" : "pages"}`;
+      }}
+      actionLabel={() => "Split PDF"}
+      run={run}
+      settings={
+        <>
+          <div role="radiogroup" aria-label="Split method" className="grid grid-cols-3 gap-1 rounded-lg bg-muted p-1">
+            {MODES.map((m) => (
+              <button
+                key={m.id}
+                type="button"
+                role="radio"
+                aria-checked={mode === m.id}
+                onClick={() => setMode(m.id)}
+                className={cn("rounded-md px-2 py-1.5 text-[13px] font-medium transition-colors", mode === m.id ? "bg-background shadow-sm" : "text-muted-foreground hover:text-foreground")}
               >
-                {isProcessing ? (
-                  <>
-                    <Loader2 className="h-4 w-4 mr-2 animate-spin" /> Processing...
-                  </>
-                ) : (
-                  <>
-                    <Scissors className="h-4 w-4 mr-2" /> Split PDF Document
-                  </>
-                )}
-              </Button>
-            </div>
+                {m.label}
+              </button>
+            ))}
           </div>
-        </section>
-      )}
-
-      {/* Result Card */}
-      {result && (
-        <Card className="rounded-2xl border-emerald-500/30 bg-emerald-500/5 p-6 animate-fade-in">
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div className="flex items-center gap-3 text-center sm:text-left">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 shrink-0">
-                <CheckCircle2 className="h-6 w-6" />
+          {mode === "range" && (
+            <div className="grid grid-cols-2 gap-3">
+              <div className="space-y-1">
+                <Label htmlFor="startPage" className="text-[13px]">From page</Label>
+                <Input id="startPage" type="number" min={1} value={rangeStart} onChange={(e) => setRangeStart(e.target.value)} />
               </div>
-              <div>
-                <h4 className="font-semibold text-foreground">Split Completed!</h4>
-                <p className="text-xs text-muted-foreground">{result.message}</p>
+              <div className="space-y-1">
+                <Label htmlFor="endPage" className="text-[13px]">To page</Label>
+                <Input id="endPage" type="number" min={1} value={rangeEnd} onChange={(e) => setRangeEnd(e.target.value)} />
               </div>
             </div>
-
-            <div className="flex items-center gap-2">
-              {!result.isZip && (
-                <Button
-                  variant="outline"
-                  size="sm"
-                  className="rounded-xl h-10 gap-1.5"
-                  onClick={() => window.open(result.url, "_blank")}
-                >
-                  <ExternalLink className="h-4 w-4" /> Preview
-                </Button>
-              )}
-              <Button
-                size="sm"
-                className="rounded-xl h-10 gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold"
-                onClick={handleDownload}
-              >
-                <Download className="h-4 w-4" /> {result.isZip ? "Download ZIP Archive" : "Download Split PDF"}
-              </Button>
+          )}
+          {mode === "custom" && (
+            <div className="space-y-1">
+              <Label htmlFor="customRanges" className="text-[13px]">Pages or ranges, separated by commas</Label>
+              <Input id="customRanges" value={custom} onChange={(e) => setCustom(e.target.value)} placeholder="1-3, 5, 7" />
             </div>
-          </div>
-        </Card>
-      )}
-    </div>
+          )}
+          {mode === "all" && <p className="text-[13px] text-muted-foreground">Every page becomes its own PDF, packed in one ZIP.</p>}
+        </>
+      }
+    />
   );
 }

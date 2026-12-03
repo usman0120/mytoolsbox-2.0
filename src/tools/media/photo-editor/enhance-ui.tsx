@@ -211,10 +211,6 @@ export function AutoEnhancePhotoEngine() {
           <div className="h-14 w-14 rounded-2xl bg-primary/10 text-primary flex items-center justify-center mx-auto mb-4">
             <Sparkles className="h-7 w-7" />
           </div>
-          <h3 className="font-semibold text-lg mb-1">Auto Enhance Photo</h3>
-          <p className="text-sm text-muted-foreground max-w-sm mx-auto mb-4">
-            Automated scene detection for skies, foliage, portraits, and exposure dehazing.
-          </p>
           <Button variant="outline" className="rounded-xl shadow-xs">
             Browse Photo
           </Button>
@@ -236,9 +232,9 @@ export function AutoEnhancePhotoEngine() {
               <div className="flex items-center justify-between">
                 <div>
                   <h4 className="font-semibold text-sm">AI Polish Strength</h4>
-                  <p className="text-xs text-muted-foreground">Intensity of neural scene adjustments</p>
+                  <p className="text-[13px] text-muted-foreground">Intensity of neural scene adjustments</p>
                 </div>
-                <span className="text-xs font-bold text-primary">{intensity}%</span>
+                <span className="text-[13px] font-bold text-primary">{intensity}%</span>
               </div>
 
               <Slider
@@ -252,10 +248,10 @@ export function AutoEnhancePhotoEngine() {
               {/* Detected Scene Stats */}
               {sceneStats && (
                 <div className="p-3 bg-muted/50 rounded-xl space-y-1.5 border">
-                  <p className="text-[11px] font-semibold text-foreground flex items-center gap-1.5">
+                  <p className="text-[13px] font-semibold text-foreground flex items-center gap-1.5">
                     <CheckCircle className="h-3.5 w-3.5 text-green-500" /> Detected Scene Profile
                   </p>
-                  <div className="grid grid-cols-2 gap-2 text-[11px] text-muted-foreground pt-1">
+                  <div className="grid grid-cols-2 gap-2 text-[13px] text-muted-foreground pt-1">
                     <div>Sky Coverage: <span className="font-medium text-foreground">{sceneStats.skyPercent}%</span></div>
                     <div>Foliage Presence: <span className="font-medium text-foreground">{sceneStats.foliagePercent}%</span></div>
                     <div>Skin / Faces: <span className="font-medium text-foreground">{sceneStats.skinPercent}%</span></div>
@@ -266,33 +262,33 @@ export function AutoEnhancePhotoEngine() {
 
               {/* Feature toggles */}
               <div className="space-y-3 pt-3 border-t">
-                <h5 className="font-semibold text-xs flex items-center gap-1.5">
+                <h5 className="font-semibold text-[13px] flex items-center gap-1.5">
                   <Sliders className="h-3.5 w-3.5" /> Scene AI Modules
                 </h5>
 
                 <div className="flex items-center justify-between">
-                  <Label htmlFor="sky-toggle" className="text-xs font-medium flex items-center gap-2 cursor-pointer">
+                  <Label htmlFor="sky-toggle" className="text-[13px] font-medium flex items-center gap-2 cursor-pointer">
                     <Cloud className="h-3.5 w-3.5 text-sky-500" /> Sky & Atmosphere Enhancer
                   </Label>
                   <Switch id="sky-toggle" checked={enableSky} onCheckedChange={setEnableSky} />
                 </div>
 
                 <div className="flex items-center justify-between">
-                  <Label htmlFor="foliage-toggle" className="text-xs font-medium flex items-center gap-2 cursor-pointer">
+                  <Label htmlFor="foliage-toggle" className="text-[13px] font-medium flex items-center gap-2 cursor-pointer">
                     <Leaf className="h-3.5 w-3.5 text-emerald-500" /> Natural Foliage & Grass Booster
                   </Label>
                   <Switch id="foliage-toggle" checked={enableFoliage} onCheckedChange={setEnableFoliage} />
                 </div>
 
                 <div className="flex items-center justify-between">
-                  <Label htmlFor="portrait-toggle" className="text-xs font-medium flex items-center gap-2 cursor-pointer">
+                  <Label htmlFor="portrait-toggle" className="text-[13px] font-medium flex items-center gap-2 cursor-pointer">
                     <User className="h-3.5 w-3.5 text-pink-500" /> Portrait Skin Softening
                   </Label>
                   <Switch id="portrait-toggle" checked={enablePortrait} onCheckedChange={setEnablePortrait} />
                 </div>
 
                 <div className="flex items-center justify-between">
-                  <Label htmlFor="dehaze-toggle" className="text-xs font-medium flex items-center gap-2 cursor-pointer">
+                  <Label htmlFor="dehaze-toggle" className="text-[13px] font-medium flex items-center gap-2 cursor-pointer">
                     <Sun className="h-3.5 w-3.5 text-amber-500" /> Exposure Recovery & Dehaze
                   </Label>
                   <Switch id="dehaze-toggle" checked={enableDehaze} onCheckedChange={setEnableDehaze} />
@@ -311,13 +307,13 @@ export function AutoEnhancePhotoEngine() {
           <div className="lg:col-span-7 flex flex-col space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <span className="text-xs font-medium text-muted-foreground">
+                <span className="text-[13px] font-medium text-muted-foreground">
                   Live Preview
                 </span>
                 <Button
                   size="sm"
                   variant={showOriginal ? "secondary" : "outline"}
-                  className="h-7 text-xs rounded-lg gap-1"
+                  className="h-7 text-[13px] rounded-lg gap-1"
                   onMouseDown={() => setShowOriginal(true)}
                   onMouseUp={() => setShowOriginal(false)}
                   onTouchStart={() => setShowOriginal(true)}
@@ -330,10 +326,10 @@ export function AutoEnhancePhotoEngine() {
               </div>
 
               <div className="flex items-center gap-2">
-                <span className="text-xs text-muted-foreground">
+                <span className="text-[13px] text-muted-foreground">
                   {baseImage ? `${baseImage.naturalWidth} × ${baseImage.naturalHeight} px` : ""}
                 </span>
-                <Button variant="ghost" size="sm" onClick={handleReset} className="h-7 text-xs text-muted-foreground">
+                <Button variant="ghost" size="sm" onClick={handleReset} className="h-7 text-[13px] text-muted-foreground">
                   <Trash2 className="h-3.5 w-3.5 mr-1" /> Reset
                 </Button>
               </div>

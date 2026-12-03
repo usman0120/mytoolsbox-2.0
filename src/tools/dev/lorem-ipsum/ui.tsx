@@ -68,7 +68,7 @@ export function LoremIpsumEngine() {
       <div className="rounded-xl border bg-card p-5 shadow-xs space-y-4">
         {/* Themes */}
         <div>
-          <Label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider block mb-2">
+          <Label className="text-[13px] font-semibold text-muted-foreground uppercase tracking-wider block mb-2">
             Vocabulary Theme
           </Label>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -85,8 +85,8 @@ export function LoremIpsumEngine() {
                 onClick={() => setTheme(t.id as LoremTheme)}
                 className="flex flex-col h-auto py-2 items-start text-left"
               >
-                <span className="font-semibold text-xs">{t.label}</span>
-                <span className="text-[10px] opacity-70 truncate w-full">{t.sub}</span>
+                <span className="font-semibold text-[13px]">{t.label}</span>
+                <span className="text-[13px] opacity-70 truncate w-full">{t.sub}</span>
               </Button>
             ))}
           </div>
@@ -94,7 +94,7 @@ export function LoremIpsumEngine() {
 
         {/* Units */}
         <div>
-          <Label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider block mb-2">
+          <Label className="text-[13px] font-semibold text-muted-foreground uppercase tracking-wider block mb-2">
             Generation Unit
           </Label>
           <div className="flex flex-wrap gap-2">
@@ -115,7 +115,7 @@ export function LoremIpsumEngine() {
         {/* Counts */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-1">
           <div>
-            <Label className="text-xs font-medium mb-1 block">
+            <Label className="text-[13px] font-medium mb-1 block">
               Count of {unit.charAt(0).toUpperCase() + unit.slice(1)}
             </Label>
             <Input
@@ -131,7 +131,7 @@ export function LoremIpsumEngine() {
           {unit === "paragraphs" && (
             <>
               <div>
-                <Label className="text-xs font-medium mb-1 block">Sentences per Paragraph</Label>
+                <Label className="text-[13px] font-medium mb-1 block">Sentences per Paragraph</Label>
                 <Input
                   type="number"
                   min={1}
@@ -142,7 +142,7 @@ export function LoremIpsumEngine() {
                 />
               </div>
               <div>
-                <Label className="text-xs font-medium mb-1 block">Words per Sentence</Label>
+                <Label className="text-[13px] font-medium mb-1 block">Words per Sentence</Label>
                 <Input
                   type="number"
                   min={3}
@@ -190,7 +190,7 @@ export function LoremIpsumEngine() {
             <div className="flex items-center gap-2">
               <FileText className="h-4 w-4 text-primary" />
               <Label className="text-sm font-semibold">Generated Output</Label>
-              <span className="text-xs text-muted-foreground ml-2 font-mono">
+              <span className="text-[13px] text-muted-foreground ml-2 font-mono">
                 {wordCount} words • {charCount} chars
               </span>
             </div>

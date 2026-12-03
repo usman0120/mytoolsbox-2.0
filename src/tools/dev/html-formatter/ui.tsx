@@ -232,10 +232,10 @@ export function HTMLFormatterEngine() {
         <Card>
           <CardContent className="p-4 space-y-3">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-muted-foreground flex items-center gap-1.5">
+              <span className="text-[13px] font-semibold text-muted-foreground flex items-center gap-1.5">
                 <Eye className="h-3.5 w-3.5" /> Sandboxed Rendered Preview
               </span>
-              <span className="text-[11px] text-muted-foreground">Safe Isolated iframe</span>
+              <span className="text-[13px] text-muted-foreground">Safe Isolated iframe</span>
             </div>
             <div className="border rounded-xl overflow-hidden bg-white min-h-96">
               <iframe

@@ -183,39 +183,26 @@ export function FitnessAIEngine() {
   };
 
   return (
-    <div className="space-y-6">
-      {/* Platform Navigation Tabs */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border/50 pb-4">
-        <div className="flex items-center gap-2">
-          <div className="p-2 rounded-xl bg-cyan-500/10 text-cyan-600 dark:text-cyan-400">
-            <Dumbbell className="h-6 w-6" />
-          </div>
-          <div>
-            <h2 className="text-xl font-bold tracking-tight">AI Fitness & Gym Coach Platform</h2>
-            <p className="text-xs text-muted-foreground">Science-backed training splits, 1RM calculators, TDEE macros & AI coaching</p>
-          </div>
-        </div>
-      </div>
-
+    <div className="mx-auto max-w-[760px] space-y-6">
       <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as typeof activeTab)} className="w-full">
         <TabsList className="grid grid-cols-2 md:grid-cols-5 w-full h-auto p-1 bg-muted/60">
-          <TabsTrigger value="program" className="gap-2 py-2 text-xs md:text-sm">
+          <TabsTrigger value="program" className="gap-2 py-2 text-[13px] md:text-sm">
             <Calendar className="h-4 w-4 text-cyan-500" />
             Workout Split
           </TabsTrigger>
-          <TabsTrigger value="tracker" className="gap-2 py-2 text-xs md:text-sm">
+          <TabsTrigger value="tracker" className="gap-2 py-2 text-[13px] md:text-sm">
             <Timer className="h-4 w-4 text-blue-500" />
             Live Session
           </TabsTrigger>
-          <TabsTrigger value="onerm" className="gap-2 py-2 text-xs md:text-sm">
+          <TabsTrigger value="onerm" className="gap-2 py-2 text-[13px] md:text-sm">
             <Trophy className="h-4 w-4 text-amber-500" />
             1RM Matrix
           </TabsTrigger>
-          <TabsTrigger value="tdee" className="gap-2 py-2 text-xs md:text-sm">
+          <TabsTrigger value="tdee" className="gap-2 py-2 text-[13px] md:text-sm">
             <Flame className="h-4 w-4 text-rose-500" />
             TDEE & Macros
           </TabsTrigger>
-          <TabsTrigger value="coach" className="gap-2 py-2 text-xs md:text-sm">
+          <TabsTrigger value="coach" className="gap-2 py-2 text-[13px] md:text-sm">
             <Sparkles className="h-4 w-4 text-violet-500" />
             AI Coach
           </TabsTrigger>
@@ -238,9 +225,9 @@ export function FitnessAIEngine() {
             <CardContent>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
                 <div>
-                  <Label className="text-xs font-semibold mb-1.5 block">Split Style</Label>
+                  <Label className="text-[13px] font-semibold mb-1.5 block">Split Style</Label>
                   <Select value={splitType} onValueChange={(v) => setSplitType((v ?? "ppl") as WorkoutSplitType)}>
-                    <SelectTrigger className="text-xs">
+                    <SelectTrigger className="text-[13px]">
                       <SelectValue placeholder="Select split" />
                     </SelectTrigger>
                     <SelectContent>
@@ -252,9 +239,9 @@ export function FitnessAIEngine() {
                 </div>
 
                 <div>
-                  <Label className="text-xs font-semibold mb-1.5 block">Days / Week</Label>
+                  <Label className="text-[13px] font-semibold mb-1.5 block">Days / Week</Label>
                   <Select value={String(daysPerWeek)} onValueChange={(v) => setDaysPerWeek(Number(v ?? 4))}>
-                    <SelectTrigger className="text-xs">
+                    <SelectTrigger className="text-[13px]">
                       <SelectValue placeholder="Days" />
                     </SelectTrigger>
                     <SelectContent>
@@ -267,9 +254,9 @@ export function FitnessAIEngine() {
                 </div>
 
                 <div>
-                  <Label className="text-xs font-semibold mb-1.5 block">Target Goal</Label>
+                  <Label className="text-[13px] font-semibold mb-1.5 block">Target Goal</Label>
                   <Select value={goal} onValueChange={(v) => setGoal((v ?? "hypertrophy") as FitnessGoal)}>
-                    <SelectTrigger className="text-xs">
+                    <SelectTrigger className="text-[13px]">
                       <SelectValue placeholder="Goal" />
                     </SelectTrigger>
                     <SelectContent>
@@ -282,9 +269,9 @@ export function FitnessAIEngine() {
                 </div>
 
                 <div>
-                  <Label className="text-xs font-semibold mb-1.5 block">Equipment</Label>
+                  <Label className="text-[13px] font-semibold mb-1.5 block">Equipment</Label>
                   <Select value={equipment} onValueChange={(v) => setEquipment((v ?? "full_gym") as EquipmentType)}>
-                    <SelectTrigger className="text-xs">
+                    <SelectTrigger className="text-[13px]">
                       <SelectValue placeholder="Equipment" />
                     </SelectTrigger>
                     <SelectContent>
@@ -296,7 +283,7 @@ export function FitnessAIEngine() {
                 </div>
 
                 <div className="flex items-end">
-                  <Button onClick={handleGenerateProgram} className="w-full gap-2 text-xs bg-cyan-600 hover:bg-cyan-700 text-white">
+                  <Button onClick={handleGenerateProgram} className="w-full gap-2 text-[13px] bg-cyan-600 hover:bg-cyan-700 text-white">
                     <RefreshCw className="h-3.5 w-3.5" /> Rebuild Split
                   </Button>
                 </div>
@@ -311,7 +298,7 @@ export function FitnessAIEngine() {
               <Button
                 variant="outline"
                 size="sm"
-                className="text-xs gap-1.5"
+                className="text-[13px] gap-1.5"
                 onClick={() => {
                   const summary = `${program.name}\n\n` + program.days.map((d) =>
                     `[${d.dayName}: ${d.focus}]\n` + d.exercises.map((e) => `• ${e.name} — ${e.defaultSets} sets x ${e.defaultReps} (Rest: ${e.restSeconds}s)`).join("\n")
@@ -328,32 +315,32 @@ export function FitnessAIEngine() {
                 <Card key={day.dayNumber} className="border-border/60 hover:border-cyan-500/40 transition-colors">
                   <CardHeader className="pb-2 bg-muted/20 border-b border-border/40">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-400">
+                      <span className="text-[13px] font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-400">
                         Day {day.dayNumber}
                       </span>
-                      <Badge variant="secondary" className="text-[10px]">
+                      <Badge variant="secondary" className="text-[13px]">
                         {day.exercises.length} Exercises
                       </Badge>
                     </div>
                     <CardTitle className="text-base">{day.dayName}</CardTitle>
-                    <p className="text-xs text-muted-foreground">{day.focus}</p>
+                    <p className="text-[13px] text-muted-foreground">{day.focus}</p>
                   </CardHeader>
                   <CardContent className="pt-3 space-y-3">
                     {day.exercises.map((ex, idx) => (
-                      <div key={`day-${day.dayNumber}-ex-${idx}-${ex.id || idx}`} className="p-2.5 rounded-lg bg-card border border-border/40 text-xs space-y-1.5">
+                      <div key={`day-${day.dayNumber}-ex-${idx}-${ex.id || idx}`} className="p-2.5 rounded-lg bg-card border border-border/40 text-[13px] space-y-1.5">
                         <div className="flex items-center justify-between">
                           <span className="font-semibold text-foreground">{ex.name}</span>
                           <span className="font-mono text-cyan-600 dark:text-cyan-400 font-bold">
                             {ex.defaultSets} × {ex.defaultReps}
                           </span>
                         </div>
-                        <div className="flex items-center gap-2 text-[10px] text-muted-foreground">
+                        <div className="flex items-center gap-2 text-[13px] text-muted-foreground">
                           <span className="capitalize">{ex.targetMuscle}</span>
                           <span>•</span>
                           <span>Rest: {ex.restSeconds}s</span>
                         </div>
                         {ex.cues.length > 0 && (
-                          <p className="text-[10px] italic text-muted-foreground/80 line-clamp-1">
+                          <p className="text-[13px] italic text-muted-foreground/80 line-clamp-1">
                             Cue: {ex.cues[0]}
                           </p>
                         )}
@@ -385,7 +372,7 @@ export function FitnessAIEngine() {
                   <div className="text-6xl font-black font-mono tracking-tight text-foreground">
                     {Math.floor(timerSeconds / 60)}:{(timerSeconds % 60).toString().padStart(2, "0")}
                   </div>
-                  <p className="text-xs text-muted-foreground mt-2">
+                  <p className="text-[13px] text-muted-foreground mt-2">
                     {isTimerRunning ? "⏱️ Rest in progress..." : "Timer paused"}
                   </p>
                 </div>
@@ -417,7 +404,7 @@ export function FitnessAIEngine() {
                       key={sec}
                       variant={timerInitial === sec ? "default" : "outline"}
                       size="sm"
-                      className="text-xs h-7 px-2.5"
+                      className="text-[13px] h-7 px-2.5"
                       onClick={() => startTimer(sec)}
                     >
                       {sec}s
@@ -441,7 +428,7 @@ export function FitnessAIEngine() {
                   <Button
                     size="sm"
                     variant="outline"
-                    className="text-xs gap-1.5"
+                    className="text-[13px] gap-1.5"
                     onClick={() => {
                       const nextId = String(loggedSets.length + 1);
                       setLoggedSets((prev) => [
@@ -476,8 +463,8 @@ export function FitnessAIEngine() {
                           {s.completed && <Check className="h-4 w-4" />}
                         </button>
                         <div>
-                          <span className="text-xs font-semibold block">{s.exercise}</span>
-                          <span className="text-[10px] text-muted-foreground">Set #{index + 1}</span>
+                          <span className="text-[13px] font-semibold block">{s.exercise}</span>
+                          <span className="text-[13px] text-muted-foreground">Set #{index + 1}</span>
                         </div>
                       </div>
 
@@ -492,9 +479,9 @@ export function FitnessAIEngine() {
                                 prev.map((item) => (item.id === s.id ? { ...item, weight: val } : item))
                               );
                             }}
-                            className="w-16 h-7 text-xs text-right"
+                            className="w-16 h-7 text-[13px] text-right"
                           />
-                          <span className="text-xs text-muted-foreground">kg</span>
+                          <span className="text-[13px] text-muted-foreground">kg</span>
                         </div>
 
                         <div className="flex items-center gap-1.5">
@@ -507,9 +494,9 @@ export function FitnessAIEngine() {
                                 prev.map((item) => (item.id === s.id ? { ...item, reps: val } : item))
                               );
                             }}
-                            className="w-14 h-7 text-xs text-right"
+                            className="w-14 h-7 text-[13px] text-right"
                           />
-                          <span className="text-xs text-muted-foreground">reps</span>
+                          <span className="text-[13px] text-muted-foreground">reps</span>
                         </div>
 
                         <Button
@@ -525,7 +512,7 @@ export function FitnessAIEngine() {
                   ))}
                 </div>
 
-                <div className="pt-3 border-t border-border/40 flex justify-between items-center text-xs text-muted-foreground">
+                <div className="pt-3 border-t border-border/40 flex justify-between items-center text-[13px] text-muted-foreground">
                   <span>
                     Total Volume:{" "}
                     <strong>
@@ -556,7 +543,7 @@ export function FitnessAIEngine() {
               </CardHeader>
               <CardContent className="space-y-4">
                 <div>
-                  <Label className="text-xs font-semibold mb-1.5 block">Weight Lifted (kg / lbs)</Label>
+                  <Label className="text-[13px] font-semibold mb-1.5 block">Weight Lifted (kg / lbs)</Label>
                   <Input
                     type="number"
                     value={rmWeight}
@@ -565,7 +552,7 @@ export function FitnessAIEngine() {
                   />
                 </div>
                 <div>
-                  <Label className="text-xs font-semibold mb-1.5 block">Repetitions Completed (1-30)</Label>
+                  <Label className="text-[13px] font-semibold mb-1.5 block">Repetitions Completed (1-30)</Label>
                   <Input
                     type="number"
                     value={rmReps}
@@ -573,18 +560,18 @@ export function FitnessAIEngine() {
                     className="h-9 text-sm"
                   />
                 </div>
-                <Button onClick={handleCalculate1RM} className="w-full text-xs gap-1.5">
+                <Button onClick={handleCalculate1RM} className="w-full text-[13px] gap-1.5">
                   Calculate 1RM
                 </Button>
 
                 <div className="pt-4 border-t border-border/40 text-center">
-                  <span className="text-xs uppercase tracking-wider text-muted-foreground">Calculated 1RM</span>
+                  <span className="text-[13px] uppercase tracking-wider text-muted-foreground">Calculated 1RM</span>
                   <div className="text-4xl font-extrabold text-amber-500 font-mono mt-1">
                     {rmResult.average} <span className="text-sm font-normal text-muted-foreground">kg</span>
                   </div>
                 </div>
 
-                <div className="space-y-1.5 text-xs text-muted-foreground pt-2">
+                <div className="space-y-1.5 text-[13px] text-muted-foreground pt-2">
                   <div className="flex justify-between"><span>Brzycki Formula:</span> <strong>{rmResult.brzycki} kg</strong></div>
                   <div className="flex justify-between"><span>Epley Formula:</span> <strong>{rmResult.epley} kg</strong></div>
                   <div className="flex justify-between"><span>Lander Formula:</span> <strong>{rmResult.lander} kg</strong></div>
@@ -603,8 +590,8 @@ export function FitnessAIEngine() {
               </CardHeader>
               <CardContent>
                 <div className="overflow-x-auto">
-                  <table className="w-full text-xs text-left">
-                    <thead className="bg-muted/40 uppercase text-[10px] text-muted-foreground font-semibold">
+                  <table className="w-full text-[13px] text-left">
+                    <thead className="bg-muted/40 uppercase text-[13px] text-muted-foreground font-semibold">
                       <tr>
                         <th className="py-2.5 px-3 rounded-l-md">Rep Target</th>
                         <th className="py-2.5 px-3">Intensity (% 1RM)</th>
@@ -647,9 +634,9 @@ export function FitnessAIEngine() {
               <CardContent className="space-y-3">
                 <div className="grid grid-cols-2 gap-2">
                   <div>
-                    <Label className="text-xs font-semibold mb-1 block">Gender</Label>
+                    <Label className="text-[13px] font-semibold mb-1 block">Gender</Label>
                     <Select value={gender} onValueChange={(v) => setGender((v ?? "male") as "male" | "female")}>
-                      <SelectTrigger className="text-xs">
+                      <SelectTrigger className="text-[13px]">
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
@@ -659,26 +646,26 @@ export function FitnessAIEngine() {
                     </Select>
                   </div>
                   <div>
-                    <Label className="text-xs font-semibold mb-1 block">Age</Label>
-                    <Input type="number" value={age} onChange={(e) => setAge(Number(e.target.value))} className="h-9 text-xs" />
+                    <Label className="text-[13px] font-semibold mb-1 block">Age</Label>
+                    <Input type="number" value={age} onChange={(e) => setAge(Number(e.target.value))} className="h-9 text-[13px]" />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-2 gap-2">
                   <div>
-                    <Label className="text-xs font-semibold mb-1 block">Weight (kg)</Label>
-                    <Input type="number" value={weightKg} onChange={(e) => setWeightKg(Number(e.target.value))} className="h-9 text-xs" />
+                    <Label className="text-[13px] font-semibold mb-1 block">Weight (kg)</Label>
+                    <Input type="number" value={weightKg} onChange={(e) => setWeightKg(Number(e.target.value))} className="h-9 text-[13px]" />
                   </div>
                   <div>
-                    <Label className="text-xs font-semibold mb-1 block">Height (cm)</Label>
-                    <Input type="number" value={heightCm} onChange={(e) => setHeightCm(Number(e.target.value))} className="h-9 text-xs" />
+                    <Label className="text-[13px] font-semibold mb-1 block">Height (cm)</Label>
+                    <Input type="number" value={heightCm} onChange={(e) => setHeightCm(Number(e.target.value))} className="h-9 text-[13px]" />
                   </div>
                 </div>
 
                 <div>
-                  <Label className="text-xs font-semibold mb-1 block">Activity Multiplier</Label>
+                  <Label className="text-[13px] font-semibold mb-1 block">Activity Multiplier</Label>
                   <Select value={activity} onValueChange={(v) => setActivity((v ?? "moderate") as ActivityLevel)}>
-                    <SelectTrigger className="text-xs">
+                    <SelectTrigger className="text-[13px]">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -692,9 +679,9 @@ export function FitnessAIEngine() {
                 </div>
 
                 <div>
-                  <Label className="text-xs font-semibold mb-1 block">Caloric Goal</Label>
+                  <Label className="text-[13px] font-semibold mb-1 block">Caloric Goal</Label>
                   <Select value={calorieGoal} onValueChange={(v) => setCalorieGoal((v ?? "clean_bulk") as CalorieGoal)}>
-                    <SelectTrigger className="text-xs">
+                    <SelectTrigger className="text-[13px]">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -707,7 +694,7 @@ export function FitnessAIEngine() {
                   </Select>
                 </div>
 
-                <Button onClick={handleCalculateTDEE} className="w-full text-xs gap-1.5 mt-2">
+                <Button onClick={handleCalculateTDEE} className="w-full text-[13px] gap-1.5 mt-2">
                   Update Targets
                 </Button>
               </CardContent>
@@ -724,55 +711,55 @@ export function FitnessAIEngine() {
               <CardContent className="space-y-6">
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
                   <div className="p-3 rounded-xl bg-muted/40 border border-border/40">
-                    <span className="text-[10px] uppercase font-bold text-muted-foreground block">BMR</span>
+                    <span className="text-[13px] uppercase font-bold text-muted-foreground block">BMR</span>
                     <span className="text-xl font-bold font-mono text-foreground">{tdeeResult.bmr}</span>
-                    <span className="text-[10px] text-muted-foreground block">kcal/day</span>
+                    <span className="text-[13px] text-muted-foreground block">kcal/day</span>
                   </div>
                   <div className="p-3 rounded-xl bg-muted/40 border border-border/40">
-                    <span className="text-[10px] uppercase font-bold text-muted-foreground block">Maintenance (TDEE)</span>
+                    <span className="text-[13px] uppercase font-bold text-muted-foreground block">Maintenance (TDEE)</span>
                     <span className="text-xl font-bold font-mono text-foreground">{tdeeResult.tdee}</span>
-                    <span className="text-[10px] text-muted-foreground block">kcal/day</span>
+                    <span className="text-[13px] text-muted-foreground block">kcal/day</span>
                   </div>
                   <div className="p-3 rounded-xl bg-cyan-500/10 border border-cyan-500/30">
-                    <span className="text-[10px] uppercase font-bold text-cyan-600 dark:text-cyan-400 block">Target Daily</span>
+                    <span className="text-[13px] uppercase font-bold text-cyan-600 dark:text-cyan-400 block">Target Daily</span>
                     <span className="text-2xl font-black font-mono text-cyan-600 dark:text-cyan-400">{tdeeResult.targetCalories}</span>
-                    <span className="text-[10px] text-muted-foreground block">kcal/day</span>
+                    <span className="text-[13px] text-muted-foreground block">kcal/day</span>
                   </div>
                   <div className="p-3 rounded-xl bg-blue-500/10 border border-blue-500/30">
-                    <span className="text-[10px] uppercase font-bold text-blue-600 dark:text-blue-400 block">Hydration Goal</span>
+                    <span className="text-[13px] uppercase font-bold text-blue-600 dark:text-blue-400 block">Hydration Goal</span>
                     <span className="text-2xl font-black font-mono text-blue-600 dark:text-blue-400">{tdeeResult.waterLiters}</span>
-                    <span className="text-[10px] text-muted-foreground block">Liters/day</span>
+                    <span className="text-[13px] text-muted-foreground block">Liters/day</span>
                   </div>
                 </div>
 
                 <div className="space-y-3">
-                  <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Macronutrient Grams</h4>
+                  <h4 className="text-[13px] font-semibold uppercase tracking-wider text-muted-foreground">Macronutrient Grams</h4>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div className="p-3 rounded-lg border border-border/50 bg-card space-y-1">
-                      <div className="flex justify-between items-center text-xs">
+                      <div className="flex justify-between items-center text-[13px]">
                         <span className="font-semibold text-rose-500">Protein (4 kcal/g)</span>
-                        <Badge variant="outline" className="text-[10px]">{tdeeResult.macrosRatio.proteinPct}%</Badge>
+                        <Badge variant="outline" className="text-[13px]">{tdeeResult.macrosRatio.proteinPct}%</Badge>
                       </div>
                       <div className="text-2xl font-bold font-mono">{tdeeResult.proteinGrams}g</div>
-                      <p className="text-[10px] text-muted-foreground">Essential for muscle repair & satiety</p>
+                      <p className="text-[13px] text-muted-foreground">Essential for muscle repair & satiety</p>
                     </div>
 
                     <div className="p-3 rounded-lg border border-border/50 bg-card space-y-1">
-                      <div className="flex justify-between items-center text-xs">
+                      <div className="flex justify-between items-center text-[13px]">
                         <span className="font-semibold text-amber-500">Fats (9 kcal/g)</span>
-                        <Badge variant="outline" className="text-[10px]">{tdeeResult.macrosRatio.fatPct}%</Badge>
+                        <Badge variant="outline" className="text-[13px]">{tdeeResult.macrosRatio.fatPct}%</Badge>
                       </div>
                       <div className="text-2xl font-bold font-mono">{tdeeResult.fatGrams}g</div>
-                      <p className="text-[10px] text-muted-foreground">Hormonal production & cellular health</p>
+                      <p className="text-[13px] text-muted-foreground">Hormonal production & cellular health</p>
                     </div>
 
                     <div className="p-3 rounded-lg border border-border/50 bg-card space-y-1">
-                      <div className="flex justify-between items-center text-xs">
+                      <div className="flex justify-between items-center text-[13px]">
                         <span className="font-semibold text-cyan-500">Carbohydrates (4 kcal/g)</span>
-                        <Badge variant="outline" className="text-[10px]">{tdeeResult.macrosRatio.carbPct}%</Badge>
+                        <Badge variant="outline" className="text-[13px]">{tdeeResult.macrosRatio.carbPct}%</Badge>
                       </div>
                       <div className="text-2xl font-bold font-mono">{tdeeResult.carbGrams}g</div>
-                      <p className="text-[10px] text-muted-foreground">Glycogen replenishment & peak performance</p>
+                      <p className="text-[13px] text-muted-foreground">Glycogen replenishment & peak performance</p>
                     </div>
                   </div>
                 </div>
@@ -811,7 +798,7 @@ export function FitnessAIEngine() {
                     key={promptText}
                     variant="outline"
                     size="sm"
-                    className="text-xs h-auto py-1 px-2.5 rounded-full text-muted-foreground hover:text-foreground"
+                    className="text-[13px] h-auto py-1 px-2.5 rounded-full text-muted-foreground hover:text-foreground"
                     onClick={() => {
                       setCoachPrompt(promptText);
                       handleAskCoach(promptText);
@@ -834,15 +821,16 @@ export function FitnessAIEngine() {
                   <Button
                     onClick={() => handleAskCoach()}
                     disabled={isCoachLoading}
-                    className="gap-2 text-xs bg-violet-600 hover:bg-violet-700 text-white"
+                    title={isCoachLoading ? "Waiting for the coach to reply" : undefined}
+                    className="gap-2 text-[13px]"
                   >
                     {isCoachLoading ? (
                       <>
-                        <RefreshCw className="h-3.5 w-3.5 animate-spin" /> Consulting Coach...
+                        <RefreshCw className="h-3.5 w-3.5 animate-spin" /> Asking…
                       </>
                     ) : (
                       <>
-                        <Sparkles className="h-3.5 w-3.5" /> Consult Coach (20 cr)
+                        <Sparkles className="h-3.5 w-3.5" /> Consult Coach
                       </>
                     )}
                   </Button>
@@ -852,19 +840,19 @@ export function FitnessAIEngine() {
               {coachResponse && (
                 <div className="mt-6 p-4 rounded-xl bg-card border border-border/60 shadow-xs space-y-3">
                   <div className="flex items-center justify-between border-b border-border/40 pb-2">
-                    <span className="text-xs font-semibold text-violet-600 dark:text-violet-400 flex items-center gap-1.5">
+                    <span className="text-[13px] font-semibold text-violet-600 dark:text-violet-400 flex items-center gap-1.5">
                       <Sparkles className="h-3.5 w-3.5" /> Coach Analysis & Prescription
                     </span>
                     <Button
                       variant="ghost"
                       size="sm"
-                      className="h-7 text-xs gap-1"
+                      className="h-7 text-[13px] gap-1"
                       onClick={() => copyText(coachResponse)}
                     >
                       <Copy className="h-3 w-3" /> Copy
                     </Button>
                   </div>
-                  <div className="text-xs leading-relaxed whitespace-pre-wrap text-foreground">
+                  <div className="text-[13px] leading-relaxed whitespace-pre-wrap text-foreground">
                     {coachResponse}
                   </div>
                 </div>

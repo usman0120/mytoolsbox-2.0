@@ -102,7 +102,7 @@ export function DiffCheckerEngine() {
       {/* Controls & Configuration Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3 p-4 bg-card rounded-xl border shadow-xs">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs font-semibold text-muted-foreground mr-1">Diff Mode:</span>
+          <span className="text-[13px] font-semibold text-muted-foreground mr-1">Diff Mode:</span>
           {(["lines", "words", "chars"] as DiffMode[]).map((m) => (
             <Button
               key={m}
@@ -117,7 +117,7 @@ export function DiffCheckerEngine() {
 
           <div className="h-4 w-px bg-border mx-1" />
 
-          <span className="text-xs font-semibold text-muted-foreground mr-1">View:</span>
+          <span className="text-[13px] font-semibold text-muted-foreground mr-1">View:</span>
           <Button
             variant={view === "split" ? "default" : "outline"}
             size="sm"
@@ -227,16 +227,16 @@ export function DiffCheckerEngine() {
       {/* Comparison Statistics & Action Ribbon */}
       <div className="rounded-xl border bg-card p-4 shadow-xs flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-4">
-          <span className="text-xs font-semibold flex items-center gap-1.5">
+          <span className="text-[13px] font-semibold flex items-center gap-1.5">
             <GitCompare className="h-4 w-4 text-primary" /> Diff Summary:
           </span>
-          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
+          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[13px] font-medium bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
             +{stats.added} Added
           </span>
-          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-rose-100 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300">
+          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[13px] font-medium bg-rose-100 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300">
             -{stats.removed} Removed
           </span>
-          <span className="text-xs text-muted-foreground">
+          <span className="text-[13px] text-muted-foreground">
             {stats.unchanged} Unchanged
           </span>
         </div>
@@ -258,7 +258,7 @@ export function DiffCheckerEngine() {
           <Label className="text-sm font-semibold flex items-center gap-2">
             <FileCode className="h-4 w-4 text-primary" /> Visual Diff Inspector
           </Label>
-          <span className="text-xs text-muted-foreground font-mono">
+          <span className="text-[13px] text-muted-foreground font-mono">
             {view === "split" ? "Side-by-Side Comparison" : "Unified Inline Diff"}
           </span>
         </div>
@@ -267,7 +267,7 @@ export function DiffCheckerEngine() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {/* Left (Original deletions) */}
             <div className="rounded-lg border bg-muted/20 p-3 font-mono text-xs overflow-auto max-h-96 whitespace-pre-wrap leading-relaxed">
-              <div className="text-[11px] font-semibold text-rose-600 dark:text-rose-400 pb-1 mb-2 border-b">
+              <div className="text-[13px] font-semibold text-rose-600 dark:text-rose-400 pb-1 mb-2 border-b">
                 --- Original Deletions
               </div>
               {diffResults
@@ -288,7 +288,7 @@ export function DiffCheckerEngine() {
 
             {/* Right (Modified additions) */}
             <div className="rounded-lg border bg-muted/20 p-3 font-mono text-xs overflow-auto max-h-96 whitespace-pre-wrap leading-relaxed">
-              <div className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 pb-1 mb-2 border-b">
+              <div className="text-[13px] font-semibold text-emerald-600 dark:text-emerald-400 pb-1 mb-2 border-b">
                 +++ Modified Additions
               </div>
               {diffResults

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Lightbulb, Code2, BarChart3, Star, Clock, Layers, ArrowRight, Copy, RefreshCw, Sparkles, Download, Gauge, Wrench, Database, GitBranch, Target } from "lucide-react";
+import { Code2, BarChart3, Star, Clock, Layers, ArrowRight, Copy, RefreshCw, Sparkles, Download, Gauge, Wrench, Database, GitBranch, Target } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
@@ -190,15 +190,9 @@ export function AIProjectIdeasEngine() {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="mx-auto max-w-[760px] space-y-6">
       {/* Input Card */}
       <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Lightbulb className="h-5 w-5 text-yellow-500" />
-            AI Project Idea Generator
-          </CardTitle>
-        </CardHeader>
         <CardContent className="space-y-4">
           <div className="grid grid-cols-3 gap-4">
             <div className="space-y-2">
@@ -252,9 +246,9 @@ export function AIProjectIdeasEngine() {
           </div>
           <Button onClick={handleGenerate} disabled={isGenerating} className="w-full" size="lg">
             {isGenerating ? (
-              <><RefreshCw className="h-4 w-4 mr-2 animate-spin" /> Generating Ideas...</>
+              <><RefreshCw className="h-4 w-4 mr-2 animate-spin" /> Thinking…</>
             ) : (
-              <><Sparkles className="h-4 w-4 mr-2" /> Generate Project Idea</>
+              <><Sparkles className="h-4 w-4 mr-2" /> Get a project idea</>
             )}
           </Button>
           {error && <p className="text-sm text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/30 p-2 rounded">{error}</p>}
@@ -271,7 +265,7 @@ export function AIProjectIdeasEngine() {
               <p className="text-sm text-muted-foreground">{project.description}</p>
             </div>
             <div className="flex gap-2">
-              {usedAI && <Badge variant="secondary" className="text-xs">AI Generated</Badge>}
+              {usedAI && <Badge variant="secondary" className="text-[13px]">AI Generated</Badge>}
               <Button variant="outline" size="sm" onClick={copyProject}><Copy className="h-4 w-4 mr-1" /> Copy</Button>
               <Button variant="outline" size="sm" onClick={handleGenerate}><RefreshCw className="h-4 w-4 mr-1" /> New Idea</Button>
             </div>
@@ -282,28 +276,28 @@ export function AIProjectIdeasEngine() {
             <Card>
               <CardContent className="pt-4 text-center">
                 <Gauge className="h-5 w-5 mx-auto mb-1 text-blue-500" />
-                <p className="text-xs text-muted-foreground">Difficulty</p>
+                <p className="text-[13px] text-muted-foreground">Difficulty</p>
                 <Badge className={DIFFICULTY_COLORS[project.difficulty] || ""}>{project.difficulty}</Badge>
               </CardContent>
             </Card>
             <Card>
               <CardContent className="pt-4 text-center">
                 <Clock className="h-5 w-5 mx-auto mb-1 text-purple-500" />
-                <p className="text-xs text-muted-foreground">Time</p>
+                <p className="text-[13px] text-muted-foreground">Time</p>
                 <p className="font-semibold text-sm">{project.estimatedTime}</p>
               </CardContent>
             </Card>
             <Card>
               <CardContent className="pt-4 text-center">
                 <Star className="h-5 w-5 mx-auto mb-1 text-yellow-500" />
-                <p className="text-xs text-muted-foreground">Skills</p>
+                <p className="text-[13px] text-muted-foreground">Skills</p>
                 <p className="font-semibold text-sm">{project.skills.length} skills</p>
               </CardContent>
             </Card>
             <Card>
               <CardContent className="pt-4 text-center">
                 <Target className="h-5 w-5 mx-auto mb-1 text-emerald-500" />
-                <p className="text-xs text-muted-foreground">Features</p>
+                <p className="text-[13px] text-muted-foreground">Features</p>
                 <p className="font-semibold text-sm">{project.features.length} features</p>
               </CardContent>
             </Card>
@@ -343,25 +337,25 @@ export function AIProjectIdeasEngine() {
               <div className="grid grid-cols-2 gap-3">
                 {project.techStack.frontend && (
                   <div className="p-3 rounded-lg bg-muted/50">
-                    <p className="text-xs text-muted-foreground mb-1">Frontend</p>
+                    <p className="text-[13px] text-muted-foreground mb-1">Frontend</p>
                     <p className="font-medium text-sm">{project.techStack.frontend}</p>
                   </div>
                 )}
                 {project.techStack.backend && (
                   <div className="p-3 rounded-lg bg-muted/50">
-                    <p className="text-xs text-muted-foreground mb-1">Backend</p>
+                    <p className="text-[13px] text-muted-foreground mb-1">Backend</p>
                     <p className="font-medium text-sm">{project.techStack.backend}</p>
                   </div>
                 )}
                 {project.techStack.database && (
                   <div className="p-3 rounded-lg bg-muted/50">
-                    <p className="text-xs text-muted-foreground mb-1">Database</p>
+                    <p className="text-[13px] text-muted-foreground mb-1">Database</p>
                     <p className="font-medium text-sm">{project.techStack.database}</p>
                   </div>
                 )}
                 {project.techStack.deployment && (
                   <div className="p-3 rounded-lg bg-muted/50">
-                    <p className="text-xs text-muted-foreground mb-1">Deployment</p>
+                    <p className="text-[13px] text-muted-foreground mb-1">Deployment</p>
                     <p className="font-medium text-sm">{project.techStack.deployment}</p>
                   </div>
                 )}
@@ -387,7 +381,7 @@ export function AIProjectIdeasEngine() {
                     <p className="font-medium text-sm">{milestone.title}</p>
                     <ul className="mt-1 space-y-0.5">
                       {milestone.tasks.map((task, j) => (
-                        <li key={j} className="text-xs text-muted-foreground flex items-start gap-1.5">
+                        <li key={j} className="text-[13px] text-muted-foreground flex items-start gap-1.5">
                           <span className="text-primary mt-0.5">•</span> {task}
                         </li>
                       ))}

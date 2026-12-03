@@ -117,12 +117,7 @@ export function TodoListEngine() {
     <div className="space-y-4">
       {/* Top Header */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 className="text-xl font-bold flex items-center gap-2">
-            <ListTodo className="h-5 w-5 text-primary" /> Task & Todo Manager
-          </h2>
-          <p className="text-sm text-muted-foreground">Stay organized with priority sorting, due dates, and progress tracking</p>
-        </div>
+        <div />
         <div className="flex items-center gap-2">
           {metrics.completed > 0 && (
             <Button variant="ghost" size="sm" onClick={handleClearCompleted} className="text-xs text-muted-foreground hover:text-destructive">
@@ -139,19 +134,19 @@ export function TodoListEngine() {
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
         <Card className="p-3 text-center">
           <p className="text-xl font-bold">{metrics.total}</p>
-          <p className="text-[10px] text-muted-foreground">Total Tasks</p>
+          <p className="text-[13px] text-muted-foreground">Total Tasks</p>
         </Card>
         <Card className="p-3 text-center">
           <p className="text-xl font-bold text-green-500">{metrics.completed}</p>
-          <p className="text-[10px] text-muted-foreground">Completed</p>
+          <p className="text-[13px] text-muted-foreground">Completed</p>
         </Card>
         <Card className="p-3 text-center">
           <p className="text-xl font-bold text-blue-500">{metrics.pending}</p>
-          <p className="text-[10px] text-muted-foreground">Pending</p>
+          <p className="text-[13px] text-muted-foreground">Pending</p>
         </Card>
         <Card className="p-3 text-center">
           <p className="text-xl font-bold text-red-500">{metrics.overdue}</p>
-          <p className="text-[10px] text-muted-foreground">Overdue</p>
+          <p className="text-[13px] text-muted-foreground">Overdue</p>
         </Card>
       </div>
 
@@ -220,7 +215,7 @@ export function TodoListEngine() {
 
         <div className="flex items-center gap-1.5 text-xs">
           <ArrowUpDown className="h-3 w-3 text-muted-foreground" />
-          <span className="text-muted-foreground text-[10px]">Sort:</span>
+          <span className="text-muted-foreground text-[13px]">Sort:</span>
           <Select value={sortBy} onValueChange={(v) => setSortBy(v as "date" | "priority" | "dueDate")}>
             <SelectTrigger className="w-28 h-7 text-xs">
               <SelectValue />
@@ -282,7 +277,7 @@ export function TodoListEngine() {
                     </Badge>
                   )}
                   {todo.dueDate && (
-                    <span className="text-[10px] text-muted-foreground flex items-center gap-1 font-mono">
+                    <span className="text-[13px] text-muted-foreground flex items-center gap-1 font-mono">
                       <Calendar className="h-2.5 w-2.5" /> {todo.dueDate}
                     </span>
                   )}

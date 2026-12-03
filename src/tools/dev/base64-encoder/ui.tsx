@@ -301,7 +301,7 @@ export function Base64EncoderEngine() {
                 <div className="p-4 rounded-lg bg-destructive/10 border border-destructive/20 text-destructive text-sm min-h-60 flex flex-col justify-center items-center text-center">
                   <Info className="h-6 w-6 mb-2" />
                   <p className="font-medium">{error}</p>
-                  <p className="text-xs mt-1 text-muted-foreground">Check for illegal characters or missing padding.</p>
+                  <p className="text-[13px] mt-1 text-muted-foreground">Check for illegal characters or missing padding.</p>
                 </div>
               ) : (
                 <Textarea
@@ -339,7 +339,7 @@ export function Base64EncoderEngine() {
               >
                 <Upload className="h-10 w-10 text-muted-foreground mb-3" />
                 <h4 className="font-semibold text-base mb-1">Click to upload or drag & drop any file</h4>
-                <p className="text-xs text-muted-foreground mb-4">
+                <p className="text-[13px] text-muted-foreground mb-4">
                   PNG, JPG, SVG, WebP, PDF, Font, or any binary file up to 20MB
                 </p>
                 <input
@@ -383,7 +383,7 @@ export function Base64EncoderEngine() {
 
               {isImageBase64 && imageSrc && (
                 <div className="p-4 rounded-xl border bg-card flex flex-col items-center justify-center gap-3">
-                  <p className="text-xs font-semibold text-muted-foreground">Image Preview</p>
+                  <p className="text-[13px] font-semibold text-muted-foreground">Image Preview</p>
                   <div className="max-h-64 max-w-full overflow-hidden rounded-lg border bg-checkerboard">
                     <img src={imageSrc} alt="Base64 Preview" className="max-h-60 object-contain mx-auto" />
                   </div>
@@ -391,7 +391,7 @@ export function Base64EncoderEngine() {
               )}
 
               <div>
-                <Label className="text-xs font-medium mb-1.5 block">Base64 Data URI</Label>
+                <Label className="text-[13px] font-medium mb-1.5 block">Base64 Data URI</Label>
                 <Textarea
                   readOnly
                   value={fileBase64}

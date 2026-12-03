@@ -192,42 +192,42 @@ export function PasswordGeneratorEngine() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
                 <div className="flex items-center justify-between rounded-lg border p-3">
                   <div className="space-y-0.5">
-                    <Label htmlFor="uppercase" className="text-xs font-medium cursor-pointer">Uppercase (A–Z)</Label>
-                    <p className="text-[10px] text-muted-foreground">ABCDEFGH...</p>
+                    <Label htmlFor="uppercase" className="text-[13px] font-medium cursor-pointer">Uppercase (A–Z)</Label>
+                    <p className="text-[13px] text-muted-foreground">ABCDEFGH...</p>
                   </div>
                   <Switch id="uppercase" checked={uppercase} onCheckedChange={setUppercase} />
                 </div>
 
                 <div className="flex items-center justify-between rounded-lg border p-3">
                   <div className="space-y-0.5">
-                    <Label htmlFor="lowercase" className="text-xs font-medium cursor-pointer">Lowercase (a–z)</Label>
-                    <p className="text-[10px] text-muted-foreground">abcdefgh...</p>
+                    <Label htmlFor="lowercase" className="text-[13px] font-medium cursor-pointer">Lowercase (a–z)</Label>
+                    <p className="text-[13px] text-muted-foreground">abcdefgh...</p>
                   </div>
                   <Switch id="lowercase" checked={lowercase} onCheckedChange={setLowercase} />
                 </div>
 
                 <div className="flex items-center justify-between rounded-lg border p-3">
                   <div className="space-y-0.5">
-                    <Label htmlFor="numbers" className="text-xs font-medium cursor-pointer">Numbers (0–9)</Label>
-                    <p className="text-[10px] text-muted-foreground">0123456789</p>
+                    <Label htmlFor="numbers" className="text-[13px] font-medium cursor-pointer">Numbers (0–9)</Label>
+                    <p className="text-[13px] text-muted-foreground">0123456789</p>
                   </div>
                   <Switch id="numbers" checked={numbers} onCheckedChange={setNumbers} />
                 </div>
 
                 <div className="flex items-center justify-between rounded-lg border p-3">
                   <div className="space-y-0.5">
-                    <Label htmlFor="symbols" className="text-xs font-medium cursor-pointer">Special Symbols</Label>
-                    <p className="text-[10px] text-muted-foreground">!@#$%^&*()</p>
+                    <Label htmlFor="symbols" className="text-[13px] font-medium cursor-pointer">Special Symbols</Label>
+                    <p className="text-[13px] text-muted-foreground">!@#$%^&*()</p>
                   </div>
                   <Switch id="symbols" checked={symbols} onCheckedChange={setSymbols} />
                 </div>
 
                 <div className="flex items-center justify-between rounded-lg border p-3 sm:col-span-2">
                   <div className="space-y-0.5">
-                    <Label htmlFor="ambiguous" className="text-xs font-medium cursor-pointer">
+                    <Label htmlFor="ambiguous" className="text-[13px] font-medium cursor-pointer">
                       Exclude Ambiguous Characters
                     </Label>
-                    <p className="text-[10px] text-muted-foreground">Removes 0, O, 1, l, I to prevent reading confusion</p>
+                    <p className="text-[13px] text-muted-foreground">Removes 0, O, 1, l, I to prevent reading confusion</p>
                   </div>
                   <Switch id="ambiguous" checked={avoidAmbiguous} onCheckedChange={setAvoidAmbiguous} />
                 </div>
@@ -255,7 +255,7 @@ export function PasswordGeneratorEngine() {
               </div>
 
               <div className="space-y-2">
-                <Label className="text-xs">Word Separator</Label>
+                <Label className="text-[13px]">Word Separator</Label>
                 <div className="flex gap-2">
                   {[
                     { label: "Hyphen (-)", val: "-" },
@@ -304,7 +304,7 @@ export function PasswordGeneratorEngine() {
       {/* History */}
       {history.length > 0 && (
         <div className="space-y-2">
-          <Label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+          <Label className="text-[13px] font-semibold uppercase tracking-wider text-muted-foreground">
             Recently Generated
           </Label>
           <div className="space-y-1.5">

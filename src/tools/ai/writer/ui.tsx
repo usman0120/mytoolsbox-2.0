@@ -2,10 +2,10 @@
 
 import { useState, useCallback, useRef, useEffect, useSyncExternalStore } from "react";
 import {
-  Send, Copy, Trash2, Loader2, Download, RotateCcw,
+  Copy, Trash2, Download, RotateCcw,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Textarea } from "@/components/ui/textarea";
+import { AiTool } from "@/components/templates/ai-tool";
 import { toast } from "sonner";
 import { useAiQuota } from "@/lib/ai/use-ai-quota";
 import { completeViaServer } from "@/lib/ai";
@@ -16,6 +16,8 @@ interface Message {
   content: string;
   timestamp: number;
 }
+
+const EXAMPLES = ["Write a polite email asking for a deadline extension", "Summarize the pros and cons of remote work", "Give me 5 blog post ideas about budgeting", "Rewrite this to sound more friendly: Send me the report."];
 
 const STORAGE_KEY = "mytoolsbox-ai-chat";
 const subscribeToHydration = () => () => {};
@@ -58,17 +60,11 @@ export function AITextGeneratorEngine() {
   const [failedMessage, setFailedMessage] = useState<Message | null>(null);
   const historyChangedRef = useRef(false);
   const sendingRef = useRef(false);
-  const messagesEndRef = useRef<HTMLDivElement>(null);
-  const inputRef = useRef<HTMLTextAreaElement>(null);
   const { refresh } = useAiQuota();
 
   useEffect(() => {
     if (historyChangedRef.current && !savedChat.storageError) saveMessages(messages);
   }, [messages, savedChat.storageError]);
-
-  useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages]);
 
   const handleSend = useCallback(async (retryMessage?: Message) => {
     const text = retryMessage?.content ?? input.trim();
@@ -158,93 +154,60 @@ export function AITextGeneratorEngine() {
     toast.success("Copied!");
   }, []);
 
-  const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
-      e.preventDefault();
-      handleSend(failedMessage?.content === input.trim() ? failedMessage : undefined);
-    }
-  };
-
+  const retry = failedMessage;
   return (
-    <div className="min-w-0 space-y-3">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b pb-2">
-        <div className="flex items-baseline gap-2">
-          <h2 className="text-sm font-medium">AI Chat</h2>
-          <span className="text-xs text-muted-foreground">{visibleMessages.length} messages</span>
-        </div>
-        <div className="flex gap-1">
-          <Button variant="ghost" size="icon" aria-label="Export chat" title="Export chat" onClick={handleExport} className="size-11" disabled={visibleMessages.length === 0}>
-            <Download className="size-4" aria-hidden="true" />
-          </Button>
-          <Button variant="ghost" size="icon" aria-label="Clear chat" title="Clear chat" onClick={handleClear} className="size-11 text-destructive" disabled={visibleMessages.length === 0 || isLoading}>
-            <Trash2 className="size-4" aria-hidden="true" />
-          </Button>
-        </div>
-      </div>
-
-      {hydrated && savedChat.storageError && <p role="alert" className="text-sm text-destructive">{savedChat.storageError}</p>}
-      <div role="log" aria-label="Chat history" aria-busy={isLoading} className="min-h-48 max-h-96 overflow-y-auto border-b py-2">
-          {visibleMessages.length === 0 ? (
-            <p className="py-6 text-sm text-muted-foreground">No messages yet.</p>
-          ) : (
-            visibleMessages.map((msg) => (
-              <article key={msg.id} aria-label={msg.role === "user" ? "Your message" : "AI reply"} className="min-w-0 border-b py-3 last:border-0">
-                  <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                    <span className="font-medium text-foreground">{msg.role === "user" ? "You" : "AI"}</span>
-                    <time dateTime={new Date(msg.timestamp).toISOString()}>{new Date(msg.timestamp).toLocaleTimeString()}</time>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      aria-label={msg.role === "user" ? "Copy your message" : "Copy AI reply"}
-                      title="Copy message"
-                      className="ml-auto size-11 shrink-0"
-                      onClick={() => handleCopy(msg.content)}
-                    >
-                      <Copy className="size-4" aria-hidden="true" />
-                    </Button>
-                  </div>
+    <AiTool
+      examples={EXAMPLES}
+      input={input}
+      onInput={setInput}
+      onSubmit={() => handleSend(failedMessage?.content === input.trim() ? failedMessage : undefined)}
+      busy={isLoading}
+      busyLabel="Waiting for reply"
+      placeholder="Ask for a draft, a rewrite or ideas"
+      extras={
+        visibleMessages.length > 0 ? (
+          <>
+            <Button type="button" variant="ghost" size="sm" className="gap-1.5" onClick={handleExport}>
+              <Download className="size-4" aria-hidden="true" />Export
+            </Button>
+            <Button type="button" variant="ghost" size="sm" className="gap-1.5 text-destructive" onClick={handleClear} disabled={isLoading} title={isLoading ? "Wait for the reply to finish" : undefined}>
+              <Trash2 className="size-4" aria-hidden="true" />Clear
+            </Button>
+          </>
+        ) : null
+      }
+      intro={hydrated && savedChat.storageError ? <p role="alert" className="text-sm text-destructive">{savedChat.storageError}</p> : null}
+    >
+      {visibleMessages.length > 0 || error
+        ? [
+            ...visibleMessages.map((msg) => (
+              <article key={msg.id} aria-label={msg.role === "user" ? "Your message" : "AI reply"} className={msg.role === "user" ? "ml-auto max-w-[85%] min-w-0 rounded-xl bg-muted px-4 py-3" : "min-w-0 rounded-xl border bg-card"}>
+                {msg.role === "user" ? (
                   <div className="whitespace-pre-wrap wrap-anywhere text-sm">{msg.content}</div>
+                ) : (
+                  <>
+                    <div className="whitespace-pre-wrap wrap-anywhere p-4 text-sm leading-6">{msg.content}</div>
+                    <div className="flex justify-end gap-1 border-t px-2 py-1">
+                      <Button variant="ghost" size="sm" className="gap-1.5" aria-label="Copy AI reply" onClick={() => handleCopy(msg.content)}>
+                        <Copy className="size-4" aria-hidden="true" />Copy
+                      </Button>
+                    </div>
+                  </>
+                )}
               </article>
-            ))
-          )}
-          {isLoading && (
-            <p role="status" className="flex items-center gap-2 py-3 text-sm text-muted-foreground"><Loader2 className="size-4 animate-spin motion-reduce:animate-none" aria-hidden="true" />Waiting for reply...</p>
-          )}
-          <div ref={messagesEndRef} />
-      </div>
-
-      {error && (
-        <div role="alert" className="flex flex-wrap items-center gap-2 text-sm text-destructive">
-          <p className="min-w-0 wrap-anywhere">{error}</p>
-          <Button variant="outline" size="sm" className="min-h-11" disabled={isLoading} onClick={() => failedMessage && handleSend(failedMessage)}><RotateCcw className="size-4" aria-hidden="true" />Retry</Button>
-        </div>
-      )}
-      <div className="flex gap-2">
-        <Textarea
-          ref={inputRef}
-          aria-label="Message"
-          placeholder="Type your message..."
-          className="min-w-0 min-h-12 max-h-30 resize-y"
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          onKeyDown={handleKeyDown}
-          disabled={isLoading}
-        />
-        <Button
-          onClick={() => handleSend(failedMessage?.content === input.trim() ? failedMessage : undefined)}
-          size="icon"
-          aria-label="Send message"
-          title="Send message"
-          className="size-12 shrink-0"
-          disabled={!input.trim() || isLoading}
-        >
-          {isLoading ? (
-            <Loader2 className="size-5 animate-spin motion-reduce:animate-none" aria-hidden="true" />
-          ) : (
-            <Send className="size-5" aria-hidden="true" />
-          )}
-        </Button>
-      </div>
-    </div>
+            )),
+            ...(error
+              ? [
+                  <div key="error" role="alert" className="flex flex-wrap items-center gap-2 text-sm text-destructive">
+                    <p className="min-w-0 wrap-anywhere">{error}</p>
+                    <Button variant="outline" size="sm" disabled={isLoading || !retry} title={!retry ? "Nothing to retry" : undefined} onClick={() => retry && handleSend(retry)}>
+                      <RotateCcw className="size-4" aria-hidden="true" />Retry
+                    </Button>
+                  </div>,
+                ]
+              : []),
+          ]
+        : null}
+    </AiTool>
   );
 }

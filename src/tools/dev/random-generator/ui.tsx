@@ -119,15 +119,15 @@ export function RandomGeneratorEngine() {
             <CardContent className="p-4 sm:p-6 space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div className="space-y-1">
-                  <Label className="text-xs">Minimum</Label>
+                  <Label className="text-[13px]">Minimum</Label>
                   <Input type="number" value={minNum} onChange={(e) => setMinNum(e.target.value)} className="h-9" />
                 </div>
                 <div className="space-y-1">
-                  <Label className="text-xs">Maximum</Label>
+                  <Label className="text-[13px]">Maximum</Label>
                   <Input type="number" value={maxNum} onChange={(e) => setMaxNum(e.target.value)} className="h-9" />
                 </div>
                 <div className="space-y-1">
-                  <Label className="text-xs">Decimals (0 for integer)</Label>
+                  <Label className="text-[13px]">Decimals (0 for integer)</Label>
                   <Input
                     type="number"
                     min={0}
@@ -146,7 +146,7 @@ export function RandomGeneratorEngine() {
               {numberResult !== null && (
                 <div className="p-6 rounded-xl border bg-primary/5 flex items-center justify-between">
                   <div>
-                    <span className="text-xs text-muted-foreground">Generated Result:</span>
+                    <span className="text-[13px] text-muted-foreground">Generated Result:</span>
                     <p className="text-3xl font-extrabold font-mono text-primary">{numberResult}</p>
                   </div>
                   <Button
@@ -183,7 +183,7 @@ export function RandomGeneratorEngine() {
                 </div>
 
                 <div className="space-y-1">
-                  <Label className="text-xs">Dice Die Type</Label>
+                  <Label className="text-[13px]">Dice Die Type</Label>
                   <div className="flex flex-wrap gap-1.5">
                     {([4, 6, 8, 10, 12, 20, 100] as DiceType[]).map((d) => (
                       <Button
@@ -219,19 +219,19 @@ export function RandomGeneratorEngine() {
 
                   <div className="grid grid-cols-4 gap-2 text-center text-xs">
                     <div className="p-2 rounded-lg border bg-card">
-                      <span className="text-[10px] text-muted-foreground">Total Sum</span>
+                      <span className="text-[13px] text-muted-foreground">Total Sum</span>
                       <p className="font-mono font-bold text-base">{diceResult.total}</p>
                     </div>
                     <div className="p-2 rounded-lg border bg-card">
-                      <span className="text-[10px] text-muted-foreground">Average</span>
+                      <span className="text-[13px] text-muted-foreground">Average</span>
                       <p className="font-mono font-bold text-base">{diceResult.average}</p>
                     </div>
                     <div className="p-2 rounded-lg border bg-card">
-                      <span className="text-[10px] text-muted-foreground">Lowest</span>
+                      <span className="text-[13px] text-muted-foreground">Lowest</span>
                       <p className="font-mono font-bold text-base">{diceResult.min}</p>
                     </div>
                     <div className="p-2 rounded-lg border bg-card">
-                      <span className="text-[10px] text-muted-foreground">Highest</span>
+                      <span className="text-[13px] text-muted-foreground">Highest</span>
                       <p className="font-mono font-bold text-base">{diceResult.max}</p>
                     </div>
                   </div>
@@ -261,19 +261,19 @@ export function RandomGeneratorEngine() {
                 <div className="space-y-4 pt-2">
                   <div className="flex items-center justify-center gap-4">
                     <div className="p-4 rounded-xl border bg-card w-36">
-                      <p className="text-xs text-muted-foreground">Heads</p>
+                      <p className="text-[13px] text-muted-foreground">Heads</p>
                       <p className="text-2xl font-bold font-mono text-emerald-600">
                         {coinSession.headsCount}
                       </p>
-                      <p className="text-[10px] text-muted-foreground">{coinSession.headsPercentage}%</p>
+                      <p className="text-[13px] text-muted-foreground">{coinSession.headsPercentage}%</p>
                     </div>
 
                     <div className="p-4 rounded-xl border bg-card w-36">
-                      <p className="text-xs text-muted-foreground">Tails</p>
+                      <p className="text-[13px] text-muted-foreground">Tails</p>
                       <p className="text-2xl font-bold font-mono text-blue-600">
                         {coinSession.tailsCount}
                       </p>
-                      <p className="text-[10px] text-muted-foreground">
+                      <p className="text-[13px] text-muted-foreground">
                         {(100 - coinSession.headsPercentage).toFixed(1)}%
                       </p>
                     </div>
@@ -287,7 +287,7 @@ export function RandomGeneratorEngine() {
                     {coinSession.results.slice(-40).map((face, i) => (
                       <span
                         key={i}
-                        className={`text-[10px] font-mono font-bold px-1.5 py-0.5 rounded ${
+                        className={`text-[13px] font-mono font-bold px-1.5 py-0.5 rounded ${
                           face === "heads" ? "bg-emerald-500/10 text-emerald-600" : "bg-blue-500/10 text-blue-600"
                         }`}
                       >
@@ -306,7 +306,7 @@ export function RandomGeneratorEngine() {
           <Card className="border">
             <CardContent className="p-4 sm:p-6 space-y-4">
               <div className="space-y-1.5">
-                <Label className="text-xs">Items (comma-separated)</Label>
+                <Label className="text-[13px]">Items (comma-separated)</Label>
                 <Input
                   value={listInput}
                   onChange={(e) => setListInput(e.target.value)}
@@ -317,7 +317,7 @@ export function RandomGeneratorEngine() {
 
               <div className="flex flex-wrap items-center gap-2">
                 <div className="flex items-center gap-1.5">
-                  <Label className="text-xs">Pick Count:</Label>
+                  <Label className="text-[13px]">Pick Count:</Label>
                   <Input
                     type="number"
                     min={1}
@@ -337,7 +337,7 @@ export function RandomGeneratorEngine() {
 
               {listOutput.length > 0 && (
                 <div className="p-4 rounded-xl border bg-muted/20 space-y-2">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                  <span className="text-[13px] font-semibold uppercase tracking-wider text-muted-foreground">
                     {isShuffled ? "Shuffled List" : "Selected Item(s)"}
                   </span>
                   <div className="flex flex-wrap gap-2">
@@ -404,7 +404,7 @@ export function RandomGeneratorEngine() {
 
               {strResult && (
                 <div className="p-3 rounded-lg border bg-muted/30 flex items-center justify-between gap-2">
-                  <span className="font-mono text-xs break-all">{strResult}</span>
+                  <span className="font-mono text-[13px] break-all">{strResult}</span>
                   <Button
                     variant="ghost"
                     size="icon"
@@ -418,7 +418,7 @@ export function RandomGeneratorEngine() {
 
               {uuidResult && (
                 <div className="p-3 rounded-lg border bg-muted/30 flex items-center justify-between gap-2">
-                  <span className="font-mono text-xs break-all">{uuidResult}</span>
+                  <span className="font-mono text-[13px] break-all">{uuidResult}</span>
                   <Button
                     variant="ghost"
                     size="icon"

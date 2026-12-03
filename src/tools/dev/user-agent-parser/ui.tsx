@@ -99,13 +99,13 @@ export function UserAgentParserEngine() {
 
         {/* Sample presets */}
         <div className="flex flex-wrap items-center gap-1.5 pt-1">
-          <span className="text-xs text-muted-foreground mr-1">Presets:</span>
+          <span className="text-[13px] text-muted-foreground mr-1">Presets:</span>
           {SAMPLE_USER_AGENTS.map((sample) => (
             <button
               key={sample.name}
               type="button"
               onClick={() => setInput(sample.ua)}
-              className="px-2 py-0.5 rounded-full bg-muted hover:bg-primary/10 border text-[11px] font-medium transition-colors"
+              className="px-2 py-0.5 rounded-full bg-muted hover:bg-primary/10 border text-[13px] font-medium transition-colors"
             >
               {sample.name}
             </button>
@@ -130,7 +130,7 @@ export function UserAgentParserEngine() {
                     {parsed.device.type}
                   </Badge>
                 </div>
-                <p className="text-xs text-muted-foreground mt-0.5">
+                <p className="text-[13px] text-muted-foreground mt-0.5">
                   Running on <strong>{parsed.os.name} {parsed.os.version}</strong>
                   {parsed.os.arch && ` (${parsed.os.arch})`}
                 </p>
@@ -151,7 +151,7 @@ export function UserAgentParserEngine() {
             <Card className="bg-muted/10">
               <CardContent className="p-3.5 space-y-1">
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-semibold text-muted-foreground uppercase">Browser</span>
+                  <span className="text-[13px] font-semibold text-muted-foreground uppercase">Browser</span>
                   <Button
                     variant="ghost"
                     size="icon"
@@ -162,7 +162,7 @@ export function UserAgentParserEngine() {
                   </Button>
                 </div>
                 <p className="font-bold text-sm">{parsed.browser.name}</p>
-                <p className="text-xs font-mono text-muted-foreground truncate">v{parsed.browser.version}</p>
+                <p className="text-[13px] font-mono text-muted-foreground truncate">v{parsed.browser.version}</p>
               </CardContent>
             </Card>
 
@@ -170,7 +170,7 @@ export function UserAgentParserEngine() {
             <Card className="bg-muted/10">
               <CardContent className="p-3.5 space-y-1">
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-semibold text-muted-foreground uppercase">Operating System</span>
+                  <span className="text-[13px] font-semibold text-muted-foreground uppercase">Operating System</span>
                   <Button
                     variant="ghost"
                     size="icon"
@@ -181,7 +181,7 @@ export function UserAgentParserEngine() {
                   </Button>
                 </div>
                 <p className="font-bold text-sm">{parsed.os.name}</p>
-                <p className="text-xs font-mono text-muted-foreground truncate">{parsed.os.version}</p>
+                <p className="text-[13px] font-mono text-muted-foreground truncate">{parsed.os.version}</p>
               </CardContent>
             </Card>
 
@@ -189,7 +189,7 @@ export function UserAgentParserEngine() {
             <Card className="bg-muted/10">
               <CardContent className="p-3.5 space-y-1">
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-semibold text-muted-foreground uppercase">Hardware / Device</span>
+                  <span className="text-[13px] font-semibold text-muted-foreground uppercase">Hardware / Device</span>
                   <Button
                     variant="ghost"
                     size="icon"
@@ -200,7 +200,7 @@ export function UserAgentParserEngine() {
                   </Button>
                 </div>
                 <p className="font-bold text-sm">{parsed.device.model}</p>
-                <p className="text-xs text-muted-foreground truncate">Vendor: {parsed.device.vendor}</p>
+                <p className="text-[13px] text-muted-foreground truncate">Vendor: {parsed.device.vendor}</p>
               </CardContent>
             </Card>
 
@@ -208,7 +208,7 @@ export function UserAgentParserEngine() {
             <Card className="bg-muted/10">
               <CardContent className="p-3.5 space-y-1">
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-semibold text-muted-foreground uppercase">Rendering Engine</span>
+                  <span className="text-[13px] font-semibold text-muted-foreground uppercase">Rendering Engine</span>
                   <Button
                     variant="ghost"
                     size="icon"
@@ -219,7 +219,7 @@ export function UserAgentParserEngine() {
                   </Button>
                 </div>
                 <p className="font-bold text-sm">{parsed.engine.name}</p>
-                <p className="text-xs font-mono text-muted-foreground truncate">
+                <p className="text-[13px] font-mono text-muted-foreground truncate">
                   {parsed.engine.version ? `v${parsed.engine.version}` : "Standard"}
                 </p>
               </CardContent>
@@ -229,7 +229,7 @@ export function UserAgentParserEngine() {
           {/* JSON Export */}
           <div className="space-y-1.5 pt-2">
             <div className="flex items-center justify-between">
-              <Label className="text-xs font-semibold text-muted-foreground">Structured JSON Representation</Label>
+              <Label className="text-[13px] font-semibold text-muted-foreground">Structured JSON Representation</Label>
               <Button
                 variant="ghost"
                 size="sm"

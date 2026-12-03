@@ -1,3 +1,4 @@
+import { num, type CalcDef } from "@/lib/calc/types";
 // Pure logic engine for Currency Converter & Exchange Rates
 
 export interface CurrencyInfo {
@@ -119,3 +120,33 @@ export function generateComparisonMatrix(
     };
   });
 }
+
+
+// ── Calculator template definition (src/lib/calc) ────────────────────────────
+
+const CODES: [string, string][] = Object.values(CURRENCY_REGISTRY).map((c) => [c.code, `${c.code} – ${c.name}`]);
+
+export const def: CalcDef = {
+  fields: [
+    { key: "amount", label: "Amount", type: "number", default: 100, min: 0 },
+    { key: "from", label: "From", type: "select", default: "USD", options: CODES },
+    { key: "to", label: "To", type: "select", default: "EUR", options: CODES },
+  ],
+  compute: (v) => {
+    const from = v.from as string, to = v.to as string;
+    const c = convertCurrency(v.amount as number, from, to);
+    const targets = POPULAR_CURRENCIES.filter((x) => x !== from && x !== to).slice(0, 5);
+    const fmt = (n: number, code: string) => (CURRENCY_REGISTRY[code]?.type === "crypto" ? num(n, 6) : num(n, 2));
+    return {
+      primary: { label: `${num(c.amount, 2)} ${from} is`, value: `${fmt(c.result, to)} ${to}`, sub: `1 ${from} = ${num(c.exchangeRate, 4)} ${to}` },
+      rows: [
+        { label: `1 ${to} is`, value: `${num(c.inverseRate, 4)} ${from}` },
+        ...generateComparisonMatrix(c.amount, from, targets).map((m) => ({ label: `In ${m.code}`, value: `${fmt(m.converted, m.code)} ${m.code}` })),
+      ],
+      note: "These are built-in reference rates and are not live. Check your bank or card for the rate you will actually get.",
+    };
+  },
+  formulas: ["\\text{result} = \\text{amount} \\times \\frac{\\text{rate}_{\\text{to}}}{\\text{rate}_{\\text{from}}}"],
+  method: "Every currency is stored against the U.S. dollar. Your amount is converted to dollars, then to the currency you picked.",
+  disclaimer: "finance",
+};

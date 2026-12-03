@@ -1,3 +1,4 @@
+import { err, num, type CalcDef } from "@/lib/calc/types";
 export type PercentageMode =
   | "percentOf"
   | "isWhatPercent"
@@ -132,3 +133,40 @@ export function calculatePercentageComprehensive(
     }
   }
 }
+
+// ── Calculator template definition (src/lib/calc) ────────────────────────────
+
+const MODES: [PercentageMode, string, string][] = [
+  ["percentOf", "What is A% of B?", "\\frac{A}{100} \\times B"],
+  ["isWhatPercent", "A is what percent of B?", "\\frac{A}{B} \\times 100"],
+  ["percentChange", "Percent change from A to B", "\\frac{B - A}{|A|} \\times 100"],
+  ["addPercent", "Add A% to B", "B \\times \\left(1 + \\frac{A}{100}\\right)"],
+  ["subtractPercent", "Subtract A% from B", "B \\times \\left(1 - \\frac{A}{100}\\right)"],
+  ["fractionToPercent", "Fraction A/B as a percent", "\\frac{A}{B} \\times 100"],
+];
+
+export const def: CalcDef = {
+  fields: [
+    { key: "mode", label: "Calculate", type: "select", default: "percentOf", options: MODES.map((m) => [m[0], m[1]] as [string, string]) },
+    { key: "a", label: "A", type: "number", default: 15, help: "The first number in the question." },
+    { key: "b", label: "B", type: "number", default: 200, help: "The second number in the question." },
+  ],
+  compute: (v) => {
+    const mode = v.mode as PercentageMode;
+    const a = v.a as number, b = v.b as number;
+    if ((mode === "isWhatPercent" || mode === "fractionToPercent") && b === 0) return err("B can't be zero here, because you can't divide by zero.");
+    if (mode === "percentChange" && a === 0) return err("A can't be zero here, because the change is measured against it.");
+    const r = calculatePercentageComprehensive(mode, a, b);
+    const isPct = mode === "isWhatPercent" || mode === "percentChange" || mode === "fractionToPercent";
+    const label = mode === "percentChange" ? "Change" : isPct ? "Percentage" : "Result";
+    const rows = [{ label: "Working", value: r.formula }];
+    if (r.difference !== undefined) rows.push({ label: mode === "percentChange" ? "Difference" : mode === "addPercent" ? "Amount added" : "Amount taken off", value: num(r.difference, 4) });
+    return {
+      primary: { label, value: isPct ? `${mode === "percentChange" && r.value > 0 ? "+" : ""}${num(r.value, 4)}%` : num(r.value, 4) },
+      rows,
+      note: r.explanation,
+    };
+  },
+  formulas: ["\\text{part} = \\frac{\\text{percent}}{100} \\times \\text{whole}"],
+  method: "Percent means per hundred. Pick the question that matches yours and enter A and B in the order it is written; the working shows the exact sum.",
+};

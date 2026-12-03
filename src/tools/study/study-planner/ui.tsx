@@ -226,7 +226,7 @@ export function StudyPlannerEngine() {
           <CardContent className="p-4">
             <div className="flex items-center gap-2 mb-1">
               <Flame className="h-4 w-4 text-orange-500" />
-              <span className="text-xs text-muted-foreground">Streak</span>
+              <span className="text-[13px] text-muted-foreground">Streak</span>
             </div>
             <p className="text-2xl font-bold">{streak} <span className="text-sm font-normal text-muted-foreground">days</span></p>
           </CardContent>
@@ -235,7 +235,7 @@ export function StudyPlannerEngine() {
           <CardContent className="p-4">
             <div className="flex items-center gap-2 mb-1">
               <Clock className="h-4 w-4 text-green-500" />
-              <span className="text-xs text-muted-foreground">Today</span>
+              <span className="text-[13px] text-muted-foreground">Today</span>
             </div>
             <p className="text-2xl font-bold">{todayMinutes} <span className="text-sm font-normal text-muted-foreground">min</span></p>
           </CardContent>
@@ -244,7 +244,7 @@ export function StudyPlannerEngine() {
           <CardContent className="p-4">
             <div className="flex items-center gap-2 mb-1">
               <BarChart3 className="h-4 w-4 text-purple-500" />
-              <span className="text-xs text-muted-foreground">Progress</span>
+              <span className="text-[13px] text-muted-foreground">Progress</span>
             </div>
             <p className="text-2xl font-bold">{overallProgress}<span className="text-sm font-normal text-muted-foreground">%</span></p>
           </CardContent>
@@ -253,7 +253,7 @@ export function StudyPlannerEngine() {
           <CardContent className="p-4">
             <div className="flex items-center gap-2 mb-1">
               <Trophy className="h-4 w-4 text-amber-500" />
-              <span className="text-xs text-muted-foreground">Subjects</span>
+              <span className="text-[13px] text-muted-foreground">Subjects</span>
             </div>
             <p className="text-2xl font-bold">{subjects.length}</p>
           </CardContent>
@@ -286,9 +286,9 @@ export function StudyPlannerEngine() {
                       key={dateStr}
                       className={`text-center p-2 rounded-lg ${isToday ? "bg-primary/10 ring-1 ring-primary/30" : "bg-muted/30"}`}
                     >
-                      <p className="text-xs font-medium">{date.toLocaleDateString("en-US", { weekday: "short" })}</p>
+                      <p className="text-[13px] font-medium">{date.toLocaleDateString("en-US", { weekday: "short" })}</p>
                       <p className={`text-lg font-bold ${isToday ? "text-primary" : ""}`}>{date.getDate()}</p>
-                      <p className="text-xs text-muted-foreground">{dayMinutes}m</p>
+                      <p className="text-[13px] text-muted-foreground">{dayMinutes}m</p>
                       {dayMinutes > 0 && (
                         <div className="mt-1 h-1 rounded-full bg-green-500/30">
                           <div className="h-full rounded-full bg-green-500" style={{ width: `${Math.min(100, (dayMinutes / 120) * 100)}%` }} />
@@ -356,7 +356,7 @@ export function StudyPlannerEngine() {
                       </Button>
                     </div>
                     <div className="space-y-1.5">
-                      <div className="flex justify-between text-xs text-muted-foreground">
+                      <div className="flex justify-between text-[13px] text-muted-foreground">
                         <span>{subject.completedHours.toFixed(1)} / {subject.goalHours} hours</span>
                         <span>{progress}%</span>
                       </div>
@@ -368,7 +368,7 @@ export function StudyPlannerEngine() {
                       <Button
                         variant="outline"
                         size="sm"
-                        className="text-xs gap-1"
+                        className="text-[13px] gap-1"
                         onClick={() => {
                           setPomodoroSubject(subject.name);
                           setActiveTab("pomodoro");
@@ -379,7 +379,7 @@ export function StudyPlannerEngine() {
                       <Button
                         variant="outline"
                         size="sm"
-                        className="text-xs gap-1"
+                        className="text-[13px] gap-1"
                         onClick={() => logSession(subject.id, 30, `${subject.name} - Quick Session`)}
                       >
                         <Zap className="h-3 w-3" /> Log 30min
@@ -460,7 +460,7 @@ export function StudyPlannerEngine() {
                 </svg>
                 <div className="absolute inset-0 flex flex-col items-center justify-center">
                   <span className="text-4xl font-bold font-mono tracking-wider">{pomodoroDisplay}</span>
-                  <span className="text-xs text-muted-foreground mt-1">
+                  <span className="text-[13px] text-muted-foreground mt-1">
                     {pomodoroActive ? "Studying..." : "Ready"}
                   </span>
                 </div>
@@ -515,7 +515,7 @@ export function StudyPlannerEngine() {
 
               {subjects.length > 0 && (
                 <div className="flex flex-wrap gap-2 justify-center">
-                  <span className="text-xs text-muted-foreground w-full">Subject:</span>
+                  <span className="text-[13px] text-muted-foreground w-full">Subject:</span>
                   {subjects.map((s) => (
                     <Badge
                       key={s.id}

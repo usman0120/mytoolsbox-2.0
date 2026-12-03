@@ -80,12 +80,7 @@ export function ProposalGeneratorEngine() {
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 className="text-xl font-bold flex items-center gap-2">
-            <FileText className="h-5 w-5 text-primary" /> Proposal Generator
-          </h2>
-          <p className="text-sm text-muted-foreground">Draft winning client project proposals with variable templating</p>
-        </div>
+        <div />
         <div className="flex gap-2">
           <Button variant="outline" size="sm" onClick={handleCopy}>
             {copied ? <Check className="h-3.5 w-3.5 mr-1.5 text-green-500" /> : <Copy className="h-3.5 w-3.5 mr-1.5" />} Copy
@@ -101,7 +96,7 @@ export function ProposalGeneratorEngine() {
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         <div>
-          <Label className="text-xs mb-1 block">Proposal Template</Label>
+          <Label className="text-[13px] mb-1 block">Proposal Template</Label>
           <Select value={template} onValueChange={handleTemplateChange}>
             <SelectTrigger><SelectValue /></SelectTrigger>
             <SelectContent>
@@ -112,31 +107,31 @@ export function ProposalGeneratorEngine() {
           </Select>
         </div>
         <div>
-          <Label className="text-xs mb-1 block">Proposal Title</Label>
+          <Label className="text-[13px] mb-1 block">Proposal Title</Label>
           <Input placeholder="Project Proposal Title" value={title} onChange={(e) => setTitle(e.target.value)} />
         </div>
         <div>
-          <Label className="text-xs mb-1 block">Estimated Budget / Fee</Label>
+          <Label className="text-[13px] mb-1 block">Estimated Budget / Fee</Label>
           <Input placeholder="e.g. $15,000" value={budget} onChange={(e) => setBudget(e.target.value)} />
         </div>
         <div>
-          <Label className="text-xs mb-1 block">Estimated Timeline</Label>
+          <Label className="text-[13px] mb-1 block">Estimated Timeline</Label>
           <Input placeholder="e.g. 6 weeks" value={timeline} onChange={(e) => setTimeline(e.target.value)} />
         </div>
         <div>
-          <Label className="text-xs mb-1 block">Client Contact Name</Label>
+          <Label className="text-[13px] mb-1 block">Client Contact Name</Label>
           <Input placeholder="Jane Doe" value={clientName} onChange={(e) => setClientName(e.target.value)} />
         </div>
         <div>
-          <Label className="text-xs mb-1 block">Client Organization</Label>
+          <Label className="text-[13px] mb-1 block">Client Organization</Label>
           <Input placeholder="Client Company Inc." value={clientCompany} onChange={(e) => setClientCompany(e.target.value)} />
         </div>
         <div>
-          <Label className="text-xs mb-1 block">Prepared By (Lead)</Label>
+          <Label className="text-[13px] mb-1 block">Prepared By (Lead)</Label>
           <Input placeholder="Your Name" value={preparedBy} onChange={(e) => setPreparedBy(e.target.value)} />
         </div>
         <div className="sm:col-span-2">
-          <Label className="text-xs mb-1 block">Your Company / Agency Name</Label>
+          <Label className="text-[13px] mb-1 block">Your Company / Agency Name</Label>
           <Input placeholder="Agency LLC" value={companyName} onChange={(e) => setCompanyName(e.target.value)} />
         </div>
       </div>
@@ -154,7 +149,7 @@ export function ProposalGeneratorEngine() {
         </TabsList>
 
         <TabsContent value="edit" className="space-y-4 mt-4">
-          <p className="text-xs text-muted-foreground">
+          <p className="text-[13px] text-muted-foreground">
             Use variables like <code>&#123;clientCompany&#125;</code>, <code>&#123;budget&#125;</code>, and <code>&#123;timeline&#125;</code> for automatic substitution.
           </p>
           {sections.map((section) => (

@@ -181,7 +181,7 @@ export function BackgroundRemover() {
                   { value: "person", label: "Person" },
                 ]}
               />
-              <p className="text-xs text-muted-foreground">
+              <p className="text-[13px] text-muted-foreground">
                 {model === "person" ? "Faster, best for portraits and selfies." : "Products, pets, cars and people."} Model downloads once ({spec.sizeMb} MB).
               </p>
             </div>
@@ -236,7 +236,7 @@ export function BackgroundRemover() {
               <Button className="w-full" disabled={!mask} onClick={save}>
                 Download {fmt.toUpperCase()}
               </Button>
-              {!bg && <p className="text-xs text-muted-foreground">PNG and WebP keep the transparent background.</p>}
+              {!bg && <p className="text-[13px] text-muted-foreground">PNG and WebP keep the transparent background.</p>}
             </div>
           </aside>
         </div>

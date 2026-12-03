@@ -219,7 +219,7 @@ export function GraphingCalculator() {
                 <X className="size-4" />
               </button>
             </div>
-            {compiled[i].error && <p className="mt-1 pl-6 text-xs text-destructive">{compiled[i].error}</p>}
+            {compiled[i].error && <p className="mt-1 pl-6 text-[13px] text-destructive">{compiled[i].error}</p>}
           </div>
         ))}
         {exprs.length < 6 && (
@@ -227,12 +227,12 @@ export function GraphingCalculator() {
             Add function
           </Button>
         )}
-        <p className="pt-1 text-xs leading-5 text-muted-foreground">
+        <p className="pt-1 text-[13px] leading-5 text-muted-foreground">
           Use x, ^, sqrt, sin, cos, tan, ln, log, abs, pi and e. Write 2x and 3(x+1) without *.
         </p>
         {points.length > 0 && (
           <div className="border-t pt-2">
-            <p className="mb-1 text-xs font-medium text-muted-foreground">Points in view</p>
+            <p className="mb-1 text-[13px] font-medium text-muted-foreground">Points in view</p>
             <ul className="max-h-52 space-y-0.5 overflow-auto text-sm">
               {points.map((p, k) => (
                 <li key={k}>
@@ -275,7 +275,7 @@ export function GraphingCalculator() {
             onPointerLeave={() => setHover(null)}
           />
           {hover && hoverValues.length > 0 && (
-            <div className="pointer-events-none absolute top-2 left-2 rounded-md border bg-background/95 px-2 py-1 text-xs shadow-sm">
+            <div className="pointer-events-none absolute top-2 left-2 rounded-md border bg-background/95 px-2 py-1 text-[13px] shadow-sm">
               <p className="tabular text-muted-foreground">x = {fmt(hover.x)}</p>
               {hoverValues.map((v) => (
                 <p key={v.i} className="tabular" style={{ color: COLORS[v.i] }}>
@@ -299,7 +299,7 @@ export function GraphingCalculator() {
             </Button>
           </div>
         </div>
-        <p className="mt-2 text-xs text-muted-foreground">Drag to move, scroll or pinch to zoom. Click a point in the list to centre it.</p>
+        <p className="mt-2 text-[13px] text-muted-foreground">Drag to move, scroll or pinch to zoom. Click a point in the list to centre it.</p>
       </div>
     </div>
   );

@@ -1,3 +1,4 @@
+import { err, num, type CalcDef } from "@/lib/calc/types";
 export interface ComprehensiveAge {
   years: number;
   months: number;
@@ -133,3 +134,39 @@ export function dateDifference(
   const totalDays = Math.floor((later.getTime() - earlier.getTime()) / (1000 * 60 * 60 * 24));
   return { ...basic, totalDays };
 }
+
+// ── Calculator template definition (src/lib/calc) ────────────────────────────
+
+const localDate = (s: string) => {
+  const [y, m, d] = s.split("-").map(Number);
+  const dt = new Date(y, (m ?? 1) - 1, d ?? 1);
+  return Number.isNaN(dt.getTime()) ? null : dt;
+};
+
+export const def: CalcDef = {
+  fields: [
+    { key: "birth", label: "Date of birth", type: "date", default: "1990-06-15" },
+    { key: "asOf", label: "Age on", type: "date", default: "today", help: "Change this to see how old someone was, or will be, on another day." },
+  ],
+  compute: (v) => {
+    const birth = localDate(v.birth as string);
+    const asOf = localDate(v.asOf as string);
+    if (!birth || !asOf) return err("Enter both dates.");
+    if (birth > asOf) return err("The date of birth must be before the other date.");
+    const a = calculateComprehensiveAge(birth, asOf);
+    const part = (n: number, w: string) => `${n} ${w}${n === 1 ? "" : "s"}`;
+    return {
+      primary: { label: "Age", value: part(a.years, "year"), sub: `${part(a.months, "month")}, ${part(a.days, "day")}` },
+      rows: [
+        { label: "Total months", value: num(a.totalMonths, 0) },
+        { label: "Total weeks", value: num(a.totalWeeks, 0) },
+        { label: "Total days", value: num(a.totalDays, 0) },
+        { label: "Total hours", value: num(a.totalHours, 0) },
+        { label: "Born on a", value: a.dayOfWeekBorn },
+        { label: "Next birthday", value: `${a.nextBirthday.dateFormatted} (${a.nextBirthday.dayOfWeek}), in ${part(a.nextBirthday.daysUntil, "day")}, turning ${a.nextBirthday.turningAge}` },
+        { label: "Zodiac sign", value: `${a.zodiac.symbol} ${a.zodiac.sign} (${a.zodiac.element})` },
+      ],
+    };
+  },
+  method: "Whole years and months are counted from the birth date, then the leftover days. Totals count full days between the two dates.",
+};

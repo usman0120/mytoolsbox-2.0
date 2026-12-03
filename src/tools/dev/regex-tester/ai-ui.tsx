@@ -253,7 +253,7 @@ export function AIRegexBuilderEngine() {
 
         {/* Quick prompt suggestions */}
         <div className="flex flex-wrap items-center gap-1.5 pt-1">
-          <span className="text-xs text-muted-foreground mr-1">Examples:</span>
+          <span className="text-[13px] text-muted-foreground mr-1">Examples:</span>
           {[
             "Validate email addresses",
             "Match URLs and web links",
@@ -271,7 +271,7 @@ export function AIRegexBuilderEngine() {
                 setDescription(prompt);
                 setResult(ruleBasedRegexBuild(prompt, flags, testCases));
               }}
-              className="px-2 py-0.5 rounded-full bg-muted hover:bg-primary/10 border text-[11px] font-medium transition-colors"
+              className="px-2 py-0.5 rounded-full bg-muted hover:bg-primary/10 border text-[13px] font-medium transition-colors"
             >
               {prompt}
             </button>
@@ -282,7 +282,7 @@ export function AIRegexBuilderEngine() {
       {/* Test Cases List */}
       <div className="space-y-2">
         <div className="flex items-center justify-between">
-          <Label className="text-xs font-semibold text-muted-foreground">Test Cases (Automatic Verification)</Label>
+          <Label className="text-[13px] font-semibold text-muted-foreground">Test Cases (Automatic Verification)</Label>
           <Button
             variant="ghost"
             size="sm"
@@ -321,7 +321,7 @@ export function AIRegexBuilderEngine() {
 
       <div className="flex items-center gap-3">
         <div className="w-32">
-          <Label className="text-xs text-muted-foreground">Flags</Label>
+          <Label className="text-[13px] text-muted-foreground">Flags</Label>
           <Input
             value={flags}
             onChange={(e) => setFlags(e.target.value)}
@@ -330,14 +330,14 @@ export function AIRegexBuilderEngine() {
           />
         </div>
         <div className="flex-1 flex items-end">
-          <Button onClick={handleBuild} disabled={isLoading} className="w-full gap-2 h-9 text-xs">
+          <Button onClick={handleBuild} disabled={isLoading} title={isLoading ? "Working, please wait" : undefined} className="w-full gap-2 h-9 text-xs">
             {isLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
             Generate Regular Expression
           </Button>
         </div>
       </div>
 
-      {error && <p className="text-xs text-amber-500">{error}</p>}
+      {error && <p className="text-[13px] text-amber-500">{error}</p>}
 
       {/* Result Presentation */}
       {result && (
@@ -346,7 +346,7 @@ export function AIRegexBuilderEngine() {
           <Card className="border-2 border-primary/20 bg-primary/5">
             <CardContent className="p-4 space-y-2">
               <div className="flex items-center justify-between">
-                <Label className="text-xs font-bold text-foreground">Generated Regular Expression</Label>
+                <Label className="text-[13px] font-bold text-foreground">Generated Regular Expression</Label>
                 <Button
                   size="sm"
                   variant="outline"
@@ -366,10 +366,10 @@ export function AIRegexBuilderEngine() {
           {/* Explanation */}
           <Card>
             <CardContent className="p-4 space-y-1">
-              <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider block">
+              <span className="text-[13px] font-bold text-muted-foreground uppercase tracking-wider block">
                 Pattern Breakdown & Logic
               </span>
-              <p className="text-xs text-foreground/90 leading-relaxed whitespace-pre-wrap">
+              <p className="text-[13px] text-foreground/90 leading-relaxed whitespace-pre-wrap">
                 {result.explanation}
               </p>
             </CardContent>
@@ -378,7 +378,7 @@ export function AIRegexBuilderEngine() {
           {/* Automatic Test Case Results */}
           {result.testResults && result.testResults.length > 0 && (
             <div className="space-y-1.5">
-              <span className="text-xs font-semibold text-muted-foreground block">
+              <span className="text-[13px] font-semibold text-muted-foreground block">
                 Test Case Evaluations ({result.testResults.length})
               </span>
               <div className="border rounded-xl divide-y text-xs overflow-hidden">
@@ -390,7 +390,7 @@ export function AIRegexBuilderEngine() {
                       ) : (
                         <XCircle className="h-4 w-4 text-muted-foreground shrink-0" />
                       )}
-                      <span className="font-mono text-xs truncate">&ldquo;{t.input}&rdquo;</span>
+                      <span className="font-mono text-[13px] truncate">&ldquo;{t.input}&rdquo;</span>
                     </div>
                     <Badge variant={t.success ? "default" : "secondary"} className="text-[10px]">
                       {t.success ? `Matched (${t.matches.length})` : "No Match"}
@@ -405,7 +405,7 @@ export function AIRegexBuilderEngine() {
           <Card className="bg-muted/10">
             <CardContent className="p-4 space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold flex items-center gap-1.5">
+                <span className="text-[13px] font-semibold flex items-center gap-1.5">
                   <Play className="h-3.5 w-3.5 text-primary" /> Live Test Playground
                 </span>
                 <Badge variant="outline" className="text-xs">

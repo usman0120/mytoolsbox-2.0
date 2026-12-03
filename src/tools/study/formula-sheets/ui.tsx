@@ -77,7 +77,7 @@ export function FormulaSheets() {
                           </button>
                         </div>
                         <div className="overflow-x-auto text-[15px]" dangerouslySetInnerHTML={{ __html: render(f.tex) }} />
-                        {f.note && <p className="text-xs text-muted-foreground">{f.note}</p>}
+                        {f.note && <p className="text-[13px] text-muted-foreground">{f.note}</p>}
                       </li>
                     ))}
                   </ul>

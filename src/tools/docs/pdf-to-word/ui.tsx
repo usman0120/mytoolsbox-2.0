@@ -1,336 +1,81 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
-import {
-  FileText,
-  Upload,
-  Download,
-  Loader2,
-  CheckCircle2,
-  Plus,
-  Trash2,
-  Eye,
-  Layers,
-  FileSpreadsheet,
-  Presentation,
-} from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { toast } from "sonner";
-import { extractPdfPages, PDFPageContent } from "@/lib/documents/pdf-text-extractor";
-import {
-  createDocxBlob,
-  createXlsxBlob,
-  createPptxBlob,
-  createTextSlides,
-  DocxParagraph,
-} from "@/lib/documents/openxml-builder";
+import { useState } from "react";
+import { FileTool, type FileResult } from "@/components/templates/file-tool";
+import { cn } from "@/lib/utils";
+import { extractPdfPages } from "@/lib/documents/pdf-text-extractor";
+import { createDocxBlob, createXlsxBlob, createPptxBlob, createTextSlides, type DocxParagraph } from "@/lib/documents/openxml-builder";
 
 type ConversionFormat = "docx" | "xlsx" | "pptx";
 
-const FORMAT_CONFIG: Record<
-  ConversionFormat,
-  { label: string; ext: string; icon: typeof FileText; desc: string; color: string }
-> = {
-  docx: {
-    label: "Word Document",
-    ext: "docx",
-    icon: FileText,
-    desc: "Editable .docx format with formatted paragraphs & headings",
-    color: "text-blue-500",
-  },
-  xlsx: {
-    label: "Excel Spreadsheet",
-    ext: "xlsx",
-    icon: FileSpreadsheet,
-    desc: "Structured .xlsx spreadsheet with tabular data & rows",
-    color: "text-emerald-500",
-  },
-  pptx: {
-    label: "PowerPoint Presentation",
-    ext: "pptx",
-    icon: Presentation,
-    desc: "Text-only .pptx slides with overflow paginated; no source layout or images",
-    color: "text-orange-500",
-  },
-};
+const FORMATS: { id: ConversionFormat; label: string; hint: string }[] = [
+  { id: "docx", label: "Word", hint: "Editable .docx with paragraphs and headings." },
+  { id: "xlsx", label: "Excel", hint: "A .xlsx sheet with one row per line of text." },
+  { id: "pptx", label: "PowerPoint", hint: "Text-only .pptx slides. No source layout or images." },
+];
 
 export function PDFToOfficeConverterEngine() {
-  const [file, setFile] = useState<File | null>(null);
-  const [targetFormat, setTargetFormat] = useState<ConversionFormat>("docx");
-  const [isConverting, setIsConverting] = useState(false);
-  const [result, setResult] = useState<{ blob: Blob; url: string; format: ConversionFormat; filename: string } | null>(null);
-  const [extractedPages, setExtractedPages] = useState<PDFPageContent[]>([]);
-  const [showPreview, setShowPreview] = useState(false);
+  const [target, setTarget] = useState<ConversionFormat>("docx");
 
-  const fileInputRef = useRef<HTMLInputElement>(null);
-
-  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const selected = e.target.files?.[0];
-    if (!selected) return;
-
-    if (selected.type !== "application/pdf" && !selected.name.toLowerCase().endsWith(".pdf")) {
-      toast.error("Please upload a valid PDF document.");
-      return;
-    }
-
-    setFile(selected);
-    setResult(null);
-    setExtractedPages([]);
-  };
-
-  const handleConvert = async () => {
-    if (!file || isConverting) return;
-    setIsConverting(true);
-    setResult(null);
-
-    try {
+  const run = async (files: File[], progress: (m: string) => void): Promise<FileResult[]> => {
+    const out: FileResult[] = [];
+    for (const [i, file] of files.entries()) {
+      progress(files.length > 1 ? `File ${i + 1} of ${files.length}…` : "Converting…");
+      const base = file.name.replace(/\.pdf$/i, "");
       const pages = await extractPdfPages(file);
-      setExtractedPages(pages);
-
       let blob: Blob;
-
-      if (targetFormat === "docx") {
-        // Build Word Paragraphs
-        const paragraphs: (string | DocxParagraph)[] = [
-          {
-            text: file.name.replace(/\.pdf$/i, ""),
-            isHeading: true,
-            fontSize: 36,
-            align: "center",
-          },
-          { text: "" },
-        ];
-
+      if (target === "docx") {
+        const paragraphs: (string | DocxParagraph)[] = [{ text: base, isHeading: true, fontSize: 36, align: "center" }, { text: "" }];
         for (const p of pages) {
-          paragraphs.push({
-            text: `Page ${p.pageNumber}`,
-            isHeading: true,
-            fontSize: 26,
-            isBold: true,
-          });
-
+          paragraphs.push({ text: `Page ${p.pageNumber}`, isHeading: true, fontSize: 26, isBold: true });
           for (const line of p.lines) {
             if (!line.trim()) continue;
-            const isSubheading = line.length < 50 && (line.endsWith(":") || line === line.toUpperCase());
-            paragraphs.push({
-              text: line,
-              isHeading: isSubheading,
-              fontSize: isSubheading ? 24 : 22,
-              isBold: isSubheading,
-            });
+            const sub = line.length < 50 && (line.endsWith(":") || line === line.toUpperCase());
+            paragraphs.push({ text: line, isHeading: sub, fontSize: sub ? 24 : 22, isBold: sub });
           }
           paragraphs.push({ text: "" });
         }
-
         blob = await createDocxBlob(paragraphs, file.name);
-      } else if (targetFormat === "xlsx") {
-        // Build Excel Rows
-        const rows: (string | number)[][] = [
-          ["Page", "Line #", "Extracted Content"],
-        ];
-
-        for (const p of pages) {
-          p.lines.forEach((line, lineIdx) => {
-            if (line.trim()) {
-              rows.push([p.pageNumber, lineIdx + 1, line.trim()]);
-            }
-          });
-        }
-
+      } else if (target === "xlsx") {
+        const rows: (string | number)[][] = [["Page", "Line #", "Extracted Content"]];
+        for (const p of pages) p.lines.forEach((line, idx) => line.trim() && rows.push([p.pageNumber, idx + 1, line.trim()]));
         blob = await createXlsxBlob(rows, "Extracted Data");
       } else {
         blob = await createPptxBlob(createTextSlides(pages));
       }
-
-      const url = URL.createObjectURL(blob);
-      setResult({ blob, url, format: targetFormat, filename: `${file.name.replace(/\.pdf$/i, "")}.${targetFormat}` });
-      toast.success(`Converted to ${FORMAT_CONFIG[targetFormat].label}!`);
-    } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Conversion failed.");
-    } finally {
-      setIsConverting(false);
+      out.push({ name: `${base}.${target}`, blob });
     }
+    return out;
   };
 
-  const handleDownload = () => {
-    if (!result) return;
-    const a = document.createElement("a");
-    a.href = result.url;
-    a.download = result.filename;
-    a.click();
-  };
-
-  const handleReset = () => {
-    setFile(null);
-    setResult(null);
-    setExtractedPages([]);
-  };
-
-  useEffect(() => {
-    return () => {
-      if (result) URL.revokeObjectURL(result.url);
-    };
-  }, [result]);
+  const current = FORMATS.find((f) => f.id === target)!;
 
   return (
-    <div className="w-full min-w-0 space-y-4">
-      {/* Upload Drop Zone */}
-      {!file && (
-        <div
-          className="border-2 border-dashed rounded-2xl p-8 sm:p-10 text-center transition-all cursor-pointer border-border hover:border-primary/50 hover:bg-muted/30"
-          onClick={() => fileInputRef.current?.click()}
-        >
-          <Button variant="outline" onClick={(event) => { event.stopPropagation(); fileInputRef.current?.click(); }} className="rounded-lg">
-            <Plus className="h-4 w-4 mr-1.5" /> Select PDF Document
-          </Button>
-          <p className="mt-3 text-sm text-muted-foreground">or drop a file here</p>
-          <input
-            ref={fileInputRef}
-            type="file"
-            accept="application/pdf"
-            className="hidden"
-            onChange={handleFileChange}
-          />
-        </div>
-      )}
-
-      {/* Conversion Workspace */}
-      {file && (
-        <section aria-label="Office conversion settings" className="min-w-0">
-          <div className="p-4 bg-muted/40 border-b border-border/60 flex items-center justify-between gap-3">
-            <div className="flex items-center gap-3 min-w-0">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-red-500/10 text-red-500 shrink-0">
-                <FileText className="h-5 w-5" />
-              </div>
-              <div className="min-w-0">
-                <p className="text-sm font-semibold text-foreground truncate">{file.name}</p>
-                <p className="text-xs text-muted-foreground">{(file.size / 1024).toFixed(1)} KB</p>
-              </div>
-            </div>
-
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={handleReset}
-              disabled={isConverting}
-              className="text-xs h-8 text-destructive hover:text-destructive rounded-lg"
-            >
-              <Trash2 className="h-3.5 w-3.5 mr-1" /> Change PDF
-            </Button>
-          </div>
-
-          <div className="py-4 space-y-4">
-            {/* Target Format Selector */}
-            <div className="space-y-2">
-              <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                Choose Target Format
-              </span>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                {(Object.keys(FORMAT_CONFIG) as ConversionFormat[]).map((fmt) => {
-                  const cfg = FORMAT_CONFIG[fmt];
-                  const Icon = cfg.icon;
-                  const isSelected = targetFormat === fmt;
-                  return (
-                    <button type="button" aria-pressed={isSelected}
-                      key={fmt}
-                      disabled={isConverting}
-                      onClick={() => {
-                        setTargetFormat(fmt);
-                        setResult(null);
-                      }}
-                      className={`p-3 rounded-lg border text-left transition-colors ${
-                        isSelected
-                          ? "border-primary bg-primary/5 ring-1 ring-primary"
-                          : "border-border hover:border-border/80 bg-card"
-                      }`}
-                    >
-                      <div className="flex items-center gap-2 mb-1.5">
-                        <Icon className={`h-5 w-5 ${cfg.color}`} />
-                        <span className="text-sm font-semibold">{cfg.label}</span>
-                      </div>
-                      <p className="text-xs text-muted-foreground leading-relaxed">{cfg.desc}</p>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Convert Button */}
-            <div className="flex justify-end pt-2">
-              <Button
-                onClick={handleConvert}
-                disabled={isConverting}
-                className="rounded-xl px-6 font-semibold"
+    <FileTool
+      noun={{ one: "PDF", many: "PDFs" }}
+      accept="application/pdf,.pdf"
+      multiple
+      actionLabel={(n) => (n === 1 ? `Convert to ${current.label}` : `Convert ${n} PDFs to ${current.label}`)}
+      run={run}
+      settings={
+        <>
+          <div role="radiogroup" aria-label="Convert to" className="grid grid-cols-3 gap-1 rounded-lg bg-muted p-1">
+            {FORMATS.map((f) => (
+              <button
+                key={f.id}
+                type="button"
+                role="radio"
+                aria-checked={target === f.id}
+                onClick={() => setTarget(f.id)}
+                className={cn("rounded-md px-2 py-1.5 text-[13px] font-medium transition-colors", target === f.id ? "bg-background shadow-sm" : "text-muted-foreground hover:text-foreground")}
               >
-                {isConverting ? (
-                  <>
-                    <Loader2 className="h-4 w-4 mr-2 animate-spin" /> Converting Document...
-                  </>
-                ) : (
-                  <>
-                    <Layers className="h-4 w-4 mr-2" /> Convert to {FORMAT_CONFIG[targetFormat].ext.toUpperCase()}
-                  </>
-                )}
-              </Button>
-            </div>
+                {f.label}
+              </button>
+            ))}
           </div>
-        </section>
-      )}
-
-      {/* Result Card */}
-      {result && (
-        <Card className="rounded-2xl border-emerald-500/30 bg-emerald-500/5 p-6 animate-fade-in">
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div className="flex items-center gap-3 text-center sm:text-left">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 shrink-0">
-                <CheckCircle2 className="h-6 w-6" />
-              </div>
-              <div>
-                <h4 className="font-semibold text-foreground">
-                  Ready to Download {FORMAT_CONFIG[result.format].label}!
-                </h4>
-                <p className="text-xs text-muted-foreground">
-                  Size: {(result.blob.size / 1024).toFixed(1)} KB • Genuine OpenXML formatted document
-                </p>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-2">
-              {extractedPages.length > 0 && (
-                <Button
-                  variant="outline"
-                  size="sm"
-                  className="rounded-xl h-10 gap-1.5"
-                  onClick={() => setShowPreview(!showPreview)}
-                >
-                  <Eye className="h-4 w-4" /> {showPreview ? "Hide Preview" : "Inspect Text"}
-                </Button>
-              )}
-              <Button
-                size="sm"
-                className="rounded-xl h-10 gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold"
-                onClick={handleDownload}
-              >
-                <Download className="h-4 w-4" /> Download .{FORMAT_CONFIG[result.format].ext}
-              </Button>
-            </div>
-          </div>
-
-          {/* Text preview if requested */}
-          {showPreview && extractedPages.length > 0 && (
-            <div className="mt-4 p-4 rounded-xl bg-background border border-border/60 max-h-60 overflow-y-auto font-mono text-xs text-foreground space-y-3">
-              {extractedPages.map((p) => (
-                <div key={p.pageNumber} className="border-b border-border/40 pb-2">
-                  <span className="font-bold text-primary">--- Page {p.pageNumber} ---</span>
-                  <p className="whitespace-pre-wrap mt-1">{p.text}</p>
-                </div>
-              ))}
-            </div>
-          )}
-        </Card>
-      )}
-    </div>
+          <p className="text-[13px] text-muted-foreground">{current.hint}</p>
+        </>
+      }
+    />
   );
 }

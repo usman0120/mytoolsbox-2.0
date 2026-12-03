@@ -115,12 +115,7 @@ export function QuotationGeneratorEngine() {
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 className="text-xl font-bold flex items-center gap-2">
-            <FileText className="h-5 w-5 text-primary" /> Quotation Generator
-          </h2>
-          <p className="text-sm text-muted-foreground">Create, estimate, and print formal price quotations</p>
-        </div>
+        <div />
         <div className="flex items-center gap-2">
           {expired ? (
             <Badge variant="destructive" className="text-xs">Expired</Badge>
@@ -149,19 +144,19 @@ export function QuotationGeneratorEngine() {
         <TabsContent value="edit" className="space-y-4 mt-4">
           <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
             <div>
-              <Label className="text-xs mb-1 block">Quote #</Label>
+              <Label className="text-[13px] mb-1 block">Quote #</Label>
               <Input value={quoteNumber} readOnly className="font-mono text-xs bg-muted" />
             </div>
             <div>
-              <Label className="text-xs mb-1 block">Quote Date</Label>
+              <Label className="text-[13px] mb-1 block">Quote Date</Label>
               <Input type="date" value={date} onChange={(e) => setDate(e.target.value)} />
             </div>
             <div>
-              <Label className="text-xs mb-1 block">Valid Until</Label>
+              <Label className="text-[13px] mb-1 block">Valid Until</Label>
               <Input type="date" value={validUntil} onChange={(e) => setValidUntil(e.target.value)} />
             </div>
             <div>
-              <Label className="text-xs mb-1 block">Currency</Label>
+              <Label className="text-[13px] mb-1 block">Currency</Label>
               <Select value={currency} onValueChange={(v) => setCurrency(v || "USD")}>
                 <SelectTrigger><SelectValue /></SelectTrigger>
                 <SelectContent>
@@ -175,7 +170,7 @@ export function QuotationGeneratorEngine() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <Card>
-              <CardHeader className="pb-2"><CardTitle className="text-xs text-muted-foreground uppercase">From</CardTitle></CardHeader>
+              <CardHeader className="pb-2"><CardTitle className="text-[13px] text-muted-foreground uppercase">From</CardTitle></CardHeader>
               <CardContent className="space-y-2">
                 <Input placeholder="Your Name" value={fromName} onChange={(e) => setFromName(e.target.value)} className="text-xs" />
                 <Input placeholder="Company Name" value={fromCompany} onChange={(e) => setFromCompany(e.target.value)} className="text-xs" />
@@ -184,7 +179,7 @@ export function QuotationGeneratorEngine() {
             </Card>
 
             <Card>
-              <CardHeader className="pb-2"><CardTitle className="text-xs text-muted-foreground uppercase">Prepared For</CardTitle></CardHeader>
+              <CardHeader className="pb-2"><CardTitle className="text-[13px] text-muted-foreground uppercase">Prepared For</CardTitle></CardHeader>
               <CardContent className="space-y-2">
                 <Input placeholder="Client Contact Name" value={toName} onChange={(e) => setToName(e.target.value)} className="text-xs" />
                 <Input placeholder="Client Company" value={toCompany} onChange={(e) => setToCompany(e.target.value)} className="text-xs" />
@@ -195,7 +190,7 @@ export function QuotationGeneratorEngine() {
 
           <Card>
             <CardHeader className="pb-2 flex flex-row items-center justify-between">
-              <CardTitle className="text-xs text-muted-foreground uppercase">Deliverables & Scope</CardTitle>
+              <CardTitle className="text-[13px] text-muted-foreground uppercase">Deliverables & Scope</CardTitle>
               <Button variant="ghost" size="sm" onClick={addLineItem} className="text-xs h-7 gap-1">
                 <Plus className="h-3 w-3" /> Add Item
               </Button>
@@ -226,7 +221,7 @@ export function QuotationGeneratorEngine() {
                     onChange={(e) => updateLineItem(item.id, "unitPrice", e.target.value)}
                     className="w-28 text-xs"
                   />
-                  <span className="w-24 text-right text-xs font-mono font-medium">
+                  <span className="w-24 text-right text-[13px] font-mono font-medium">
                     {formatCurrency(calculateLineTotal(item), currency)}
                   </span>
                   <Button
@@ -245,7 +240,7 @@ export function QuotationGeneratorEngine() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label className="text-xs">Estimate Conditions & Notes</Label>
+              <Label className="text-[13px]">Estimate Conditions & Notes</Label>
               <Textarea rows={3} value={notes} onChange={(e) => setNotes(e.target.value)} className="text-xs" />
             </div>
 
@@ -261,7 +256,7 @@ export function QuotationGeneratorEngine() {
                     <button
                       type="button"
                       onClick={() => setDiscountType(discountType === "fixed" ? "percentage" : "fixed")}
-                      className="text-[10px] underline text-primary"
+                      className="text-[13px] underline text-primary"
                     >
                       ({discountType === "fixed" ? currency : "%"})
                     </button>
@@ -300,7 +295,7 @@ export function QuotationGeneratorEngine() {
               <div className="flex justify-between items-start border-b pb-4">
                 <div>
                   <h1 className="text-2xl font-black text-primary uppercase tracking-tight">QUOTATION</h1>
-                  <p className="text-xs text-muted-foreground font-mono mt-1">#{quoteNumber}</p>
+                  <p className="text-[13px] text-muted-foreground font-mono mt-1">#{quoteNumber}</p>
                 </div>
                 <div className="text-right text-xs">
                   <p><strong className="text-foreground">Date:</strong> {date}</p>
@@ -310,13 +305,13 @@ export function QuotationGeneratorEngine() {
 
               <div className="grid grid-cols-2 gap-6 text-xs">
                 <div>
-                  <p className="font-bold text-muted-foreground uppercase text-[10px] mb-1">Prepared By</p>
+                  <p className="font-bold text-muted-foreground uppercase text-[13px] mb-1">Prepared By</p>
                   <p className="font-semibold text-sm">{fromCompany || fromName || "Your Company"}</p>
                   <p className="text-muted-foreground">{fromName}</p>
                   <p className="text-muted-foreground">{fromEmail}</p>
                 </div>
                 <div>
-                  <p className="font-bold text-muted-foreground uppercase text-[10px] mb-1">Prepared For</p>
+                  <p className="font-bold text-muted-foreground uppercase text-[13px] mb-1">Prepared For</p>
                   <p className="font-semibold text-sm">{toCompany || toName || "Client Company"}</p>
                   <p className="text-muted-foreground">{toName}</p>
                   <p className="text-muted-foreground">{toEmail}</p>

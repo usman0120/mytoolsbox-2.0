@@ -103,7 +103,7 @@ export function ColorPaletteEngine() {
             className="w-12 h-12 rounded-lg cursor-pointer border border-border shadow-xs"
           />
           <div>
-            <Label className="text-xs text-muted-foreground">Base Color</Label>
+            <Label className="text-[13px] text-muted-foreground">Base Color</Label>
             <div className="font-mono text-xl font-bold tracking-tight">
               {baseColor.toUpperCase()}
             </div>
@@ -111,13 +111,13 @@ export function ColorPaletteEngine() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <Button onClick={handleRandomize} variant="outline" size="sm" className="gap-1.5 text-xs">
+          <Button onClick={handleRandomize} variant="outline" size="sm" className="gap-1.5 text-[13px]">
             <Shuffle className="h-3.5 w-3.5" /> Randomize
           </Button>
-          <Button onClick={() => handleExport("css")} variant="outline" size="sm" className="gap-1.5 text-xs">
+          <Button onClick={() => handleExport("css")} variant="outline" size="sm" className="gap-1.5 text-[13px]">
             <Download className="h-3.5 w-3.5" /> CSS Vars
           </Button>
-          <Button onClick={() => handleExport("tailwind")} variant="outline" size="sm" className="gap-1.5 text-xs">
+          <Button onClick={() => handleExport("tailwind")} variant="outline" size="sm" className="gap-1.5 text-[13px]">
             <Download className="h-3.5 w-3.5" /> Tailwind
           </Button>
         </div>
@@ -131,7 +131,7 @@ export function ColorPaletteEngine() {
             variant={rule === r.id ? "default" : "outline"}
             size="sm"
             onClick={() => setRule(r.id)}
-            className="text-xs h-8"
+            className="text-[13px] h-8"
           >
             {r.label}
           </Button>
@@ -141,13 +141,13 @@ export function ColorPaletteEngine() {
       {/* Main Tabs */}
       <Tabs value={activeTab} onValueChange={(v) => setActiveTab((v as "palette" | "shades" | "contrast") ?? "palette")}>
         <TabsList className="grid grid-cols-3 max-w-sm">
-          <TabsTrigger value="palette" className="text-xs gap-1.5">
+          <TabsTrigger value="palette" className="text-[13px] gap-1.5">
             <Palette className="h-3.5 w-3.5" /> Harmonies
           </TabsTrigger>
-          <TabsTrigger value="shades" className="text-xs gap-1.5">
+          <TabsTrigger value="shades" className="text-[13px] gap-1.5">
             <Layers className="h-3.5 w-3.5" /> 50–900 Shades
           </TabsTrigger>
-          <TabsTrigger value="contrast" className="text-xs gap-1.5">
+          <TabsTrigger value="contrast" className="text-[13px] gap-1.5">
             <Eye className="h-3.5 w-3.5" /> WCAG Contrast
           </TabsTrigger>
         </TabsList>
@@ -170,13 +170,13 @@ export function ColorPaletteEngine() {
                     <div className="flex justify-end">
                       <Badge
                         variant="secondary"
-                        className="text-[10px] opacity-90 backdrop-blur-xs px-1.5 py-0 h-5"
+                        className="text-[13px] opacity-90 backdrop-blur-xs px-1.5 py-0 h-5"
                       >
                         {i === 0 ? "Root" : `Accent ${i}`}
                       </Badge>
                     </div>
                     <span
-                      className={`text-xs font-mono font-bold px-1.5 py-0.5 rounded-sm w-fit ${
+                      className={`text-[13px] font-mono font-bold px-1.5 py-0.5 rounded-sm w-fit ${
                         isDark ? "text-white bg-black/30" : "text-black bg-white/40"
                       }`}
                     >
@@ -184,7 +184,7 @@ export function ColorPaletteEngine() {
                     </span>
                   </div>
 
-                  <CardContent className="p-3 space-y-2 text-xs">
+                  <CardContent className="p-3 space-y-2 text-[13px]">
                     <div className="flex items-center justify-between">
                       <span className="font-mono font-semibold">{item.hex.toUpperCase()}</span>
                       <Button
@@ -201,7 +201,7 @@ export function ColorPaletteEngine() {
                       </Button>
                     </div>
 
-                    <div className="text-[11px] text-muted-foreground space-y-0.5 font-mono">
+                    <div className="text-[13px] text-muted-foreground space-y-0.5 font-mono">
                       <div>RGB: {item.rgb.r}, {item.rgb.g}, {item.rgb.b}</div>
                       <div>HSL: {item.hsl.h}°, {item.hsl.s}%, {item.hsl.l}%</div>
                       <div>CMYK: {cmyk.c}%, {cmyk.m}%, {cmyk.y}%, {cmyk.k}%</div>
@@ -215,7 +215,7 @@ export function ColorPaletteEngine() {
           {/* Real-time UI Component Preview */}
           <Card className="border">
             <CardContent className="p-4 space-y-3">
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              <h3 className="text-[13px] font-semibold uppercase tracking-wider text-muted-foreground">
                 Live UI Mockup Preview
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -267,7 +267,7 @@ export function ColorPaletteEngine() {
                     style={{ backgroundColor: s.hex }}
                   >
                     <span
-                      className={`text-[10px] font-bold font-mono px-1 rounded-sm ${
+                      className={`text-[13px] font-bold font-mono px-1 rounded-sm ${
                         isDark ? "text-white bg-black/30" : "text-black bg-white/40"
                       }`}
                     >
@@ -275,7 +275,7 @@ export function ColorPaletteEngine() {
                     </span>
                   </div>
                   <div className="p-1.5 text-center bg-card">
-                    <p className="font-mono text-[10px] font-medium truncate">{s.hex.toUpperCase()}</p>
+                    <p className="font-mono text-[13px] font-medium truncate">{s.hex.toUpperCase()}</p>
                   </div>
                 </div>
               );
@@ -294,13 +294,13 @@ export function ColorPaletteEngine() {
                 <Card key={idx} className="border p-4 space-y-3">
                   <div className="flex items-center gap-2">
                     <div className="w-5 h-5 rounded-md border" style={{ backgroundColor: item.hex }} />
-                    <span className="font-mono font-semibold text-xs">{item.hex.toUpperCase()}</span>
-                    <Badge variant="outline" className="text-[10px] ml-auto">
+                    <span className="font-mono font-semibold text-[13px]">{item.hex.toUpperCase()}</span>
+                    <Badge variant="outline" className="text-[13px] ml-auto">
                       {idx === 0 ? "Primary" : `Color ${idx + 1}`}
                     </Badge>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-2 text-xs">
+                  <div className="grid grid-cols-2 gap-2 text-[13px]">
                     <div className="p-2.5 rounded-lg border bg-white text-black space-y-1">
                       <div className="flex justify-between font-semibold">
                         <span>On White</span>

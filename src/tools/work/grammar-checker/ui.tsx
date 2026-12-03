@@ -1,31 +1,11 @@
 "use client";
 
-import { useState, useCallback, useMemo } from "react";
-import { Button } from "@/components/ui/button";
-import { Textarea } from "@/components/ui/textarea";
-import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import {
-  SpellCheck2,
-  Copy,
-  Check,
-  Trash2,
-  Loader2,
-  Sparkles,
-  AlertTriangle,
-  Lightbulb,
-  Type,
-  ChevronRight,
-  Wand2,
-  Download,
-  CheckCheck,
-  X,
-  FileCheck,
-} from "lucide-react";
+import { useState } from "react";
+import { toast } from "sonner";
+import { AiTool } from "@/components/templates/ai-tool";
 import { checkGrammar, type GrammarIssue } from "@/lib/ai/services/grammar-checker";
 import { useAiQuota } from "@/lib/ai/use-ai-quota";
-import { toast } from "sonner";
+import { AnswerCard, Choice } from "@/components/templates/answer-card";
 
 // ---------------------------------------------------------------------------
 // Client-side rule-based checker
@@ -133,325 +113,101 @@ function runClientGrammarCheck(text: string): { correctedText: string; issues: R
   return { correctedText: corrected, issues };
 }
 
-// ---------------------------------------------------------------------------
-// Engine Component
-// ---------------------------------------------------------------------------
 
 type Mode = "proofread" | "concise" | "formal" | "casual";
 
-const MODES: { id: Mode; label: string; icon: typeof Wand2 }[] = [
-  { id: "proofread", label: "Proofread", icon: SpellCheck2 },
-  { id: "concise", label: "Concise", icon: ChevronRight },
-  { id: "formal", label: "Formal", icon: Type },
-  { id: "casual", label: "Casual", icon: Lightbulb },
+const MODES: { id: Mode; label: string }[] = [
+  { id: "proofread", label: "Proofread" },
+  { id: "concise", label: "Concise" },
+  { id: "formal", label: "Formal" },
+  { id: "casual", label: "Casual" },
 ];
 
+const EXAMPLES = [
+  "i recieve alot of emails and I would of replied untill tomorow.",
+  "Their going to the the meeting, and its a very unique chance.",
+];
+
+interface Entry {
+  id: string;
+  source: string;
+  output: string;
+  issues: GrammarIssue[];
+  summary: string;
+  offline: boolean;
+}
+
+/** Grammar checker: corrected text plus a list of fixes, with an offline rule check as fallback. */
 export function GrammarCheckerEngine() {
   const [input, setInput] = useState("");
-  const [output, setOutput] = useState("");
-  const [issues, setIssues] = useState<GrammarIssue[]>([]);
-  const [summary, setSummary] = useState("");
-  const [isLoading, setIsLoading] = useState(false);
-  const [copied, setCopied] = useState(false);
+  const [entries, setEntries] = useState<Entry[]>([]);
+  const [busy, setBusy] = useState(false);
   const [mode, setMode] = useState<Mode>("proofread");
-  const [activeTab, setActiveTab] = useState("corrected");
-  const [categoryFilter, setCategoryFilter] = useState<string>("all");
-  const [error, setError] = useState<string | null>(null);
   const { refresh } = useAiQuota();
 
-  const handleCheck = useCallback(async () => {
-    if (!input.trim()) return;
-    setIsLoading(true);
-    setError(null);
-
+  const run = async () => {
+    const text = input.trim();
+    if (!text) return;
+    setBusy(true);
     try {
-      const result = await checkGrammar({ text: input.trim(), mode });
-      setOutput(result.correctedText);
-      setIssues(result.issues);
-      setSummary(result.summary);
-      toast.success("Grammar analysis completed!");
-      await refresh();
-    } catch {
-      const result = runClientGrammarCheck(input.trim());
-      setOutput(result.correctedText);
-      setIssues(result.issues as GrammarIssue[]);
-      setSummary("Offline rule check completed.");
-      setError("AI service unavailable. Showing offline rule-based results.");
+      let entry: Entry;
+      try {
+        const r = await checkGrammar({ text, mode });
+        entry = { id: `${Date.now()}`, source: text, output: r.correctedText, issues: r.issues, summary: r.summary, offline: false };
+        await refresh();
+      } catch {
+        const r = runClientGrammarCheck(text);
+        entry = { id: `${Date.now()}`, source: text, output: r.correctedText, issues: r.issues as GrammarIssue[], summary: "Offline rule check completed.", offline: true };
+        toast.info("AI is unavailable, so this used offline rules.");
+      }
+      setEntries((p) => [...p, entry]);
+      setInput("");
     } finally {
-      setIsLoading(false);
-    }
-  }, [input, mode, refresh]);
-
-  const handleAcceptSingle = (issue: GrammarIssue) => {
-    if (!issue.original || !issue.suggestion) return;
-    const nextInput = input.replace(issue.original, issue.suggestion);
-    setInput(nextInput);
-    setIssues((prev) => prev.filter((i) => i !== issue));
-    toast.success(`Applied fix: "${issue.suggestion}"`);
-  };
-
-  const handleAcceptAll = () => {
-    if (!output) return;
-    setInput(output);
-    setIssues([]);
-    toast.success("Applied all suggestions to source text!");
-  };
-
-  const handleCopy = async (text: string) => {
-    await navigator.clipboard.writeText(text);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-    toast.success("Copied to clipboard!");
-  };
-
-  const handleDownload = () => {
-    const blob = new Blob([output || input], { type: "text/plain;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `proofread-${Date.now()}.txt`;
-    a.click();
-    URL.revokeObjectURL(url);
-    toast.success("Downloaded proofread document!");
-  };
-
-  const handleClear = () => {
-    setInput("");
-    setOutput("");
-    setIssues([]);
-    setSummary("");
-    setError(null);
-  };
-
-  const filteredIssues = useMemo(() => {
-    if (categoryFilter === "all") return issues;
-    return issues.filter((i) => i.type === categoryFilter);
-  }, [issues, categoryFilter]);
-
-  const issueTypeIcon = (type: string) => {
-    switch (type) {
-      case "spelling": return <Type className="h-3.5 w-3.5 text-rose-500" />;
-      case "grammar": return <AlertTriangle className="h-3.5 w-3.5 text-amber-500" />;
-      case "style": return <Lightbulb className="h-3.5 w-3.5 text-sky-500" />;
-      case "punctuation": return <ChevronRight className="h-3.5 w-3.5 text-purple-500" />;
-      default: return <AlertTriangle className="h-3.5 w-3.5" />;
+      setBusy(false);
     }
   };
-
-  const wordCount = input.trim() ? input.trim().split(/\s+/).length : 0;
-  const charCount = input.length;
 
   return (
-    <div className="space-y-5">
-      {/* Header ribbon */}
-      <div className="flex flex-wrap items-center justify-between gap-3 p-3 bg-muted/40 rounded-xl border">
-        <div className="flex gap-2 flex-wrap items-center">
-          <span className="text-xs font-semibold text-muted-foreground mr-1">Proofreading Tone:</span>
-          {MODES.map((m) => (
-            <Button
-              key={m.id}
-              variant={mode === m.id ? "default" : "outline"}
-              size="sm"
-              onClick={() => setMode(m.id)}
-              className="gap-1.5 h-8 text-xs"
+    <AiTool
+      examples={EXAMPLES}
+      input={input}
+      onInput={setInput}
+      onSubmit={run}
+      busy={busy}
+      busyLabel="Checking"
+      placeholder="Paste text to check spelling and grammar"
+      extras={<Choice label="Tone" value={mode} options={MODES} onChange={setMode} />}
+    >
+      {entries.length
+        ? entries.map((e) => (
+            <AnswerCard
+              key={e.id}
+              title="Corrected text"
+              meta={`${e.issues.length} ${e.issues.length === 1 ? "issue" : "issues"} found${e.offline ? " · offline rules" : ""}`}
+              copyText={e.output}
+              filename="proofread.txt"
             >
-              <m.icon className="h-3.5 w-3.5" />
-              {m.label}
-            </Button>
-          ))}
-        </div>
-        <div className="flex items-center gap-1.5">
-          <Badge className="bg-violet-500/10 text-violet-600 dark:text-violet-400 border-violet-500/20 gap-1 text-xs">
-            <Sparkles className="h-3 w-3" /> AI Assistant Connected
-          </Badge>
-        </div>
-      </div>
-
-      {/* Input Textarea */}
-      <div className="rounded-xl border bg-card p-4 shadow-xs">
-        <div className="flex items-center justify-between pb-2 border-b mb-3">
-          <label className="text-sm font-semibold">Your Draft Text</label>
-          <div className="flex items-center gap-2">
-            <span className="text-xs text-muted-foreground font-mono">
-              {wordCount} words • {charCount} chars
-            </span>
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={handleClear}
-              disabled={!input && !output}
-              className="gap-1 h-7 text-xs text-muted-foreground hover:text-destructive"
-            >
-              <Trash2 className="h-3.5 w-3.5" /> Clear
-            </Button>
-          </div>
-        </div>
-        <Textarea
-          placeholder="Paste or write your text here to check spelling, grammar, flow, and phrasing..."
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          rows={7}
-          className="font-mono text-sm leading-relaxed"
-        />
-        <div className="mt-3 flex gap-2">
-          <Button onClick={handleCheck} disabled={!input.trim() || isLoading} className="gap-2">
-            {isLoading ? (
-              <>
-                <Loader2 className="h-4 w-4 animate-spin" /> Analyzing Text...
-              </>
-            ) : (
-              <>
-                <SpellCheck2 className="h-4 w-4" /> Check Spelling & Grammar
-              </>
-            )}
-          </Button>
-        </div>
-      </div>
-
-      {error && (
-        <p className="text-xs text-amber-500 flex items-center gap-1.5 p-2 bg-amber-500/10 rounded-lg">
-          <AlertTriangle className="h-3.5 w-3.5 shrink-0" /> {error}
-        </p>
-      )}
-
-      {/* Results Tabs */}
-      {(output || issues.length > 0) && (
-        <div className="rounded-xl border bg-card p-4 shadow-xs space-y-4">
-          <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v ?? "")}>
-            <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b">
-              <TabsList>
-                <TabsTrigger value="corrected" className="gap-1.5 text-xs">
-                  <Check className="h-3.5 w-3.5 text-emerald-500" /> Corrected Text
-                </TabsTrigger>
-                <TabsTrigger value="issues" className="gap-1.5 text-xs">
-                  <AlertTriangle className="h-3.5 w-3.5 text-amber-500" /> Issues ({issues.length})
-                </TabsTrigger>
-                <TabsTrigger value="compare" className="gap-1.5 text-xs">
-                  <Wand2 className="h-3.5 w-3.5" /> Side-by-Side
-                </TabsTrigger>
-              </TabsList>
-
-              <div className="flex items-center gap-1.5">
-                {issues.length > 0 && (
-                  <Button variant="default" size="sm" onClick={handleAcceptAll} className="gap-1.5 h-8 text-xs bg-emerald-600 hover:bg-emerald-700">
-                    <CheckCheck className="h-3.5 w-3.5" /> Accept All ({issues.length})
-                  </Button>
-                )}
-                <Button variant="outline" size="sm" onClick={() => handleCopy(output)} className="gap-1.5 h-8 text-xs">
-                  {copied ? <Check className="h-3.5 w-3.5 text-emerald-500" /> : <Copy className="h-3.5 w-3.5" />}
-                  {copied ? "Copied" : "Copy"}
-                </Button>
-                <Button variant="outline" size="sm" onClick={handleDownload} className="gap-1.5 h-8 text-xs">
-                  <Download className="h-3.5 w-3.5" /> Download
-                </Button>
-              </div>
-            </div>
-
-            {/* Corrected Content Tab */}
-            <TabsContent value="corrected" className="mt-4 space-y-3">
-              {summary && (
-                <div className="text-xs text-muted-foreground flex items-center gap-1.5 p-2 bg-muted/30 rounded-lg">
-                  <Lightbulb className="h-3.5 w-3.5 text-amber-500 shrink-0" /> {summary}
-                </div>
+              {e.summary && <p className="mb-3 text-[13px] text-muted-foreground">{e.summary}</p>}
+              <p className="text-sm leading-relaxed whitespace-pre-wrap">{e.output}</p>
+              {e.issues.length > 0 && (
+                <details className="mt-4 border-t pt-3">
+                  <summary className="cursor-pointer text-sm font-semibold">What changed ({e.issues.length})</summary>
+                  <ul className="mt-3 space-y-2.5">
+                    {e.issues.map((issue, i) => (
+                      <li key={i} className="text-[13px]">
+                        <span className="rounded bg-muted px-1.5 py-0.5 capitalize">{issue.type}</span>{" "}
+                        <span className="font-mono text-destructive line-through">{issue.original}</span>
+                        {" → "}
+                        <span className="font-mono font-semibold text-success">{issue.suggestion}</span>
+                        <p className="mt-1 text-muted-foreground">{issue.explanation}</p>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
               )}
-              <div className="p-4 rounded-lg bg-muted/20 border font-mono text-sm whitespace-pre-wrap leading-relaxed">
-                {output}
-              </div>
-            </TabsContent>
-
-            {/* Issues Cards Tab */}
-            <TabsContent value="issues" className="mt-4 space-y-3">
-              {/* Category Filter Pills */}
-              <div className="flex gap-1.5 flex-wrap">
-                {["all", "spelling", "grammar", "style", "punctuation"].map((cat) => (
-                  <Button
-                    key={cat}
-                    variant={categoryFilter === cat ? "default" : "outline"}
-                    size="sm"
-                    onClick={() => setCategoryFilter(cat)}
-                    className="capitalize text-xs h-7"
-                  >
-                    {cat}
-                  </Button>
-                ))}
-              </div>
-
-              {filteredIssues.length === 0 ? (
-                <p className="text-sm text-muted-foreground text-center py-8">
-                  No issues found in this category! 🎉
-                </p>
-              ) : (
-                <div className="grid grid-cols-1 gap-2.5">
-                  {filteredIssues.map((issue, i) => (
-                    <Card key={i} className="border-l-4 border-l-amber-500 shadow-none">
-                      <CardContent className="p-3">
-                        <div className="flex items-start justify-between gap-3">
-                          <div className="flex items-start gap-2.5">
-                            {issueTypeIcon(issue.type)}
-                            <div>
-                              <div className="flex items-center gap-2 mb-1 flex-wrap">
-                                <Badge variant="outline" className="text-[10px] capitalize">
-                                  {issue.type}
-                                </Badge>
-                                <span className="text-xs line-through text-rose-500 font-mono bg-rose-50 dark:bg-rose-950/40 px-1 rounded">
-                                  {issue.original}
-                                </span>
-                                <ChevronRight className="h-3 w-3 text-muted-foreground" />
-                                <span className="text-xs text-emerald-600 dark:text-emerald-400 font-semibold font-mono bg-emerald-50 dark:bg-emerald-950/40 px-1 rounded">
-                                  {issue.suggestion}
-                                </span>
-                              </div>
-                              <p className="text-xs text-muted-foreground">{issue.explanation}</p>
-                            </div>
-                          </div>
-                          <Button
-                            variant="outline"
-                            size="sm"
-                            onClick={() => handleAcceptSingle(issue)}
-                            className="h-7 text-xs gap-1 hover:border-emerald-500 hover:text-emerald-600 shrink-0"
-                          >
-                            <Check className="h-3 w-3" /> Apply
-                          </Button>
-                        </div>
-                      </CardContent>
-                    </Card>
-                  ))}
-                </div>
-              )}
-            </TabsContent>
-
-            {/* Compare Tab */}
-            <TabsContent value="compare" className="mt-4">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <Card>
-                  <CardHeader className="pb-2">
-                    <CardTitle className="text-xs font-semibold text-rose-500 uppercase tracking-wide">
-                      Original Text
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <pre className="font-mono text-xs whitespace-pre-wrap leading-relaxed text-muted-foreground">
-                      {input}
-                    </pre>
-                  </CardContent>
-                </Card>
-                <Card>
-                  <CardHeader className="pb-2">
-                    <CardTitle className="text-xs font-semibold text-emerald-500 uppercase tracking-wide">
-                      Polished Version
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <pre className="font-mono text-xs whitespace-pre-wrap leading-relaxed text-foreground">
-                      {output}
-                    </pre>
-                  </CardContent>
-                </Card>
-              </div>
-            </TabsContent>
-          </Tabs>
-        </div>
-      )}
-    </div>
+            </AnswerCard>
+          ))
+        : null}
+    </AiTool>
   );
 }

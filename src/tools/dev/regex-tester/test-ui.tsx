@@ -149,7 +149,7 @@ export function RegexTesterEngine() {
 
         {/* Quick Presets */}
         <div className="flex flex-wrap items-center gap-1.5 pt-1">
-          <span className="text-xs text-muted-foreground mr-1">Presets:</span>
+          <span className="text-[13px] text-muted-foreground mr-1">Presets:</span>
           {PRESET_PATTERNS.map((p) => (
             <button
               key={p.name}
@@ -158,7 +158,7 @@ export function RegexTesterEngine() {
                 setPattern(p.pattern);
                 setFlags(p.flags);
               }}
-              className="text-[11px] px-2 py-0.5 rounded-full bg-muted hover:bg-primary/10 hover:text-primary transition-colors border"
+              className="text-[13px] px-2 py-0.5 rounded-full bg-muted hover:bg-primary/10 hover:text-primary transition-colors border"
             >
               {p.name}
             </button>
@@ -177,7 +177,7 @@ export function RegexTesterEngine() {
               </Badge>
             )}
             {isClient && result?.data?.executionTimeMs !== undefined && (
-              <span className="text-xs text-muted-foreground flex items-center gap-1">
+              <span className="text-[13px] text-muted-foreground flex items-center gap-1">
                 <Clock className="h-3 w-3" /> {result.data.executionTimeMs} ms
               </span>
             )}
@@ -202,7 +202,7 @@ export function RegexTesterEngine() {
       {/* Highlighted Visual Overlay */}
       {result?.status === "success" && text && (
         <div className="space-y-2">
-          <Label className="text-xs font-semibold text-muted-foreground">Interactive Match Highlight</Label>
+          <Label className="text-[13px] font-semibold text-muted-foreground">Interactive Match Highlight</Label>
           <div className="p-3.5 rounded-lg border bg-muted/30 font-mono text-xs leading-relaxed whitespace-pre-wrap break-all max-h-48 overflow-y-auto select-text">
             {highlightedMarkup}
           </div>
@@ -249,13 +249,13 @@ export function RegexTesterEngine() {
                     <div className="col-span-4 text-muted-foreground">
                       {m.groups.length > 0 ? (
                         m.groups.map((g, gi) => (
-                          <span key={gi} className="inline-block bg-muted px-1.5 py-0.5 rounded mr-1 text-[11px]">
+                          <span key={gi} className="inline-block bg-muted px-1.5 py-0.5 rounded mr-1 text-[13px]">
                             {g.name ? `${g.name}: ` : `$${g.index}: `}
                             <strong>{g.value}</strong>
                           </span>
                         ))
                       ) : (
-                        <span className="text-[11px] italic">None</span>
+                        <span className="text-[13px] italic">None</span>
                       )}
                     </div>
                   </div>
@@ -266,14 +266,14 @@ export function RegexTesterEngine() {
 
           <TabsContent value="replace" className="space-y-3 pt-2">
             <div className="space-y-2">
-              <Label className="text-xs font-semibold">Replacement Pattern</Label>
+              <Label className="text-[13px] font-semibold">Replacement Pattern</Label>
               <Input
                 value={replacement}
                 onChange={(e) => setReplacement(e.target.value)}
                 placeholder="e.g. [REDACTED] or $1-$2"
                 className="font-mono text-xs"
               />
-              <p className="text-[11px] text-muted-foreground">
+              <p className="text-[13px] text-muted-foreground">
                 Supports standard tokens: <code className="bg-muted px-1 rounded">$1</code>,{" "}
                 <code className="bg-muted px-1 rounded">$2</code> for captured groups,{" "}
                 <code className="bg-muted px-1 rounded">$&amp;</code> for entire matched string.
@@ -282,7 +282,7 @@ export function RegexTesterEngine() {
 
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <Label className="text-xs font-semibold">Substitution Result</Label>
+                <Label className="text-[13px] font-semibold">Substitution Result</Label>
                 <Button
                   variant="outline"
                   size="sm"
@@ -315,7 +315,7 @@ export function RegexTesterEngine() {
                 return (
                   <div key={lang} className="border rounded-lg p-3 bg-muted/20 space-y-1.5">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-semibold">{title}</span>
+                      <span className="text-[13px] font-semibold">{title}</span>
                       <Button
                         variant="ghost"
                         size="sm"
@@ -326,7 +326,7 @@ export function RegexTesterEngine() {
                         Copy
                       </Button>
                     </div>
-                    <pre className="p-2 rounded bg-muted font-mono text-[11px] overflow-x-auto whitespace-pre-wrap">
+                    <pre className="p-2 rounded bg-muted font-mono text-[13px] overflow-x-auto whitespace-pre-wrap">
                       {code}
                     </pre>
                   </div>

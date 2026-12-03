@@ -1,3 +1,4 @@
+import { money, num, pct, type CalcDef } from "@/lib/calc/types";
 export interface AmortizationRow {
   period: number;
   payment: number;
@@ -141,3 +142,36 @@ export function calculateDetailedLoan(
     monthlySchedule,
   };
 }
+
+// ── Calculator template definition (src/lib/calc) ────────────────────────────
+
+export const def: CalcDef = {
+  fields: [
+    { key: "amount", label: "Loan amount", type: "number", default: 25000, min: 1 },
+    { key: "rate", label: "Interest rate", type: "number", default: 7, suffix: "%", min: 0, max: 60, help: "Annual rate" },
+    { key: "years", label: "Loan term", type: "number", default: 5, suffix: "yrs", min: 0.25, max: 50 },
+    { key: "extra", label: "Extra payment each month", type: "number", optional: true, min: 0, help: "Paying extra shortens the loan and cuts interest." },
+  ],
+  compute: (v) => {
+    const years = Math.round((v.years as number) * 12) / 12;
+    const extra = (v.extra as number | null) ?? 0;
+    const r = calculateDetailedLoan(v.amount as number, v.rate as number, years, extra);
+    const base = calculateDetailedLoan(v.amount as number, v.rate as number, years, 0);
+    const rows = [
+      { label: "Total interest", value: money(r.totalInterest, 2) },
+      { label: "Total of payments", value: money(r.totalPayment, 2) },
+      { label: "Interest share of total", value: pct(r.interestRatio, 0) },
+      { label: "Number of payments", value: num(r.totalPeriods, 0) },
+    ];
+    if (extra > 0) rows.push({ label: "Interest saved with extra payments", value: money(base.totalInterest - r.totalInterest, 2) }, { label: "Months saved", value: num(base.totalPeriods - r.totalPeriods, 0) });
+    return {
+      primary: { label: "Monthly payment", value: money(r.monthlyPayment + extra, 2), sub: extra > 0 ? `${money(r.monthlyPayment, 2)} + ${money(extra, 2)} extra` : undefined },
+      rows,
+      chart: { kind: "bars", labels: r.annualSchedule.map((a) => String(a.year)), series: [{ name: "Principal", values: r.annualSchedule.map((a) => a.principalPaid) }, { name: "Interest", values: r.annualSchedule.map((a) => a.interestPaid) }], format: "money" },
+      table: { head: ["Year", "Principal", "Interest", "Balance"], rows: r.annualSchedule.map((a) => [String(a.year), money(a.principalPaid), money(a.interestPaid), money(a.remainingBalance)]), caption: "Yearly breakdown" },
+    };
+  },
+  formulas: ["M = P\\,\\frac{r(1+r)^n}{(1+r)^n - 1}"],
+  method: "P is the amount borrowed, r the monthly rate (annual rate ÷ 12) and n the number of monthly payments. Each payment first covers that month's interest; the rest reduces the balance.",
+  disclaimer: "finance",
+};

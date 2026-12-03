@@ -162,7 +162,7 @@ export function SQLFormatterEngine() {
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="text-xs text-muted-foreground font-medium">Dialect:</span>
+          <span className="text-[13px] text-muted-foreground font-medium">Dialect:</span>
           <select
             value={dialect}
             onChange={(e) => setDialect(e.target.value as SQLDialect)}
@@ -278,7 +278,7 @@ export function SQLFormatterEngine() {
       </div>
 
       <div className="flex items-center gap-2">
-        <Button onClick={handleProcess} disabled={!input.trim() || isLoading} className="gap-2">
+        <Button onClick={handleProcess} disabled={!input.trim() || isLoading} title={!input.trim() ? "Enter some SQL first" : undefined} className="gap-2">
           {isLoading ? (
             <>
               <Loader2 className="h-4 w-4 animate-spin" /> Processing...
@@ -291,7 +291,7 @@ export function SQLFormatterEngine() {
         </Button>
       </div>
 
-      {error && <p className="text-xs text-destructive">{error}</p>}
+      {error && <p className="text-[13px] text-destructive">{error}</p>}
 
       {/* Lint notifications */}
       {lintNotes.length > 0 && (

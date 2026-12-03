@@ -320,13 +320,13 @@ export function ImageTextOverlayEngine() {
               <div className="flex items-center justify-between">
                 <div>
                   <h4 className="font-semibold text-sm">Overlay Mode</h4>
-                  <p className="text-xs text-muted-foreground">Select style preset</p>
+                  <p className="text-[13px] text-muted-foreground">Select style preset</p>
                 </div>
                 <div className="flex gap-1 p-1 bg-muted rounded-xl">
                   <Button
                     size="sm"
                     variant={mode === "meme" ? "default" : "ghost"}
-                    className="h-8 rounded-lg text-xs"
+                    className="h-8 rounded-lg text-[13px]"
                     onClick={() => {
                       setMode("meme");
                       setFontFamily("Impact, sans-serif");
@@ -337,7 +337,7 @@ export function ImageTextOverlayEngine() {
                   <Button
                     size="sm"
                     variant={mode === "banner" ? "default" : "ghost"}
-                    className="h-8 rounded-lg text-xs"
+                    className="h-8 rounded-lg text-[13px]"
                     onClick={() => {
                       setMode("banner");
                       setFontFamily("Inter, system-ui, sans-serif");
@@ -352,7 +352,7 @@ export function ImageTextOverlayEngine() {
               {mode === "meme" && (
                 <div className="space-y-3 pt-2 border-t">
                   <div>
-                    <Label className="text-xs font-medium">Top Caption</Label>
+                    <Label className="text-[13px] font-medium">Top Caption</Label>
                     <Input
                       value={topText}
                       onChange={(e) => setTopText(e.target.value)}
@@ -361,7 +361,7 @@ export function ImageTextOverlayEngine() {
                     />
                   </div>
                   <div>
-                    <Label className="text-xs font-medium">Bottom Caption</Label>
+                    <Label className="text-[13px] font-medium">Bottom Caption</Label>
                     <Input
                       value={bottomText}
                       onChange={(e) => setBottomText(e.target.value)}
@@ -370,7 +370,7 @@ export function ImageTextOverlayEngine() {
                     />
                   </div>
                   <div className="flex items-center justify-between pt-1">
-                    <Label htmlFor="uppercase-toggle" className="text-xs font-medium">
+                    <Label htmlFor="uppercase-toggle" className="text-[13px] font-medium">
                       All-Caps Uppercase
                     </Label>
                     <Switch id="uppercase-toggle" checked={isUppercase} onCheckedChange={setIsUppercase} />
@@ -382,7 +382,7 @@ export function ImageTextOverlayEngine() {
               {mode === "banner" && (
                 <div className="space-y-3 pt-2 border-t">
                   <div>
-                    <Label className="text-xs font-medium">Banner Text</Label>
+                    <Label className="text-[13px] font-medium">Banner Text</Label>
                     <Input
                       value={bannerText}
                       onChange={(e) => setBannerText(e.target.value)}
@@ -392,14 +392,14 @@ export function ImageTextOverlayEngine() {
                   </div>
 
                   <div>
-                    <Label className="text-xs font-medium">Position</Label>
+                    <Label className="text-[13px] font-medium">Position</Label>
                     <div className="grid grid-cols-3 gap-1.5 mt-1.5">
                       {POSITIONS.map((p) => (
                         <Button
                           key={p.value}
                           size="sm"
                           variant={position === p.value ? "default" : "outline"}
-                          className="h-7 text-[11px] rounded-lg"
+                          className="h-7 text-[13px] rounded-lg"
                           onClick={() => setPosition(p.value)}
                         >
                           {p.label}
@@ -410,7 +410,7 @@ export function ImageTextOverlayEngine() {
 
                   <div className="grid grid-cols-2 gap-3 pt-1">
                     <div>
-                      <Label className="text-xs font-medium">Background Color</Label>
+                      <Label className="text-[13px] font-medium">Background Color</Label>
                       <div className="flex items-center gap-2 mt-1">
                         <input
                           type="color"
@@ -418,14 +418,14 @@ export function ImageTextOverlayEngine() {
                           onChange={(e) => setBgColor(e.target.value)}
                           className="h-8 w-10 rounded-lg cursor-pointer border p-0.5 bg-background"
                         />
-                        <span className="text-xs text-muted-foreground uppercase">{bgColor}</span>
+                        <span className="text-[13px] text-muted-foreground uppercase">{bgColor}</span>
                       </div>
                     </div>
 
                     <div>
                       <div className="flex justify-between items-center mb-1">
-                        <Label className="text-xs font-medium">BG Opacity</Label>
-                        <span className="text-xs text-muted-foreground">{bgOpacity}%</span>
+                        <Label className="text-[13px] font-medium">BG Opacity</Label>
+                        <span className="text-[13px] text-muted-foreground">{bgOpacity}%</span>
                       </div>
                       <Slider
                         value={[bgOpacity]}
@@ -440,8 +440,8 @@ export function ImageTextOverlayEngine() {
                   <div className="grid grid-cols-2 gap-3">
                     <div>
                       <div className="flex justify-between items-center mb-1">
-                        <Label className="text-xs font-medium">Padding</Label>
-                        <span className="text-xs text-muted-foreground">{padding}px</span>
+                        <Label className="text-[13px] font-medium">Padding</Label>
+                        <span className="text-[13px] text-muted-foreground">{padding}px</span>
                       </div>
                       <Slider
                         value={[padding]}
@@ -453,8 +453,8 @@ export function ImageTextOverlayEngine() {
                     </div>
                     <div>
                       <div className="flex justify-between items-center mb-1">
-                        <Label className="text-xs font-medium">Corner Radius</Label>
-                        <span className="text-xs text-muted-foreground">{borderRadius}px</span>
+                        <Label className="text-[13px] font-medium">Corner Radius</Label>
+                        <span className="text-[13px] text-muted-foreground">{borderRadius}px</span>
                       </div>
                       <Slider
                         value={[borderRadius]}
@@ -472,12 +472,12 @@ export function ImageTextOverlayEngine() {
               <div className="space-y-3 pt-2 border-t">
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <Label className="text-xs font-medium">Font Family</Label>
+                    <Label className="text-[13px] font-medium">Font Family</Label>
                     <select
                       aria-label="Font Family Selection"
                       value={fontFamily}
                       onChange={(e) => setFontFamily(e.target.value)}
-                      className="mt-1 w-full text-xs rounded-xl border bg-background px-2.5 py-2"
+                      className="mt-1 w-full text-[13px] rounded-xl border bg-background px-2.5 py-2"
                     >
                       {FONTS.map((f) => (
                         <option key={f.value} value={f.value}>
@@ -489,7 +489,7 @@ export function ImageTextOverlayEngine() {
 
                   <div>
                     <div className="flex justify-between items-center mb-1">
-                      <Label className="text-xs font-medium">Size: {fontSize}px</Label>
+                      <Label className="text-[13px] font-medium">Size: {fontSize}px</Label>
                     </div>
                     <Slider
                       value={[fontSize]}
@@ -503,7 +503,7 @@ export function ImageTextOverlayEngine() {
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <Label className="text-xs font-medium">Text Color</Label>
+                    <Label className="text-[13px] font-medium">Text Color</Label>
                     <div className="flex items-center gap-2 mt-1">
                       <input
                         type="color"
@@ -511,14 +511,14 @@ export function ImageTextOverlayEngine() {
                         onChange={(e) => setTextColor(e.target.value)}
                         className="h-8 w-10 rounded-lg cursor-pointer border p-0.5 bg-background"
                       />
-                      <span className="text-xs text-muted-foreground uppercase">{textColor}</span>
+                      <span className="text-[13px] text-muted-foreground uppercase">{textColor}</span>
                     </div>
                   </div>
 
                   <div>
                     <div className="flex justify-between items-center mb-1">
-                      <Label className="text-xs font-medium">Stroke Outline</Label>
-                      <span className="text-xs text-muted-foreground">{strokeWidth}px</span>
+                      <Label className="text-[13px] font-medium">Stroke Outline</Label>
+                      <span className="text-[13px] text-muted-foreground">{strokeWidth}px</span>
                     </div>
                     <div className="flex items-center gap-2">
                       <input
@@ -543,14 +543,14 @@ export function ImageTextOverlayEngine() {
               {/* Actions & Export */}
               <div className="space-y-3 pt-3 border-t">
                 <div className="flex items-center justify-between">
-                  <Label className="text-xs font-medium">Format</Label>
+                  <Label className="text-[13px] font-medium">Format</Label>
                   <div className="flex gap-1">
                     {(["png", "jpeg", "webp"] as const).map((fmt) => (
                       <Button
                         key={fmt}
                         size="sm"
                         variant={exportFormat === fmt ? "default" : "outline"}
-                        className="h-7 text-xs px-2.5 rounded-lg uppercase"
+                        className="h-7 text-[13px] px-2.5 rounded-lg uppercase"
                         onClick={() => setExportFormat(fmt)}
                       >
                         {fmt}
@@ -583,14 +583,14 @@ export function ImageTextOverlayEngine() {
           {/* Canvas Live Preview */}
           <div className="lg:col-span-7 flex flex-col space-y-3">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-muted-foreground">
+              <span className="text-[13px] font-medium text-muted-foreground">
                 Live Interactive Canvas Preview
               </span>
               <div className="flex items-center gap-2">
-                <span className="text-xs text-muted-foreground">
+                <span className="text-[13px] text-muted-foreground">
                   {baseImage ? `${baseImage.naturalWidth} × ${baseImage.naturalHeight} px` : ""}
                 </span>
-                <Button variant="ghost" size="sm" onClick={handleReset} className="h-7 text-xs text-muted-foreground">
+                <Button variant="ghost" size="sm" onClick={handleReset} className="h-7 text-[13px] text-muted-foreground">
                   <Trash2 className="h-3.5 w-3.5 mr-1" /> Reset
                 </Button>
               </div>

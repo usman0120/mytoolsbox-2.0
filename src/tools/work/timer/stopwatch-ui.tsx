@@ -84,12 +84,7 @@ export function StopwatchEngine() {
     <div className="space-y-4">
       {/* Header bar */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 className="text-xl font-bold flex items-center gap-2">
-            <Timer className="h-5 w-5 text-primary" /> Precision Stopwatch
-          </h2>
-          <p className="text-sm text-muted-foreground">High-resolution timer with lap analysis and performance benchmarks</p>
-        </div>
+        <div />
         {analyzedLaps.length > 0 && (
           <Button variant="outline" size="sm" onClick={handleExportCSV} className="text-xs gap-1.5">
             <Download className="h-3.5 w-3.5" /> Export Laps CSV
@@ -175,8 +170,8 @@ export function StopwatchEngine() {
                       <tr key={lap.lapNumber} className={rowColor}>
                         <td className="py-2 px-3 font-medium">
                           #{lap.lapNumber}
-                          {lap.isFastest && <span className="ml-1 text-[10px]">⚡ Fastest</span>}
-                          {lap.isSlowest && <span className="ml-1 text-[10px]">🐢 Slowest</span>}
+                          {lap.isFastest && <span className="ml-1 text-[13px]">⚡ Fastest</span>}
+                          {lap.isSlowest && <span className="ml-1 text-[13px]">🐢 Slowest</span>}
                         </td>
                         <td className="py-2 px-3 text-right font-mono font-semibold">
                           {formatStopwatchTime(lap.lapTimeMs)}

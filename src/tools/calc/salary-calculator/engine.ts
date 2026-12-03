@@ -1,3 +1,4 @@
+import { money, num, pct, type CalcDef } from "@/lib/calc/types";
 // Salary & Paycheck Conversion Engine
 
 export type PayPeriod = "hourly" | "daily" | "weekly" | "biweekly" | "semimonthly" | "monthly" | "annual";
@@ -203,3 +204,57 @@ export function calculateSalary(
 function round(n: number): number {
   return Math.round(n * 100) / 100;
 }
+
+// ── Calculator template definition (src/lib/calc) ────────────────────────────
+
+export const def: CalcDef = {
+  fields: [
+    { key: "amount", label: "Pay amount", type: "number", default: 65000, min: 0 },
+    {
+      key: "period",
+      label: "Paid",
+      type: "select",
+      default: "annual",
+      options: [["hourly", "Per hour"], ["daily", "Per day"], ["weekly", "Per week"], ["biweekly", "Every two weeks"], ["semimonthly", "Twice a month"], ["monthly", "Per month"], ["annual", "Per year"]],
+    },
+    { key: "hours", label: "Hours per week", type: "number", default: 40, min: 1, max: 168 },
+    { key: "overtime", label: "Overtime hours per week", type: "number", optional: true, min: 0, max: 100, help: "Counted for hourly pay only." },
+    { key: "weeks", label: "Weeks worked per year", type: "number", default: 52, min: 1, max: 52 },
+    { key: "federal", label: "Federal tax rate", type: "number", default: 22, suffix: "%", min: 0, max: 60, help: "Your flat estimate; Social Security and Medicare are added automatically." },
+    { key: "state", label: "State tax rate", type: "number", default: 5, suffix: "%", min: 0, max: 30 },
+    { key: "k401", label: "401(k) contribution", type: "number", optional: true, suffix: "%", min: 0, max: 100 },
+    { key: "health", label: "Health insurance per month", type: "number", optional: true, min: 0 },
+    { key: "otherDed", label: "Other deductions per month", type: "number", optional: true, min: 0 },
+  ],
+  compute: (v) => {
+    const n = (k: string) => (v[k] as number | null) ?? 0;
+    const r = calculateSalary({
+      amount: v.amount as number,
+      period: v.period as PayPeriod,
+      hoursPerWeek: v.hours as number,
+      weeksPerYear: v.weeks as number,
+      overtimeHoursPerWeek: n("overtime"),
+      federalTaxRate: v.federal as number,
+      stateTaxRate: v.state as number,
+      retirement401kPercent: n("k401"),
+      healthInsuranceMonthly: n("health"),
+      otherDeductionsMonthly: n("otherDed"),
+    });
+    return {
+      primary: { label: "Take-home pay per year", value: money(r.netAnnual), sub: `${money(r.netMonthly)} a month, ${pct(r.takeHomePercentage, 1)} of gross` },
+      rows: [
+        { label: "Gross pay per year", value: money(r.grossAnnual) },
+        { label: "Federal tax", value: money(r.federalTax) },
+        { label: "State tax", value: money(r.stateTax) },
+        { label: "Social Security and Medicare", value: money(r.socialSecurity + r.medicare) },
+        { label: "Retirement, insurance and other", value: money(r.totalBenefitsAndDeductions) },
+        { label: "Hourly take-home", value: money(r.netHourly, 2) },
+      ],
+      chart: { kind: "bars", labels: ["Take-home", "Taxes", "Deductions"], series: [{ name: "Per year", values: [r.netAnnual, r.totalTaxes, r.totalBenefitsAndDeductions] }], format: "money" },
+      table: { head: ["Period", "Gross", "Taxes", "Deductions", "Take-home"], rows: r.schedule.map((s) => [s.period, money(s.gross, 2), money(s.taxes, 2), money(s.deductions, 2), money(s.net, 2)]) },
+    };
+  },
+  formulas: ["\\text{Take-home} = \\text{gross} - \\text{income taxes} - \\text{FICA} - \\text{deductions}"],
+  method: "Pay is scaled to a full year, then 401(k) and insurance come off before federal and state tax. Social Security (6.2% up to $168,600) and Medicare (1.45%) are added. Tax rates are flat estimates, not your exact bracket.",
+  disclaimer: "finance",
+};

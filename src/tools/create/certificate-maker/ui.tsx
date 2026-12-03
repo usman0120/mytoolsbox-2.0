@@ -334,46 +334,29 @@ export function CertificateMakerEngine() {
   return (
     <div className="space-y-6">
       {/* Top Command Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-4 p-4 rounded-2xl border bg-card/60 backdrop-blur-sm shadow-xs">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400">
-            <Award className="h-6 w-6" />
-          </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <h2 className="text-lg font-bold tracking-tight">Professional Credential & Certificate Studio</h2>
-              <Badge variant="outline" className="text-[10px] uppercase font-semibold text-blue-600 border-blue-500/30">
-                Vector High-Res
-              </Badge>
-            </div>
-            <p className="text-xs text-muted-foreground">
-              Design certificates of achievement, diplomas, and awards with vector seals, signatures, and instant export.
-            </p>
-          </div>
-        </div>
-
+      <div className="flex flex-wrap items-center justify-end gap-4 p-4 rounded-2xl border bg-card/60 backdrop-blur-sm shadow-xs">
         {/* Preset Selector & Downloads */}
         <div className="flex flex-wrap items-center gap-2">
           <Select onValueChange={(v: unknown) => v && loadPreset(String(v))}>
-            <SelectTrigger className="h-8 w-44 text-xs font-medium">
+            <SelectTrigger className="h-8 w-44 text-[13px] font-medium">
               <Sparkles className="h-3.5 w-3.5 mr-1 text-blue-500" />
               <span>Load Certificate Preset</span>
             </SelectTrigger>
             <SelectContent>
               {Object.entries(CERTIFICATE_PRESETS).map(([k, p]) => (
-                <SelectItem key={k} value={k} className="text-xs">
+                <SelectItem key={k} value={k} className="text-[13px]">
                   {p.label}
                 </SelectItem>
               ))}
             </SelectContent>
           </Select>
 
-          <Button size="sm" onClick={downloadPNG} className="h-8 text-xs gap-1.5 bg-blue-600 hover:bg-blue-700 text-white">
+          <Button size="sm" onClick={downloadPNG} className="h-8 text-[13px] gap-1.5 bg-blue-600 hover:bg-blue-700 text-white">
             <Download className="h-3.5 w-3.5" />
             Download PNG (1600x1100)
           </Button>
 
-          <Button variant="outline" size="sm" onClick={() => window.print()} className="h-8 text-xs gap-1.5">
+          <Button variant="outline" size="sm" onClick={() => window.print()} className="h-8 text-[13px] gap-1.5">
             <Printer className="h-3.5 w-3.5 text-muted-foreground" />
             Print Certificate
           </Button>
@@ -394,21 +377,21 @@ export function CertificateMakerEngine() {
             <CardContent className="space-y-3.5">
               {/* Template Style */}
               <div className="space-y-1">
-                <Label className="text-xs font-semibold">Visual Template Style</Label>
+                <Label className="text-[13px] font-semibold">Visual Template Style</Label>
                 <div className="grid grid-cols-2 gap-2">
                   {TEMPLATES.map((tpl) => (
                     <button
                       key={tpl.id}
                       type="button"
                       onClick={() => updateField("template", tpl.id)}
-                      className={`text-left p-2 rounded-lg border text-xs transition-all ${
+                      className={`text-left p-2 rounded-lg border text-[13px] transition-all ${
                         data.template === tpl.id
                           ? "border-blue-500 bg-blue-500/10 text-blue-700 dark:text-blue-300 font-semibold"
                           : "border-border hover:bg-muted text-muted-foreground"
                       }`}
                     >
                       <p className="font-medium truncate">{tpl.label}</p>
-                      <p className="text-[10px] text-muted-foreground truncate">{tpl.desc}</p>
+                      <p className="text-[13px] text-muted-foreground truncate">{tpl.desc}</p>
                     </button>
                   ))}
                 </div>
@@ -416,7 +399,7 @@ export function CertificateMakerEngine() {
 
               {/* Accent Color Palette */}
               <div className="space-y-1">
-                <Label className="text-xs font-semibold">Accent Theme Color</Label>
+                <Label className="text-[13px] font-semibold">Accent Theme Color</Label>
                 <div className="flex items-center gap-2 h-7">
                   {ACCENT_COLORS.map((col) => (
                     <button
@@ -434,60 +417,60 @@ export function CertificateMakerEngine() {
 
               {/* Organization */}
               <div className="space-y-1">
-                <Label className="text-xs">Issuing Organization / Institution</Label>
+                <Label className="text-[13px]">Issuing Organization / Institution</Label>
                 <Input
                   value={data.organization}
                   onChange={(e) => updateField("organization", e.target.value)}
-                  className="h-8 text-xs"
+                  className="h-8 text-[13px]"
                 />
               </div>
 
               {/* Certificate Title */}
               <div className="space-y-1">
-                <Label className="text-xs">Certificate Title</Label>
+                <Label className="text-[13px]">Certificate Title</Label>
                 <Input
                   value={data.title}
                   onChange={(e) => updateField("title", e.target.value)}
-                  className="h-8 text-xs font-semibold"
+                  className="h-8 text-[13px] font-semibold"
                 />
               </div>
 
               {/* Recipient Name */}
               <div className="space-y-1">
-                <Label className="text-xs">Recipient Full Name</Label>
+                <Label className="text-[13px]">Recipient Full Name</Label>
                 <Input
                   value={data.recipientName}
                   onChange={(e) => updateField("recipientName", e.target.value)}
-                  className="h-8 text-xs font-bold"
+                  className="h-8 text-[13px] font-bold"
                 />
               </div>
 
               {/* Description */}
               <div className="space-y-1">
-                <Label className="text-xs">Citation / Commendation Text</Label>
+                <Label className="text-[13px]">Citation / Commendation Text</Label>
                 <Textarea
                   value={data.description}
                   onChange={(e) => updateField("description", e.target.value)}
-                  className="min-h-16 text-xs"
+                  className="min-h-16 text-[13px]"
                 />
               </div>
 
               {/* Signatures Row */}
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1">
-                  <Label className="text-xs">Signatory Name</Label>
+                  <Label className="text-[13px]">Signatory Name</Label>
                   <Input
                     value={data.issuedBy}
                     onChange={(e) => updateField("issuedBy", e.target.value)}
-                    className="h-8 text-xs"
+                    className="h-8 text-[13px]"
                   />
                 </div>
                 <div className="space-y-1">
-                  <Label className="text-xs">Signatory Title</Label>
+                  <Label className="text-[13px]">Signatory Title</Label>
                   <Input
                     value={data.signatoryTitle}
                     onChange={(e) => updateField("signatoryTitle", e.target.value)}
-                    className="h-8 text-xs"
+                    className="h-8 text-[13px]"
                   />
                 </div>
               </div>
@@ -495,20 +478,20 @@ export function CertificateMakerEngine() {
               {/* Date & ID */}
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1">
-                  <Label className="text-xs">Conferral Date</Label>
+                  <Label className="text-[13px]">Conferral Date</Label>
                   <Input
                     type="date"
                     value={data.date}
                     onChange={(e) => updateField("date", e.target.value)}
-                    className="h-8 text-xs"
+                    className="h-8 text-[13px]"
                   />
                 </div>
                 <div className="space-y-1">
-                  <Label className="text-xs">Credential ID</Label>
+                  <Label className="text-[13px]">Credential ID</Label>
                   <Input
                     value={data.certificateId}
                     onChange={(e) => updateField("certificateId", e.target.value)}
-                    className="h-8 text-xs font-mono text-[11px]"
+                    className="h-8 text-[13px] font-mono text-[13px]"
                   />
                 </div>
               </div>
@@ -525,11 +508,11 @@ export function CertificateMakerEngine() {
                   <Eye className="h-4 w-4 text-blue-500" />
                   Live Credential Render
                 </CardTitle>
-                <CardDescription className="text-xs">
+                <CardDescription className="text-[13px]">
                   Pixel-perfect high-DPI canvas preview (auto-adjusts for print)
                 </CardDescription>
               </div>
-              <Button size="sm" variant="ghost" onClick={renderCertificate} className="h-7 text-xs gap-1">
+              <Button size="sm" variant="ghost" onClick={renderCertificate} className="h-7 text-[13px] gap-1">
                 <RefreshCw className="h-3 w-3" />
                 Redraw
               </Button>

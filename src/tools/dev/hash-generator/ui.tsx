@@ -131,7 +131,7 @@ export function HashGeneratorEngine() {
         {/* Tab 1: Text Hashing */}
         <TabsContent value="text" className="space-y-4 pt-3">
           <div className="space-y-2">
-            <Label className="text-xs font-medium">Input String</Label>
+            <Label className="text-[13px] font-medium">Input String</Label>
             <Textarea
               value={textInput}
               onChange={(e) => setTextInput(e.target.value)}
@@ -141,6 +141,7 @@ export function HashGeneratorEngine() {
             <Button
               onClick={calculateTextHashes}
               disabled={!textInput}
+              title={!textInput ? "Enter some text first" : undefined}
               className="w-full gap-2 text-xs"
               size="sm"
             >
@@ -150,7 +151,7 @@ export function HashGeneratorEngine() {
 
           {hashes && (
             <div className="space-y-2 pt-2">
-              <Label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              <Label className="text-[13px] font-semibold uppercase tracking-wider text-muted-foreground">
                 Digests & Checksums
               </Label>
               <div className="space-y-2">
@@ -164,16 +165,16 @@ export function HashGeneratorEngine() {
                           <div className="flex items-center gap-2">
                             <Badge
                               variant={algo.category === "secure" ? "default" : "secondary"}
-                              className="text-[10px] h-5"
+                              className="text-[13px] h-5"
                             >
                               {algo.label}
                             </Badge>
-                            <span className="text-[10px] text-muted-foreground">{algo.bits}-bit</span>
+                            <span className="text-[13px] text-muted-foreground">{algo.bits}-bit</span>
                           </div>
                           <Button
                             variant="ghost"
                             size="sm"
-                            className="h-6 gap-1 text-[11px]"
+                            className="h-6 gap-1 text-[13px]"
                             onClick={() => handleCopy(val, algo.id)}
                           >
                             {copiedKey === algo.id ? (
@@ -184,7 +185,7 @@ export function HashGeneratorEngine() {
                             Copy
                           </Button>
                         </div>
-                        <p className="font-mono text-xs break-all bg-muted/30 p-2 rounded select-all">
+                        <p className="font-mono text-[13px] break-all bg-muted/30 p-2 rounded select-all">
                           {val}
                         </p>
                       </CardContent>
@@ -205,10 +206,10 @@ export function HashGeneratorEngine() {
                 className="border-2 border-dashed rounded-xl p-8 cursor-pointer hover:border-primary/50 transition-colors"
               >
                 <Upload className="h-8 w-8 mx-auto mb-2 text-muted-foreground" />
-                <p className="font-medium text-xs">
+                <p className="font-medium text-[13px]">
                   {fileName ? `${fileName} (${(fileSize! / 1024).toFixed(1)} KB)` : "Choose or drop any file"}
                 </p>
-                <p className="text-[10px] text-muted-foreground mt-1">
+                <p className="text-[13px] text-muted-foreground mt-1">
                   100% Client-Side. File never leaves your browser.
                 </p>
               </div>
@@ -223,7 +224,7 @@ export function HashGeneratorEngine() {
 
           {fileHashes && (
             <div className="space-y-2">
-              <Label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              <Label className="text-[13px] font-semibold uppercase tracking-wider text-muted-foreground">
                 File Checksums
               </Label>
               {Object.entries(fileHashes).map(([name, val]) => (
@@ -234,7 +235,7 @@ export function HashGeneratorEngine() {
                       <Button
                         variant="ghost"
                         size="sm"
-                        className="h-6 gap-1 text-[11px]"
+                        className="h-6 gap-1 text-[13px]"
                         onClick={() => handleCopy(val, `file-${name}`)}
                       >
                         {copiedKey === `file-${name}` ? (
@@ -245,7 +246,7 @@ export function HashGeneratorEngine() {
                         Copy
                       </Button>
                     </div>
-                    <p className="font-mono text-xs break-all bg-muted/30 p-2 rounded select-all">
+                    <p className="font-mono text-[13px] break-all bg-muted/30 p-2 rounded select-all">
                       {val}
                     </p>
                   </CardContent>
@@ -260,7 +261,7 @@ export function HashGeneratorEngine() {
           <Card className="border">
             <CardContent className="p-4 space-y-3">
               <div>
-                <Label className="text-xs">Secret Key</Label>
+                <Label className="text-[13px]">Secret Key</Label>
                 <Input
                   value={hmacSecret}
                   onChange={(e) => setHmacSecret(e.target.value)}
@@ -270,7 +271,7 @@ export function HashGeneratorEngine() {
               </div>
 
               <div>
-                <Label className="text-xs">Message / Payload</Label>
+                <Label className="text-[13px]">Message / Payload</Label>
                 <Textarea
                   value={hmacMessage}
                   onChange={(e) => setHmacMessage(e.target.value)}
@@ -280,7 +281,7 @@ export function HashGeneratorEngine() {
               </div>
 
               <div className="flex gap-2 items-center">
-                <Label className="text-xs">Algorithm:</Label>
+                <Label className="text-[13px]">Algorithm:</Label>
                 {(["SHA-256", "SHA-512", "SHA-1"] as const).map((a) => (
                   <Button
                     key={a}
@@ -301,11 +302,11 @@ export function HashGeneratorEngine() {
               {hmacResult && (
                 <div className="space-y-1.5 pt-2 border-t">
                   <div className="flex items-center justify-between">
-                    <Label className="text-xs font-semibold">HMAC-{hmacAlgo} Signature</Label>
+                    <Label className="text-[13px] font-semibold">HMAC-{hmacAlgo} Signature</Label>
                     <Button
                       variant="ghost"
                       size="sm"
-                      className="h-6 gap-1 text-[11px]"
+                      className="h-6 gap-1 text-[13px]"
                       onClick={() => handleCopy(hmacResult, "hmac")}
                     >
                       {copiedKey === "hmac" ? (
@@ -316,7 +317,7 @@ export function HashGeneratorEngine() {
                       Copy
                     </Button>
                   </div>
-                  <p className="font-mono text-xs break-all bg-muted/40 p-2.5 rounded-lg select-all">
+                  <p className="font-mono text-[13px] break-all bg-muted/40 p-2.5 rounded-lg select-all">
                     {hmacResult}
                   </p>
                 </div>
@@ -331,7 +332,7 @@ export function HashGeneratorEngine() {
         <CardContent className="p-4 space-y-3">
           <div className="flex items-center gap-2">
             <ArrowDownUp className="h-4 w-4 text-primary" />
-            <Label className="text-xs font-semibold">Compare / Verify Two Hashes</Label>
+            <Label className="text-[13px] font-semibold">Compare / Verify Two Hashes</Label>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <Input

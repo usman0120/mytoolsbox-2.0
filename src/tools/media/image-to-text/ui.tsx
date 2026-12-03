@@ -236,10 +236,6 @@ export function ImageToTextOCREngine() {
           <div className="h-14 w-14 rounded-2xl bg-primary/10 text-primary flex items-center justify-center mx-auto mb-4">
             <FileText className="h-7 w-7" />
           </div>
-          <h3 className="font-semibold text-lg mb-1">Optical Character Recognition (OCR)</h3>
-          <p className="text-sm text-muted-foreground max-w-sm mx-auto mb-4">
-            Extract text from scanned documents, receipts, invoices, book pages, and screenshots into editable text.
-          </p>
           <Button variant="outline" className="rounded-xl shadow-xs">
             Browse Document or Image
           </Button>
@@ -261,13 +257,13 @@ export function ImageToTextOCREngine() {
               <div className="flex items-center justify-between">
                 <div>
                   <h4 className="font-semibold text-sm">OCR Engine Mode</h4>
-                  <p className="text-xs text-muted-foreground">Select transcription pipeline</p>
+                  <p className="text-[13px] text-muted-foreground">Select transcription pipeline</p>
                 </div>
                 <div className="flex gap-1 p-1 bg-muted rounded-xl">
                   <Button
                     size="sm"
                     variant={engineMode === "ai" ? "default" : "ghost"}
-                    className="h-8 rounded-lg text-xs"
+                    className="h-8 rounded-lg text-[13px]"
                     onClick={() => setEngineMode("ai")}
                   >
                     <Sparkles className="h-3.5 w-3.5 mr-1 text-yellow-500" /> AI Vision
@@ -275,7 +271,7 @@ export function ImageToTextOCREngine() {
                   <Button
                     size="sm"
                     variant={engineMode === "tesseract" ? "default" : "ghost"}
-                    className="h-8 rounded-lg text-xs"
+                    className="h-8 rounded-lg text-[13px]"
                     onClick={() => setEngineMode("tesseract")}
                   >
                     <Zap className="h-3.5 w-3.5 mr-1" /> Browser OCR
@@ -285,14 +281,14 @@ export function ImageToTextOCREngine() {
 
               {/* Language selection */}
               <div className="space-y-1.5 pt-2 border-t">
-                <Label className="text-xs font-medium flex items-center gap-1.5">
+                <Label className="text-[13px] font-medium flex items-center gap-1.5">
                   <Languages className="h-3.5 w-3.5" /> Document Language
                 </Label>
                 <select
                   aria-label="Document Language Selection"
                   value={language}
                   onChange={(e) => setLanguage(e.target.value)}
-                  className="w-full text-xs rounded-xl border bg-background px-3 py-2"
+                  className="w-full text-[13px] rounded-xl border bg-background px-3 py-2"
                 >
                   {LANGUAGES.map((l) => (
                     <option key={l.value} value={l.value}>
@@ -305,10 +301,10 @@ export function ImageToTextOCREngine() {
               {/* Pre-processing */}
               <div className="flex items-center justify-between pt-2 border-t">
                 <div className="space-y-0.5">
-                  <Label htmlFor="enhance-toggle" className="text-xs font-medium">
+                  <Label htmlFor="enhance-toggle" className="text-[13px] font-medium">
                     Auto-Binarize & Contrast Stretch
                   </Label>
-                  <p className="text-[11px] text-muted-foreground">Cleans faint or blurry document text</p>
+                  <p className="text-[13px] text-muted-foreground">Cleans faint or blurry document text</p>
                 </div>
                 <Switch id="enhance-toggle" checked={autoEnhance} onCheckedChange={setAutoEnhance} />
               </div>
@@ -328,9 +324,9 @@ export function ImageToTextOCREngine() {
 
             {/* Document Thumbnail Preview */}
             <div className="p-3 border rounded-2xl bg-card space-y-2">
-              <div className="flex items-center justify-between text-xs">
+              <div className="flex items-center justify-between text-[13px]">
                 <span className="font-medium text-muted-foreground truncate max-w-[200px]">{file.name}</span>
-                <Button variant="ghost" size="sm" onClick={handleReset} className="h-6 text-xs text-muted-foreground">
+                <Button variant="ghost" size="sm" onClick={handleReset} className="h-6 text-[13px] text-muted-foreground">
                   <Trash2 className="h-3.5 w-3.5 mr-1" /> Remove
                 </Button>
               </div>
@@ -350,7 +346,7 @@ export function ImageToTextOCREngine() {
                       <AlignLeft className="h-4 w-4 text-primary" /> Extracted Text Content
                     </h4>
                     {extractedText && (
-                      <p className="text-[11px] text-muted-foreground">
+                      <p className="text-[13px] text-muted-foreground">
                         {words} words · {chars} characters
                       </p>
                     )}
@@ -358,10 +354,10 @@ export function ImageToTextOCREngine() {
 
                   {extractedText && (
                     <div className="flex items-center gap-1.5">
-                      <Button size="sm" variant="outline" onClick={handleCleanFormatting} className="h-7 text-xs rounded-lg">
+                      <Button size="sm" variant="outline" onClick={handleCleanFormatting} className="h-7 text-[13px] rounded-lg">
                         Clean Layout
                       </Button>
-                      <Button size="sm" variant="outline" onClick={handleCopy} className="h-7 text-xs rounded-lg">
+                      <Button size="sm" variant="outline" onClick={handleCopy} className="h-7 text-[13px] rounded-lg">
                         {copied ? <Check className="h-3 w-3 mr-1 text-green-500" /> : <Copy className="h-3 w-3 mr-1" />}
                         {copied ? "Copied" : "Copy"}
                       </Button>
@@ -372,7 +368,7 @@ export function ImageToTextOCREngine() {
                 {isProcessing && (
                   <div className="py-20 text-center space-y-3">
                     <div className="h-9 w-9 border-3 border-primary border-t-transparent rounded-full animate-spin mx-auto" />
-                    <p className="font-medium text-xs text-foreground">{progressMsg}</p>
+                    <p className="font-medium text-[13px] text-foreground">{progressMsg}</p>
                     <div className="w-48 bg-muted rounded-full h-1.5 mx-auto overflow-hidden">
                       <div
                         className="bg-primary h-full transition-all duration-300"
@@ -385,7 +381,7 @@ export function ImageToTextOCREngine() {
                 {!isProcessing && !extractedText && (
                   <div className="py-24 text-center text-muted-foreground space-y-2">
                     <FileText className="h-10 w-10 mx-auto opacity-30" />
-                    <p className="text-xs">Click &quot;Extract Text Now&quot; to scan and transcribe this document.</p>
+                    <p className="text-[13px]">Click &quot;Extract Text Now&quot; to scan and transcribe this document.</p>
                   </div>
                 )}
 
@@ -393,7 +389,7 @@ export function ImageToTextOCREngine() {
                   <Textarea
                     value={extractedText}
                     onChange={(e) => setExtractedText(e.target.value)}
-                    className="min-h-[320px] rounded-xl text-xs font-mono leading-relaxed resize-none bg-background/80"
+                    className="min-h-[320px] rounded-xl text-[13px] font-mono leading-relaxed resize-none bg-background/80"
                     placeholder="Extracted text will appear here..."
                   />
                 )}
@@ -401,10 +397,10 @@ export function ImageToTextOCREngine() {
 
               {extractedText && (
                 <div className="flex gap-2 pt-3 border-t">
-                  <Button onClick={handleDownloadTxt} className="flex-1 rounded-xl gap-1.5 text-xs font-medium">
+                  <Button onClick={handleDownloadTxt} className="flex-1 rounded-xl gap-1.5 text-[13px] font-medium">
                     <Download className="h-4 w-4" /> Save as .TXT
                   </Button>
-                  <Button variant="outline" onClick={handleDownloadJson} className="rounded-xl gap-1.5 text-xs">
+                  <Button variant="outline" onClick={handleDownloadJson} className="rounded-xl gap-1.5 text-[13px]">
                     <FileCode className="h-4 w-4" /> Save as .JSON
                   </Button>
                 </div>

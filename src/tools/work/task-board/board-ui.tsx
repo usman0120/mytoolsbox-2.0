@@ -171,12 +171,7 @@ export function KanbanBoardEngine() {
     <div className="space-y-4">
       {/* Header bar */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 className="text-xl font-bold flex items-center gap-2">
-            <LayoutGrid className="h-5 w-5 text-primary" /> Kanban Board
-          </h2>
-          <p className="text-sm text-muted-foreground">Manage tasks visually with custom columns, priorities, and WIP limits</p>
-        </div>
+        <div />
         <div className="flex items-center gap-2">
           <Button variant="outline" size="sm" onClick={handleAddColumn} className="text-xs">
             <Plus className="h-3.5 w-3.5 mr-1" /> Add Column
@@ -316,10 +311,10 @@ export function KanbanBoardEngine() {
                       />
                     </div>
                     <div className="flex gap-2 justify-end pt-1">
-                      <Button variant="ghost" size="sm" onClick={() => setAddingToCol(null)} className="h-6 text-[10px]">
+                      <Button variant="ghost" size="sm" onClick={() => setAddingToCol(null)} className="h-6 text-[13px]">
                         Cancel
                       </Button>
-                      <Button size="sm" onClick={() => handleCreateCard(column.id)} className="h-6 text-[10px]">
+                      <Button size="sm" onClick={() => handleCreateCard(column.id)} className="h-6 text-[13px]">
                         Save Card
                       </Button>
                     </div>
@@ -340,7 +335,7 @@ export function KanbanBoardEngine() {
                     className="p-3 bg-card hover:border-primary/50 transition-colors shadow-xs cursor-grab active:cursor-grabbing text-xs space-y-2"
                   >
                     <div className="flex items-start justify-between gap-1">
-                      <p className="font-medium text-xs leading-snug">{card.title}</p>
+                      <p className="font-medium text-[13px] leading-snug">{card.title}</p>
                       <Button
                         variant="ghost"
                         size="icon"
@@ -352,7 +347,7 @@ export function KanbanBoardEngine() {
                     </div>
 
                     {card.description && (
-                      <p className="text-[11px] text-muted-foreground line-clamp-2 leading-relaxed">
+                      <p className="text-[13px] text-muted-foreground line-clamp-2 leading-relaxed">
                         {card.description}
                       </p>
                     )}
@@ -365,7 +360,7 @@ export function KanbanBoardEngine() {
                           </Badge>
                         )}
                         {card.dueDate && (
-                          <span className="text-[10px] text-muted-foreground flex items-center gap-0.5">
+                          <span className="text-[13px] text-muted-foreground flex items-center gap-0.5">
                             <Calendar className="h-2.5 w-2.5" /> {card.dueDate}
                           </span>
                         )}

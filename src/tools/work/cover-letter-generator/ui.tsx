@@ -1,71 +1,36 @@
 "use client";
 
-import { useState, useCallback } from "react";
-import {
-  FileText,
-  Download,
-  Copy,
-  Check,
-  Trash2,
-  User,
-  Building,
-  Sparkles,
-  Printer,
-} from "lucide-react";
+import { useState } from "react";
+import { Printer, UserRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Label } from "@/components/ui/label";
-import { Card, CardContent } from "@/components/ui/card";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { toast } from "sonner";
+import { AiTool } from "@/components/templates/ai-tool";
+import { AnswerCard, Choice } from "@/components/templates/answer-card";
 
-interface CoverLetterData {
+type Tone = "professional" | "enthusiastic" | "confident" | "creative";
+
+interface Profile {
   fullName: string;
   email: string;
   phone: string;
   location: string;
-  companyName: string;
   hiringManager: string;
-  jobTitle: string;
-  tone: "professional" | "enthusiastic" | "confident" | "creative";
-  opening: string;
-  body: string;
-  closing: string;
 }
 
-const STORAGE_KEY = "mytoolsbox-cover-letter";
+interface Letter {
+  id: string;
+  company: string;
+  text: string;
+}
 
-const SAMPLE_DATA: CoverLetterData = {
-  fullName: "Jordan Lee",
-  email: "jordan.lee@example.com",
-  phone: "+1 (415) 555-8921",
-  location: "San Francisco, CA",
-  companyName: "Stripe",
-  hiringManager: "Engineering Leadership Team",
-  jobTitle: "Staff Software Engineer",
-  tone: "professional",
-  opening:
-    "I am writing to express my strong interest in the [Job Title] role at [Company Name]. Having followed [Company Name]'s relentless pursuit of infrastructure elegance and developer productivity, I am eager to contribute my experience in high-throughput payment architectures and reliable distributed systems.",
-  body:
-    "Over the past seven years, I have specialized in building mission-critical services that process millions of transactions with strict consistency guarantees. At my previous company, I led the core checkout rewrite that increased checkout conversion by 4.2% while reducing 99th percentile API latency from 450ms to 85ms. I pride myself on establishing collaborative engineering cultures, authoring thorough design documents, and mentoring engineers to take autonomous ownership of scalable architectures.",
-  closing:
-    "I am enthusiastic about the opportunity to bring my architectural rigor and execution velocity to [Company Name]. Thank you for your time and thoughtful consideration. I look forward to the opportunity to discuss how my background aligns with your team's upcoming roadmaps.",
-};
-
-const DEFAULT_DATA: CoverLetterData = {
-  fullName: "",
-  email: "",
-  phone: "",
-  location: "",
-  companyName: "",
-  hiringManager: "",
-  jobTitle: "",
-  tone: "professional",
-  opening: "",
-  body: "",
-  closing: "",
-};
+const STORAGE_KEY = "mytoolsbox-cover-letter-profile";
+const EMPTY: Profile = { fullName: "", email: "", phone: "", location: "", hiringManager: "" };
+const EXAMPLES = ["Staff Software Engineer at Northwind", "Marketing Manager at Contoso", "Product Designer"];
+const TONES: { id: Tone; label: string }[] = [
+  { id: "professional", label: "Professional" },
+  { id: "enthusiastic", label: "Enthusiastic" },
+  { id: "confident", label: "Confident" },
+  { id: "creative", label: "Creative" },
+];
 
 const TONE_TEMPLATES: Record<string, { opening: string; body: string; closing: string }> = {
   professional: {
@@ -102,283 +67,145 @@ const TONE_TEMPLATES: Record<string, { opening: string; body: string; closing: s
   },
 };
 
-function loadData(): CoverLetterData | null {
+function loadProfile(): Profile {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    return raw ? JSON.parse(raw) : null;
+    return raw ? { ...EMPTY, ...JSON.parse(raw) } : EMPTY;
   } catch {
-    return null;
+    return EMPTY;
   }
 }
 
-function saveData(data: CoverLetterData) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+/** "Role at Company" -> parts. Without " at ", the whole text is the role. */
+function parseTarget(text: string): { jobTitle: string; company: string } {
+  const m = text.match(/^(.*?)\s+(?:at|@)\s+(.+)$/i);
+  return m ? { jobTitle: m[1].trim(), company: m[2].trim() } : { jobTitle: text.trim(), company: "" };
 }
 
+function buildLetter(p: Profile, tone: Tone, jobTitle: string, company: string): string {
+  const t = TONE_TEMPLATES[tone];
+  const fill = (s: string) => s.replace(/\[Job Title\]/g, jobTitle).replace(/\[Company Name\]/g, company || "your company");
+  const date = new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+  const contact = [p.email, p.phone, p.location].filter(Boolean).join("  •  ");
+  const name = p.fullName || "[Your Name]";
+  return [
+    name,
+    contact,
+    "",
+    date,
+    "",
+    company || "[Company Name]",
+    "",
+    p.hiringManager ? `Dear ${p.hiringManager},` : "Dear Hiring Team,",
+    "",
+    fill(t.opening),
+    "",
+    fill(t.body),
+    "",
+    fill(t.closing),
+    "",
+    "Sincerely,",
+    "",
+    name,
+  ].join("\n");
+}
+
+function printLetter(text: string) {
+  const win = window.open("", "_blank");
+  if (!win) return;
+  const safe = text.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  win.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Cover letter</title><style>body{font-family:Georgia,serif;max-width:720px;margin:40px auto;padding:20px;line-height:1.7;font-size:14px;color:#1e293b}pre{white-space:pre-wrap;font-family:inherit}</style></head><body><pre>${safe}</pre></body></html>`);
+  win.document.close();
+  win.focus();
+  setTimeout(() => win.print(), 300);
+}
+
+const FIELDS: { key: keyof Profile; label: string }[] = [
+  { key: "fullName", label: "Full name" },
+  { key: "email", label: "Email" },
+  { key: "phone", label: "Phone" },
+  { key: "location", label: "Location (City, State)" },
+  { key: "hiringManager", label: "Hiring manager or team (optional)" },
+];
+
+/** Cover letter generator: a letter from your role, company and tone. Details stay on your device. */
 export function CoverLetterGeneratorEngine() {
-  const [data, setData] = useState<CoverLetterData>(() => loadData() || SAMPLE_DATA);
-  const [activeTab, setActiveTab] = useState("edit");
-  const [copied, setCopied] = useState(false);
+  const [input, setInput] = useState("");
+  const [tone, setTone] = useState<Tone>("professional");
+  const [profile, setProfile] = useState<Profile>(loadProfile);
+  const [showProfile, setShowProfile] = useState(false);
+  const [letters, setLetters] = useState<Letter[]>([]);
 
-  const updateField = useCallback(
-    <K extends keyof CoverLetterData>(field: K, value: CoverLetterData[K]) => {
-      setData((prev) => {
-        const updated = { ...prev, [field]: value };
-        saveData(updated);
-        return updated;
-      });
-    },
-    []
-  );
-
-  const applyTemplate = useCallback((tone: CoverLetterData["tone"]) => {
-    const template = TONE_TEMPLATES[tone];
-    setData((prev) => {
-      const updated = { ...prev, tone, ...template };
-      saveData(updated);
-      return updated;
-    });
-    toast.success(`Applied ${tone} tone template!`);
-  }, []);
-
-  const generateLetter = useCallback((): string => {
-    const {
-      fullName,
-      email,
-      phone,
-      location,
-      companyName,
-      hiringManager,
-      jobTitle,
-      opening,
-      body,
-      closing,
-    } = data;
-    const date = new Date().toLocaleDateString("en-US", {
-      year: "numeric",
-      month: "long",
-      day: "numeric",
+  const setField = (k: keyof Profile, v: string) =>
+    setProfile((p) => {
+      const next = { ...p, [k]: v };
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+      } catch {
+        // Storage can be unavailable; the details just won't be remembered.
+      }
+      return next;
     });
 
-    const salutation = hiringManager ? `Dear ${hiringManager},` : "Dear Hiring Team,";
-
-    const replacePlaceholders = (text: string) =>
-      text
-        .replace(/\[Job Title\]/g, jobTitle || "[Job Title]")
-        .replace(/\[Company Name\]/g, companyName || "[Company Name]");
-
-    const processedOpening = replacePlaceholders(opening);
-    const processedBody = replacePlaceholders(body);
-    const processedClosing = replacePlaceholders(closing);
-
-    const contactInfo = [email, phone, location].filter(Boolean).join("  •  ");
-
-    return `${fullName || "[Your Name]"}
-${contactInfo}
-
-${date}
-
-To: The Hiring Team
-${companyName || "[Company Name]"}
-
-${salutation}
-
-${processedOpening}
-
-${processedBody}
-
-${processedClosing}
-
-Sincerely,
-
-${fullName || "[Your Name]"}`;
-  }, [data]);
-
-  const handlePrint = () => {
-    const letter = generateLetter();
-    const win = window.open("", "_blank");
-    if (win) {
-      win.document.write(`<!DOCTYPE html>
-<html>
-<head>
-<meta charset="UTF-8"><title>Cover Letter - ${data.fullName}</title>
-<style>
-@media print { body { padding: 0; } }
-body { font-family: -apple-system, system-ui, Georgia, serif; max-width: 720px; margin: 40px auto; padding: 20px; line-height: 1.7; font-size: 14px; color: #1e293b; }
-pre { white-space: pre-wrap; font-family: inherit; }
-</style>
-</head>
-<body><pre>${letter}</pre></body>
-</html>`);
-      win.document.close();
-      win.focus();
-      setTimeout(() => win.print(), 300);
-    }
+  const run = () => {
+    const { jobTitle, company } = parseTarget(input);
+    setLetters((l) => [...l, { id: `${Date.now()}`, company, text: buildLetter(profile, tone, jobTitle, company) }]);
+    setInput("");
   };
 
-  const handleDownload = useCallback(() => {
-    const text = generateLetter();
-    const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `cover-letter-${data.companyName?.replace(/\s+/g, "-").toLowerCase() || "untitled"}.txt`;
-    a.click();
-    URL.revokeObjectURL(url);
-    toast.success("Downloaded cover letter!");
-  }, [generateLetter, data.companyName]);
-
-  const handleCopy = useCallback(async () => {
-    await navigator.clipboard.writeText(generateLetter());
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-    toast.success("Copied to clipboard!");
-  }, [generateLetter]);
-
-  const handleLoadSample = () => {
-    setData(SAMPLE_DATA);
-    saveData(SAMPLE_DATA);
-    toast.success("Loaded sample cover letter!");
-  };
-
-  const handleReset = useCallback(() => {
-    setData(DEFAULT_DATA);
-    localStorage.removeItem(STORAGE_KEY);
-    toast.success("Cover letter cleared.");
-  }, []);
+  const profilePanel = showProfile ? (
+    <div className="grid gap-2 rounded-xl border bg-card p-4 sm:grid-cols-2">
+      {FIELDS.map((f) => (
+        <label key={f.key} className="text-[13px] text-muted-foreground">
+          {f.label}
+          <input
+            value={profile[f.key]}
+            onChange={(e) => setField(f.key, e.target.value)}
+            className="mt-1 h-9 w-full rounded-md border bg-background px-2 text-sm text-foreground"
+          />
+        </label>
+      ))}
+    </div>
+  ) : null;
 
   return (
-    <div className="space-y-5">
-      <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v ?? "")}>
-        <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b">
-          <TabsList>
-            <TabsTrigger value="edit" className="gap-1.5 text-xs">
-              <FileText className="h-3.5 w-3.5" /> Letter Editor
-            </TabsTrigger>
-            <TabsTrigger value="preview" className="gap-1.5 text-xs">
-              <User className="h-3.5 w-3.5" /> Formatted Preview
-            </TabsTrigger>
-          </TabsList>
-          <div className="flex items-center gap-1.5 flex-wrap">
-            <Button variant="outline" size="sm" onClick={handleLoadSample} className="gap-1 h-8 text-xs">
-              <Sparkles className="h-3.5 w-3.5 text-amber-500" /> Sample
-            </Button>
-            <Button variant="outline" size="sm" onClick={handlePrint} className="gap-1 h-8 text-xs">
-              <Printer className="h-3.5 w-3.5 text-primary" /> Print / PDF
-            </Button>
-            <Button variant="outline" size="sm" onClick={handleCopy} className="gap-1 h-8 text-xs">
-              {copied ? <Check className="h-3.5 w-3.5 text-emerald-500" /> : <Copy className="h-3.5 w-3.5" />} Copy
-            </Button>
-            <Button variant="outline" size="sm" onClick={handleDownload} className="gap-1 h-8 text-xs">
-              <Download className="h-3.5 w-3.5" /> Download
-            </Button>
-            <Button variant="ghost" size="sm" onClick={handleReset} className="gap-1 h-8 text-xs text-destructive">
-              <Trash2 className="h-3.5 w-3.5" /> Clear
-            </Button>
-          </div>
-        </div>
-
-        <TabsContent value="edit" className="mt-4 space-y-4">
-          {/* Tone Selector */}
-          <div className="flex items-center gap-2 flex-wrap">
-            <span className="text-xs font-semibold text-muted-foreground mr-1">Voice & Tone:</span>
-            {(["professional", "enthusiastic", "confident", "creative"] as const).map((t) => (
-              <Button
-                key={t}
-                variant={data.tone === t ? "default" : "outline"}
-                size="sm"
-                onClick={() => applyTemplate(t)}
-                className="capitalize text-xs h-7"
+    <AiTool
+      examples={EXAMPLES}
+      input={input}
+      onInput={setInput}
+      onSubmit={run}
+      busyLabel="Writing"
+      placeholder="Job title at Company, e.g. Designer at Contoso"
+      intro={profilePanel}
+      extras={
+        <>
+          <Choice label="Tone" value={tone} options={TONES} onChange={setTone} />
+          <Button type="button" size="sm" variant="ghost" className="gap-1.5" aria-pressed={showProfile} onClick={() => setShowProfile((v) => !v)}>
+            <UserRound className="size-4" /> Your details
+          </Button>
+        </>
+      }
+    >
+      {letters.length
+        ? [
+            profilePanel,
+            ...letters.map((l) => (
+              <AnswerCard
+                key={l.id}
+                title={l.company ? `Cover letter for ${l.company}` : "Cover letter"}
+                copyText={l.text}
+                filename={`cover-letter-${l.company.replace(/\s+/g, "-").toLowerCase() || "draft"}.txt`}
+                actions={
+                  <Button size="icon-sm" variant="ghost" aria-label="Print or save as PDF" onClick={() => printLetter(l.text)}>
+                    <Printer />
+                  </Button>
+                }
               >
-                {t}
-              </Button>
-            ))}
-          </div>
-
-          {/* Applicant & Job Information */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <Card className="shadow-xs">
-              <CardContent className="p-4 space-y-3">
-                <Label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                  Your Information
-                </Label>
-                <div className="space-y-2">
-                  <Input placeholder="Full Name" value={data.fullName} onChange={(e) => updateField("fullName", e.target.value)} className="h-8 text-xs" />
-                  <Input placeholder="Email Address" type="email" value={data.email} onChange={(e) => updateField("email", e.target.value)} className="h-8 text-xs" />
-                  <Input placeholder="Phone Number" value={data.phone} onChange={(e) => updateField("phone", e.target.value)} className="h-8 text-xs" />
-                  <Input placeholder="Location (City, State)" value={data.location} onChange={(e) => updateField("location", e.target.value)} className="h-8 text-xs" />
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card className="shadow-xs">
-              <CardContent className="p-4 space-y-3">
-                <Label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                  Target Company & Role
-                </Label>
-                <div className="space-y-2">
-                  <Input placeholder="Company Name (e.g. Stripe, Apple)" value={data.companyName} onChange={(e) => updateField("companyName", e.target.value)} className="h-8 text-xs font-semibold" />
-                  <Input placeholder="Target Job Title (e.g. Staff Engineer)" value={data.jobTitle} onChange={(e) => updateField("jobTitle", e.target.value)} className="h-8 text-xs font-semibold" />
-                  <Input placeholder="Hiring Manager / Team (optional)" value={data.hiringManager} onChange={(e) => updateField("hiringManager", e.target.value)} className="h-8 text-xs" />
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-
-          {/* Letter Body Sections */}
-          <Card className="shadow-xs">
-            <CardContent className="p-4 space-y-3">
-              <Label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                Opening Paragraph (Hook & Core Interest)
-              </Label>
-              <Textarea
-                placeholder="Hook the hiring manager and state the role you are targeting..."
-                className="min-h-20 text-xs leading-relaxed"
-                value={data.opening}
-                onChange={(e) => updateField("opening", e.target.value)}
-              />
-            </CardContent>
-          </Card>
-
-          <Card className="shadow-xs">
-            <CardContent className="p-4 space-y-3">
-              <Label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                Core Body Paragraphs (Achievements & Value Add)
-              </Label>
-              <Textarea
-                placeholder="Highlight 2-3 specific accomplishments with metrics, experience, and cultural alignment..."
-                className="min-h-32 text-xs leading-relaxed"
-                value={data.body}
-                onChange={(e) => updateField("body", e.target.value)}
-              />
-            </CardContent>
-          </Card>
-
-          <Card className="shadow-xs">
-            <CardContent className="p-4 space-y-3">
-              <Label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                Closing Paragraph & Call-to-Action
-              </Label>
-              <Textarea
-                placeholder="Reiterate interest and suggest next discussion steps..."
-                className="min-h-20 text-xs leading-relaxed"
-                value={data.closing}
-                onChange={(e) => updateField("closing", e.target.value)}
-              />
-            </CardContent>
-          </Card>
-        </TabsContent>
-
-        <TabsContent value="preview" className="mt-4">
-          <Card className="shadow-xs border">
-            <CardContent className="p-8 bg-card text-foreground">
-              <pre className="whitespace-pre-wrap font-sans text-xs leading-relaxed border p-6 rounded-xl bg-muted/20">
-                {generateLetter()}
-              </pre>
-            </CardContent>
-          </Card>
-        </TabsContent>
-      </Tabs>
-    </div>
+                <p className="text-sm leading-relaxed whitespace-pre-wrap">{l.text}</p>
+              </AnswerCard>
+            )),
+          ]
+        : null}
+    </AiTool>
   );
 }

@@ -346,13 +346,13 @@ export function ImageWatermarkerEngine() {
               <div className="flex items-center justify-between">
                 <div>
                   <h4 className="font-semibold text-sm">Watermark Type</h4>
-                  <p className="text-xs text-muted-foreground">Select text stamp or brand logo</p>
+                  <p className="text-[13px] text-muted-foreground">Select text stamp or brand logo</p>
                 </div>
                 <div className="flex gap-1 p-1 bg-muted rounded-xl">
                   <Button
                     size="sm"
                     variant={watermarkType === "text" ? "default" : "ghost"}
-                    className="h-8 rounded-lg text-xs"
+                    className="h-8 rounded-lg text-[13px]"
                     onClick={() => setWatermarkType("text")}
                   >
                     <Type className="h-3.5 w-3.5 mr-1" /> Text
@@ -360,7 +360,7 @@ export function ImageWatermarkerEngine() {
                   <Button
                     size="sm"
                     variant={watermarkType === "image" ? "default" : "ghost"}
-                    className="h-8 rounded-lg text-xs"
+                    className="h-8 rounded-lg text-[13px]"
                     onClick={() => setWatermarkType("image")}
                   >
                     <ImageIcon className="h-3.5 w-3.5 mr-1" /> Logo
@@ -372,7 +372,7 @@ export function ImageWatermarkerEngine() {
               {watermarkType === "text" && (
                 <div className="space-y-3.5 pt-2 border-t">
                   <div>
-                    <Label className="text-xs font-medium">Watermark Text</Label>
+                    <Label className="text-[13px] font-medium">Watermark Text</Label>
                     <Input
                       value={text}
                       onChange={(e) => setText(e.target.value)}
@@ -383,12 +383,12 @@ export function ImageWatermarkerEngine() {
 
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <Label className="text-xs font-medium">Font Family</Label>
+                      <Label className="text-[13px] font-medium">Font Family</Label>
                       <select
                         aria-label="Watermark Font Family"
                         value={fontFamily}
                         onChange={(e) => setFontFamily(e.target.value)}
-                        className="mt-1 w-full text-xs rounded-xl border bg-background px-2.5 py-2"
+                        className="mt-1 w-full text-[13px] rounded-xl border bg-background px-2.5 py-2"
                       >
                         {FONTS.map((f) => (
                           <option key={f.value} value={f.value}>
@@ -399,7 +399,7 @@ export function ImageWatermarkerEngine() {
                     </div>
 
                     <div>
-                      <Label className="text-xs font-medium">Color</Label>
+                      <Label className="text-[13px] font-medium">Color</Label>
                       <div className="flex items-center gap-2 mt-1">
                         <input
                           type="color"
@@ -407,15 +407,15 @@ export function ImageWatermarkerEngine() {
                           onChange={(e) => setTextColor(e.target.value)}
                           className="h-8 w-10 rounded-lg cursor-pointer border p-0.5 bg-background"
                         />
-                        <span className="text-xs text-muted-foreground uppercase">{textColor}</span>
+                        <span className="text-[13px] text-muted-foreground uppercase">{textColor}</span>
                       </div>
                     </div>
                   </div>
 
                   <div className="flex items-center justify-between">
-                    <Label className="text-xs font-medium">Font Size: {fontSize}px</Label>
+                    <Label className="text-[13px] font-medium">Font Size: {fontSize}px</Label>
                     <div className="flex items-center gap-2">
-                      <Label htmlFor="bold-toggle" className="text-xs text-muted-foreground">
+                      <Label htmlFor="bold-toggle" className="text-[13px] text-muted-foreground">
                         Bold
                       </Label>
                       <Switch id="bold-toggle" checked={isBold} onCheckedChange={setIsBold} />
@@ -435,7 +435,7 @@ export function ImageWatermarkerEngine() {
               {watermarkType === "image" && (
                 <div className="space-y-3.5 pt-2 border-t">
                   <div>
-                    <Label className="text-xs font-medium">Logo / Brand Image</Label>
+                    <Label className="text-[13px] font-medium">Logo / Brand Image</Label>
                     <div
                       className="mt-1.5 border-2 border-dashed rounded-xl p-3 text-center cursor-pointer hover:border-primary/40 transition-colors"
                       onClick={() => logoInputRef.current?.click()}
@@ -447,12 +447,12 @@ export function ImageWatermarkerEngine() {
                             alt="Logo preview"
                             className="h-10 max-w-[120px] object-contain rounded"
                           />
-                          <span className="text-xs text-muted-foreground font-medium">
+                          <span className="text-[13px] text-muted-foreground font-medium">
                             Change Logo
                           </span>
                         </div>
                       ) : (
-                        <p className="text-xs text-muted-foreground">Click to upload transparent PNG/SVG logo</p>
+                        <p className="text-[13px] text-muted-foreground">Click to upload transparent PNG/SVG logo</p>
                       )}
                       <input
                         ref={logoInputRef}
@@ -466,8 +466,8 @@ export function ImageWatermarkerEngine() {
 
                   <div>
                     <div className="flex justify-between items-center mb-1">
-                      <Label className="text-xs font-medium">Logo Size</Label>
-                      <span className="text-xs text-muted-foreground">{logoScale}% of width</span>
+                      <Label className="text-[13px] font-medium">Logo Size</Label>
+                      <span className="text-[13px] text-muted-foreground">{logoScale}% of width</span>
                     </div>
                     <Slider
                       value={[logoScale]}
@@ -483,10 +483,10 @@ export function ImageWatermarkerEngine() {
               {/* Position & Anchor Grid */}
               <div className="space-y-2 pt-2 border-t">
                 <div className="flex items-center justify-between">
-                  <Label className="text-xs font-medium flex items-center gap-1.5">
+                  <Label className="text-[13px] font-medium flex items-center gap-1.5">
                     <Grid className="h-3.5 w-3.5" /> Placement Anchor
                   </Label>
-                  <span className="text-[11px] text-muted-foreground capitalize">
+                  <span className="text-[13px] text-muted-foreground capitalize">
                     {position}
                   </span>
                 </div>
@@ -512,8 +512,8 @@ export function ImageWatermarkerEngine() {
               <div className="space-y-3 pt-2 border-t">
                 <div>
                   <div className="flex justify-between items-center mb-1">
-                    <Label className="text-xs font-medium">Opacity</Label>
-                    <span className="text-xs text-muted-foreground">{opacity}%</span>
+                    <Label className="text-[13px] font-medium">Opacity</Label>
+                    <span className="text-[13px] text-muted-foreground">{opacity}%</span>
                   </div>
                   <Slider
                     value={[opacity]}
@@ -526,10 +526,10 @@ export function ImageWatermarkerEngine() {
 
                 <div>
                   <div className="flex justify-between items-center mb-1">
-                    <Label className="text-xs font-medium flex items-center gap-1">
+                    <Label className="text-[13px] font-medium flex items-center gap-1">
                       <RotateCw className="h-3 w-3" /> Angle Rotation
                     </Label>
-                    <span className="text-xs text-muted-foreground">{rotation}°</span>
+                    <span className="text-[13px] text-muted-foreground">{rotation}°</span>
                   </div>
                   <Slider
                     value={[rotation]}
@@ -544,7 +544,7 @@ export function ImageWatermarkerEngine() {
                         key={ang}
                         size="sm"
                         variant={rotation === ang ? "default" : "outline"}
-                        className="h-6 text-[10px] px-2 rounded-md"
+                        className="h-6 text-[13px] px-2 rounded-md"
                         onClick={() => setRotation(ang)}
                       >
                         {ang}°
@@ -556,10 +556,10 @@ export function ImageWatermarkerEngine() {
                 {/* Tiling / Repeat */}
                 <div className="flex items-center justify-between pt-1">
                   <div className="space-y-0.5">
-                    <Label htmlFor="tiling-switch" className="text-xs font-medium flex items-center gap-1.5">
+                    <Label htmlFor="tiling-switch" className="text-[13px] font-medium flex items-center gap-1.5">
                       <Layers className="h-3.5 w-3.5" /> Full Image Pattern Tiling
                     </Label>
-                    <p className="text-[11px] text-muted-foreground">Repeat stamp repeatedly across canvas</p>
+                    <p className="text-[13px] text-muted-foreground">Repeat stamp repeatedly across canvas</p>
                   </div>
                   <Switch id="tiling-switch" checked={repeat} onCheckedChange={setRepeat} />
                 </div>
@@ -567,8 +567,8 @@ export function ImageWatermarkerEngine() {
                 {repeat && (
                   <div>
                     <div className="flex justify-between items-center mb-1">
-                      <Label className="text-xs font-medium">Pattern Spacing</Label>
-                      <span className="text-xs text-muted-foreground">{repeatSpacing}px</span>
+                      <Label className="text-[13px] font-medium">Pattern Spacing</Label>
+                      <span className="text-[13px] text-muted-foreground">{repeatSpacing}px</span>
                     </div>
                     <Slider
                       value={[repeatSpacing]}
@@ -584,14 +584,14 @@ export function ImageWatermarkerEngine() {
               {/* Export settings & Actions */}
               <div className="space-y-3 pt-3 border-t">
                 <div className="flex items-center justify-between">
-                  <Label className="text-xs font-medium">Export Format</Label>
+                  <Label className="text-[13px] font-medium">Export Format</Label>
                   <div className="flex gap-1">
                     {(["png", "jpeg", "webp"] as const).map((fmt) => (
                       <Button
                         key={fmt}
                         size="sm"
                         variant={exportFormat === fmt ? "default" : "outline"}
-                        className="h-7 text-xs px-2.5 rounded-lg uppercase"
+                        className="h-7 text-[13px] px-2.5 rounded-lg uppercase"
                         onClick={() => setExportFormat(fmt)}
                       >
                         {fmt}
@@ -622,10 +622,10 @@ export function ImageWatermarkerEngine() {
             </div>
 
             {statusMessage && (
-              <div className="p-3 bg-muted rounded-xl text-xs flex items-center justify-between">
+              <div className="p-3 bg-muted rounded-xl text-[13px] flex items-center justify-between">
                 <span>{statusMessage}</span>
                 {processedUrl && (
-                  <Button size="sm" variant="ghost" onClick={handleDownload} className="h-6 text-xs text-primary">
+                  <Button size="sm" variant="ghost" onClick={handleDownload} className="h-6 text-[13px] text-primary">
                     Save File
                   </Button>
                 )}
@@ -636,14 +636,14 @@ export function ImageWatermarkerEngine() {
           {/* Canvas Live Preview Panel */}
           <div className="order-first min-w-0 flex flex-col space-y-3 xl:col-start-1 xl:row-start-1">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-muted-foreground">
+              <span className="text-[13px] font-medium text-muted-foreground">
                 Live Interactive Canvas Preview
               </span>
               <div className="flex items-center gap-2">
-                <span className="text-xs text-muted-foreground">
+                <span className="text-[13px] text-muted-foreground">
                   {baseImage ? `${baseImage.naturalWidth} × ${baseImage.naturalHeight} px` : ""}
                 </span>
-                <Button variant="ghost" size="sm" onClick={handleReset} className="h-7 text-xs text-muted-foreground">
+                <Button variant="ghost" size="sm" onClick={handleReset} className="h-7 text-[13px] text-muted-foreground">
                   <Trash2 className="h-3.5 w-3.5 mr-1" /> Reset
                 </Button>
               </div>

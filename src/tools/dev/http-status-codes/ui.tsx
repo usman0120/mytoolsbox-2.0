@@ -113,9 +113,9 @@ export function HTTPStatusEngine() {
                   <div>
                     <h3 className="text-xl font-bold">{selectedCode.name}</h3>
                     <div className="flex items-center gap-2 mt-0.5">
-                      <span className="text-xs text-muted-foreground">{selectedCode.category}</span>
+                      <span className="text-[13px] text-muted-foreground">{selectedCode.category}</span>
                       {selectedCode.rfc && (
-                        <span className="text-[11px] font-mono bg-muted px-1.5 py-0.5 rounded text-muted-foreground">
+                        <span className="text-[13px] font-mono bg-muted px-1.5 py-0.5 rounded text-muted-foreground">
                           {selectedCode.rfc}
                         </span>
                       )}
@@ -153,7 +153,7 @@ export function HTTPStatusEngine() {
                 <TabsContent value="overview" className="space-y-3 pt-3">
                   {selectedCode.causes && (
                     <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/20 space-y-1.5">
-                      <span className="text-xs font-bold text-amber-700 dark:text-amber-300 flex items-center gap-1.5">
+                      <span className="text-[13px] font-bold text-amber-700 dark:text-amber-300 flex items-center gap-1.5">
                         <AlertTriangle className="h-3.5 w-3.5" /> Common Causes
                       </span>
                       <ul className="text-xs space-y-1 text-muted-foreground pl-4 list-disc">
@@ -166,7 +166,7 @@ export function HTTPStatusEngine() {
 
                   {selectedCode.solutions && (
                     <div className="p-3.5 rounded-xl bg-green-500/10 border border-green-500/20 space-y-1.5">
-                      <span className="text-xs font-bold text-green-700 dark:text-green-300 flex items-center gap-1.5">
+                      <span className="text-[13px] font-bold text-green-700 dark:text-green-300 flex items-center gap-1.5">
                         <Lightbulb className="h-3.5 w-3.5" /> Recommended Fixes
                       </span>
                       <ul className="text-xs space-y-1 text-muted-foreground pl-4 list-disc">
@@ -195,7 +195,7 @@ export function HTTPStatusEngine() {
                       ].map((snip) => (
                         <div key={snip.key} className="border rounded-lg p-2.5 bg-muted/20 space-y-1">
                           <div className="flex items-center justify-between">
-                            <span className="text-xs font-semibold">{snip.lang}</span>
+                            <span className="text-[13px] font-semibold">{snip.lang}</span>
                             <Button
                               variant="ghost"
                               size="sm"
@@ -210,7 +210,7 @@ export function HTTPStatusEngine() {
                               Copy
                             </Button>
                           </div>
-                          <pre className="p-2 rounded bg-muted font-mono text-[11px] overflow-x-auto whitespace-pre-wrap">
+                          <pre className="p-2 rounded bg-muted font-mono text-[13px] overflow-x-auto whitespace-pre-wrap">
                             {snip.code}
                           </pre>
                         </div>
@@ -231,7 +231,7 @@ export function HTTPStatusEngine() {
 
         {/* Scrollable Status Catalog List */}
         <div className="lg:col-span-5 space-y-1.5 max-h-140 overflow-y-auto pr-1">
-          <Label className="text-xs font-semibold text-muted-foreground block mb-1">
+          <Label className="text-[13px] font-semibold text-muted-foreground block mb-1">
             Status Codes ({filteredList.length})
           </Label>
 
@@ -252,8 +252,8 @@ export function HTTPStatusEngine() {
                     {item.code}
                   </span>
                   <div className="min-w-0">
-                    <p className="text-xs font-bold truncate text-foreground">{item.name}</p>
-                    <p className="text-[11px] text-muted-foreground truncate">{item.description}</p>
+                    <p className="text-[13px] font-bold truncate text-foreground">{item.name}</p>
+                    <p className="text-[13px] text-muted-foreground truncate">{item.description}</p>
                   </div>
                 </div>
                 <ChevronRight className={`h-4 w-4 shrink-0 transition-transform ${isSelected ? "text-primary translate-x-0.5" : "text-muted-foreground"}`} />

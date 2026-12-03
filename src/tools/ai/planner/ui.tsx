@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Calendar, Target, ListChecks, BookOpen, CheckCircle2, Sparkles, Download, Copy, RefreshCw, ChevronDown, ChevronUp, Clock, Users, DollarSign, ClipboardList } from "lucide-react";
+import { Calendar, Target, ListChecks, BookOpen, CheckCircle2, Sparkles, Copy, RefreshCw, ChevronDown, ChevronUp, Clock, Users, DollarSign, ClipboardList } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
@@ -227,15 +227,9 @@ export function AIPlanningEngine() {
   const progressPercent = checklist.length > 0 ? Math.round((completedCount / checklist.length) * 100) : 0;
 
   return (
-    <div className="space-y-6">
+    <div className="mx-auto max-w-[760px] space-y-6">
       {/* Input Card */}
       <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Sparkles className="h-5 w-5 text-yellow-500" />
-            AI Planning Assistant
-          </CardTitle>
-        </CardHeader>
         <CardContent className="space-y-4">
           <div className="space-y-2">
             <Label htmlFor="goal">What do you want to plan?</Label>
@@ -276,11 +270,11 @@ export function AIPlanningEngine() {
               </Select>
             </div>
           </div>
-          <Button onClick={handleGenerate} disabled={!goal.trim() || isGenerating} className="w-full" size="lg">
+          <Button onClick={handleGenerate} disabled={!goal.trim() || isGenerating} title={!goal.trim() ? "Describe what you want to plan first" : undefined} className="w-full" size="lg">
             {isGenerating ? (
-              <><RefreshCw className="h-4 w-4 mr-2 animate-spin" /> Generating Plan...</>
+              <><RefreshCw className="h-4 w-4 mr-2 animate-spin" /> Planning…</>
             ) : (
-              <><Sparkles className="h-4 w-4 mr-2" /> Generate AI Plan</>
+              <><Sparkles className="h-4 w-4 mr-2" /> Make my plan</>
             )}
           </Button>
           {error && <p className="text-sm text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/30 p-2 rounded">{error}</p>}
@@ -296,12 +290,11 @@ export function AIPlanningEngine() {
               <h2 className="text-xl font-bold">{plan.goal}</h2>
               <p className="text-sm text-muted-foreground flex items-center gap-2">
                 <Clock className="h-3.5 w-3.5" /> {plan.timeframe}
-                {usedAI && <Badge variant="secondary" className="text-xs">AI Generated</Badge>}
+                {usedAI && <Badge variant="secondary" className="text-[13px]">AI Generated</Badge>}
               </p>
             </div>
             <div className="flex gap-2">
               <Button variant="outline" size="sm" onClick={copyPlan}><Copy className="h-4 w-4 mr-1" /> Copy</Button>
-              <Button variant="outline" size="sm" onClick={() => {}}><Download className="h-4 w-4 mr-1" /> Export</Button>
             </div>
           </div>
 
@@ -335,10 +328,10 @@ export function AIPlanningEngine() {
                   <CardHeader className="pb-2">
                     <div className="flex items-center justify-between">
                       <CardTitle className="text-base flex items-center gap-2">
-                        <Badge variant="outline" className="text-xs">{i + 1}</Badge>
+                        <Badge variant="outline" className="text-[13px]">{i + 1}</Badge>
                         {milestone.title}
                       </CardTitle>
-                      <Badge variant="secondary" className="text-xs">{milestone.deadline}</Badge>
+                      <Badge variant="secondary" className="text-[13px]">{milestone.deadline}</Badge>
                     </div>
                   </CardHeader>
                   <CardContent>
@@ -371,7 +364,7 @@ export function AIPlanningEngine() {
                   {expandedWeeks.has(week.week) && (
                     <CardContent className="space-y-3">
                       <div>
-                        <p className="text-xs font-medium text-muted-foreground mb-1">Tasks</p>
+                        <p className="text-[13px] font-medium text-muted-foreground mb-1">Tasks</p>
                         <ul className="space-y-1">
                           {week.tasks.map((task, j) => (
                             <li key={j} className="text-sm flex items-start gap-2">
@@ -383,10 +376,10 @@ export function AIPlanningEngine() {
                       </div>
                       {week.resources.length > 0 && (
                         <div>
-                          <p className="text-xs font-medium text-muted-foreground mb-1">Resources</p>
+                          <p className="text-[13px] font-medium text-muted-foreground mb-1">Resources</p>
                           <div className="flex flex-wrap gap-1">
                             {week.resources.map((r, j) => (
-                              <Badge key={j} variant="outline" className="text-xs">{r}</Badge>
+                              <Badge key={j} variant="outline" className="text-[13px]">{r}</Badge>
                             ))}
                           </div>
                         </div>

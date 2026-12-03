@@ -116,13 +116,13 @@ export function EquationSolverEngine() {
 
       {/* Examples Bar */}
       <div className="flex flex-wrap items-center gap-1.5">
-        <span className="text-xs text-muted-foreground mr-1">Presets:</span>
+        <span className="text-[13px] text-muted-foreground mr-1">Presets:</span>
         {EXAMPLES.map(ex => (
           <Button
             key={ex.label}
             variant="outline"
             size="sm"
-            className="text-xs h-7"
+            className="text-[13px] h-7"
             onClick={() => loadExample(ex)}
           >
             {ex.label}
@@ -134,7 +134,7 @@ export function EquationSolverEngine() {
       <div className="p-4 rounded-xl border bg-card/60 space-y-3">
         {mode === "single" ? (
           <div>
-            <Label className="text-xs mb-1.5 block font-medium">Equation (in terms of x)</Label>
+            <Label className="text-[13px] mb-1.5 block font-medium">Equation (in terms of x)</Label>
             <div className="flex gap-2">
               <Input
                 value={singleEq}
@@ -147,7 +147,7 @@ export function EquationSolverEngine() {
                 <Equal className="h-4 w-4" /> Solve
               </Button>
             </div>
-            <p className="text-xs text-muted-foreground mt-1.5">
+            <p className="text-[13px] text-muted-foreground mt-1.5">
               Supports linear (ax + b = c), quadratic (ax^2 + bx + c = 0), and cubic (ax^3 + bx^2 + cx + d = 0).
             </p>
           </div>
@@ -155,7 +155,7 @@ export function EquationSolverEngine() {
           <div className="space-y-3">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <Label className="text-xs mb-1.5 block font-medium">Equation 1</Label>
+                <Label className="text-[13px] mb-1.5 block font-medium">Equation 1</Label>
                 <Input
                   value={eq1}
                   onChange={e => setEq1(e.target.value)}
@@ -164,7 +164,7 @@ export function EquationSolverEngine() {
                 />
               </div>
               <div>
-                <Label className="text-xs mb-1.5 block font-medium">Equation 2</Label>
+                <Label className="text-[13px] mb-1.5 block font-medium">Equation 2</Label>
                 <Input
                   value={eq2}
                   onChange={e => setEq2(e.target.value)}
@@ -181,7 +181,7 @@ export function EquationSolverEngine() {
           <div className="space-y-3">
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
-                <Label className="text-xs mb-1.5 block font-medium">Equation 1</Label>
+                <Label className="text-[13px] mb-1.5 block font-medium">Equation 1</Label>
                 <Input
                   value={eq1}
                   onChange={e => setEq1(e.target.value)}
@@ -190,7 +190,7 @@ export function EquationSolverEngine() {
                 />
               </div>
               <div>
-                <Label className="text-xs mb-1.5 block font-medium">Equation 2</Label>
+                <Label className="text-[13px] mb-1.5 block font-medium">Equation 2</Label>
                 <Input
                   value={eq2}
                   onChange={e => setEq2(e.target.value)}
@@ -199,7 +199,7 @@ export function EquationSolverEngine() {
                 />
               </div>
               <div>
-                <Label className="text-xs mb-1.5 block font-medium">Equation 3</Label>
+                <Label className="text-[13px] mb-1.5 block font-medium">Equation 3</Label>
                 <Input
                   value={eq3}
                   onChange={e => setEq3(e.target.value)}
@@ -235,7 +235,7 @@ export function EquationSolverEngine() {
             <Button
               variant="outline"
               size="sm"
-              className="h-8 text-xs gap-1.5"
+              className="h-8 text-[13px] gap-1.5"
               onClick={copySolution}
             >
               {copied ? <Check className="h-3.5 w-3.5 text-green-500" /> : <Copy className="h-3.5 w-3.5" />}
@@ -258,7 +258,7 @@ export function EquationSolverEngine() {
                     key={i}
                     className="p-3 rounded-lg border bg-background flex flex-col justify-center shadow-xs"
                   >
-                    <span className="text-xs text-muted-foreground font-mono">
+                    <span className="text-[13px] text-muted-foreground font-mono">
                       {solution.type === "quadratic" ? `Root ${i + 1}` : `Solution ${i + 1}`}
                     </span>
                     <span className="font-mono text-lg font-bold text-foreground mt-0.5">
@@ -281,21 +281,21 @@ export function EquationSolverEngine() {
               </CardHeader>
               <CardContent className="p-4 grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
                 <div className="p-2 rounded bg-muted/50 border">
-                  <span className="text-xs text-muted-foreground block">Discriminant (Δ)</span>
+                  <span className="text-[13px] text-muted-foreground block">Discriminant (Δ)</span>
                   <span className="font-mono font-bold text-base">{solution.properties.discriminant}</span>
                 </div>
                 <div className="p-2 rounded bg-muted/50 border">
-                  <span className="text-xs text-muted-foreground block">Vertex (h, k)</span>
+                  <span className="text-[13px] text-muted-foreground block">Vertex (h, k)</span>
                   <span className="font-mono font-bold text-base">
                     ({solution.properties.vertex?.x}, {solution.properties.vertex?.y})
                   </span>
                 </div>
                 <div className="p-2 rounded bg-muted/50 border">
-                  <span className="text-xs text-muted-foreground block">Axis of Symmetry</span>
+                  <span className="text-[13px] text-muted-foreground block">Axis of Symmetry</span>
                   <span className="font-mono font-bold text-base">x = {solution.properties.axisOfSymmetry}</span>
                 </div>
                 <div className="p-2 rounded bg-muted/50 border">
-                  <span className="text-xs text-muted-foreground block">y-Intercept</span>
+                  <span className="text-[13px] text-muted-foreground block">y-Intercept</span>
                   <span className="font-mono font-bold text-base">y = {solution.properties.yIntercept}</span>
                 </div>
               </CardContent>
@@ -311,7 +311,7 @@ export function EquationSolverEngine() {
               <CardContent className="p-4 space-y-2.5">
                 {solution.steps.map((step, i) => (
                   <div key={i} className="flex gap-2.5 text-sm items-start">
-                    <div className="h-5 w-5 rounded-full bg-muted flex items-center justify-center text-xs font-mono shrink-0 mt-0.5 text-muted-foreground">
+                    <div className="h-5 w-5 rounded-full bg-muted flex items-center justify-center text-[13px] font-mono shrink-0 mt-0.5 text-muted-foreground">
                       {i + 1}
                     </div>
                     <span className="font-mono leading-relaxed text-foreground/90">{step}</span>

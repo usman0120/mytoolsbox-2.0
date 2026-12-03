@@ -484,7 +484,7 @@ export function PdfEditorEngine() {
           {tool === "sign" && pending && <span className="text-muted-foreground">Click a page to place your signature.</span>}
           {tool === "erase" && <span className="text-muted-foreground">Click an edit to remove it.</span>}
           {tool === "highlight" && <span className="text-muted-foreground">Drag over the text to highlight.</span>}
-          <span className="ml-auto text-xs text-muted-foreground">
+          <span className="ml-auto text-[13px] text-muted-foreground">
             {file?.name} · {pages.length} {pages.length === 1 ? "page" : "pages"} · {edits.length} {edits.length === 1 ? "edit" : "edits"}
           </span>
         </div>
@@ -529,7 +529,7 @@ export function PdfEditorEngine() {
                 </svg>
               )}
             </div>
-            <figcaption className="text-center text-xs text-muted-foreground">Page {index + 1}</figcaption>
+            <figcaption className="text-center text-[13px] text-muted-foreground">Page {index + 1}</figcaption>
           </figure>
         ))}
       </div>

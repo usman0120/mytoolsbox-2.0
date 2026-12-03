@@ -77,7 +77,7 @@ export function ColorConverterEngine() {
             {/* Input & Quick Actions */}
             <div className="flex-1 space-y-2 w-full">
               <div className="flex items-center justify-between">
-                <Label className="text-xs font-semibold">Enter Color (HEX, RGB, HSL, or Name)</Label>
+                <Label className="text-[13px] font-semibold">Enter Color (HEX, RGB, HSL, or Name)</Label>
                 <Button
                   variant="ghost"
                   size="sm"
@@ -99,7 +99,7 @@ export function ColorConverterEngine() {
 
               {/* Swatches */}
               <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                <span className="text-[11px] text-muted-foreground mr-1">Palette:</span>
+                <span className="text-[13px] text-muted-foreground mr-1">Palette:</span>
                 {PRESET_SWATCHES.map((swatch) => (
                   <button
                     key={swatch}
@@ -148,10 +148,10 @@ export function ColorConverterEngine() {
                   <Card key={item.key} className="bg-muted/20">
                     <CardContent className="p-3 flex items-center justify-between">
                       <div className="min-w-0 pr-2">
-                        <span className="text-[10px] font-semibold text-muted-foreground uppercase block">
+                        <span className="text-[13px] font-semibold text-muted-foreground uppercase block">
                           {item.label}
                         </span>
-                        <span className="font-mono text-xs font-bold truncate block">{item.val}</span>
+                        <span className="font-mono text-[13px] font-bold truncate block">{item.val}</span>
                       </div>
                       <Button
                         size="icon"
@@ -184,7 +184,7 @@ export function ColorConverterEngine() {
                   <Card key={item.key} className="bg-muted/20">
                     <CardContent className="p-3 space-y-1.5">
                       <div className="flex items-center justify-between">
-                        <span className="text-xs font-semibold text-muted-foreground">{item.lang}</span>
+                        <span className="text-[13px] font-semibold text-muted-foreground">{item.lang}</span>
                         <Button
                           size="sm"
                           variant="ghost"
@@ -199,7 +199,7 @@ export function ColorConverterEngine() {
                           Copy
                         </Button>
                       </div>
-                      <pre className="p-2 rounded bg-muted font-mono text-[11px] overflow-x-auto">
+                      <pre className="p-2 rounded bg-muted font-mono text-[13px] overflow-x-auto">
                         {item.code}
                       </pre>
                     </CardContent>
@@ -214,7 +214,7 @@ export function ColorConverterEngine() {
               <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                 <Card>
                   <CardContent className="p-3 space-y-2">
-                    <span className="text-xs font-semibold text-muted-foreground block">
+                    <span className="text-[13px] font-semibold text-muted-foreground block">
                       Complementary (180°)
                     </span>
                     <button
@@ -230,7 +230,7 @@ export function ColorConverterEngine() {
 
                 <Card>
                   <CardContent className="p-3 space-y-2">
-                    <span className="text-xs font-semibold text-muted-foreground block">
+                    <span className="text-[13px] font-semibold text-muted-foreground block">
                       Analogous (±30°)
                     </span>
                     <div className="grid grid-cols-2 gap-2">
@@ -251,7 +251,7 @@ export function ColorConverterEngine() {
 
                 <Card>
                   <CardContent className="p-3 space-y-2">
-                    <span className="text-xs font-semibold text-muted-foreground block">
+                    <span className="text-[13px] font-semibold text-muted-foreground block">
                       Triadic (±120°)
                     </span>
                     <div className="grid grid-cols-2 gap-2">
@@ -273,7 +273,7 @@ export function ColorConverterEngine() {
 
               {/* Tints & Shades */}
               <div className="space-y-2">
-                <span className="text-xs font-semibold text-muted-foreground block">
+                <span className="text-[13px] font-semibold text-muted-foreground block">
                   Tints & Shades Palette (Click to select)
                 </span>
                 <div className="grid grid-cols-6 gap-2">
@@ -283,7 +283,7 @@ export function ColorConverterEngine() {
                         key={idx}
                         type="button"
                         onClick={() => setInput(swatch)}
-                        className="h-12 rounded-lg border flex flex-col justify-end p-1.5 font-mono text-[10px] font-bold shadow-sm hover:scale-105 transition-transform truncate"
+                        className="h-12 rounded-lg border flex flex-col justify-end p-1.5 font-mono text-[13px] font-bold shadow-sm hover:scale-105 transition-transform truncate"
                         style={{ backgroundColor: swatch }}
                         title={swatch}
                       >

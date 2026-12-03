@@ -210,10 +210,6 @@ export function ImageBlurSharpenEngine() {
           <div className="h-14 w-14 rounded-2xl bg-primary/10 text-primary flex items-center justify-center mx-auto mb-4">
             <Focus className="h-7 w-7" />
           </div>
-          <h3 className="font-semibold text-lg mb-1">Blur, Sharpen & Enhance Images</h3>
-          <p className="text-sm text-muted-foreground max-w-sm mx-auto mb-4">
-            Crisp up soft photos, apply smooth Gaussian background blur, or create cinematic vignettes.
-          </p>
           <Button variant="outline" className="rounded-xl shadow-xs">
             Browse Image
           </Button>
@@ -234,7 +230,7 @@ export function ImageBlurSharpenEngine() {
             <div className="p-5 rounded-2xl border bg-card/60 backdrop-blur-sm space-y-4">
               <div>
                 <h4 className="font-semibold text-sm">Select Filter</h4>
-                <p className="text-xs text-muted-foreground">Choose convolution or blur effect</p>
+                <p className="text-[13px] text-muted-foreground">Choose convolution or blur effect</p>
               </div>
 
               <div className="space-y-2">
@@ -250,8 +246,8 @@ export function ImageBlurSharpenEngine() {
                   >
                     <span className="text-xl shrink-0">{f.icon}</span>
                     <div className="flex-1 min-w-0">
-                      <p className="font-medium text-xs text-foreground">{f.label}</p>
-                      <p className="text-[11px] text-muted-foreground truncate">{f.desc}</p>
+                      <p className="font-medium text-[13px] text-foreground">{f.label}</p>
+                      <p className="text-[13px] text-muted-foreground truncate">{f.desc}</p>
                     </div>
                   </button>
                 ))}
@@ -260,8 +256,8 @@ export function ImageBlurSharpenEngine() {
               {/* Intensity Slider */}
               <div className="space-y-2 pt-2 border-t">
                 <div className="flex justify-between items-center">
-                  <Label className="text-xs font-medium">Filter Intensity</Label>
-                  <span className="text-xs text-muted-foreground">Level {intensity}</span>
+                  <Label className="text-[13px] font-medium">Filter Intensity</Label>
+                  <span className="text-[13px] text-muted-foreground">Level {intensity}</span>
                 </div>
                 <Slider
                   value={[intensity]}
@@ -270,7 +266,7 @@ export function ImageBlurSharpenEngine() {
                   step={1}
                   onValueChange={(val) => setIntensity(Array.isArray(val) ? val[0] : (val as number))}
                 />
-                <div className="flex justify-between text-[10px] text-muted-foreground pt-0.5">
+                <div className="flex justify-between text-[13px] text-muted-foreground pt-0.5">
                   <span>Subtle</span>
                   <span>Moderate</span>
                   <span>Intense</span>
@@ -280,14 +276,14 @@ export function ImageBlurSharpenEngine() {
               {/* Actions & Export */}
               <div className="space-y-3 pt-3 border-t">
                 <div className="flex items-center justify-between">
-                  <Label className="text-xs font-medium">Format</Label>
+                  <Label className="text-[13px] font-medium">Format</Label>
                   <div className="flex gap-1">
                     {(["png", "jpeg", "webp"] as const).map((fmt) => (
                       <Button
                         key={fmt}
                         size="sm"
                         variant={exportFormat === fmt ? "default" : "outline"}
-                        className="h-7 text-xs px-2.5 rounded-lg uppercase"
+                        className="h-7 text-[13px] px-2.5 rounded-lg uppercase"
                         onClick={() => setExportFormat(fmt)}
                       >
                         {fmt}
@@ -321,13 +317,13 @@ export function ImageBlurSharpenEngine() {
           <div className="lg:col-span-7 flex flex-col space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <span className="text-xs font-medium text-muted-foreground">
+                <span className="text-[13px] font-medium text-muted-foreground">
                   Live Canvas Preview
                 </span>
                 <Button
                   size="sm"
                   variant={showOriginal ? "secondary" : "outline"}
-                  className="h-7 text-xs rounded-lg gap-1"
+                  className="h-7 text-[13px] rounded-lg gap-1"
                   onMouseDown={() => setShowOriginal(true)}
                   onMouseUp={() => setShowOriginal(false)}
                   onTouchStart={() => setShowOriginal(true)}
@@ -340,10 +336,10 @@ export function ImageBlurSharpenEngine() {
               </div>
 
               <div className="flex items-center gap-2">
-                <span className="text-xs text-muted-foreground">
+                <span className="text-[13px] text-muted-foreground">
                   {baseImage ? `${baseImage.naturalWidth} × ${baseImage.naturalHeight} px` : ""}
                 </span>
-                <Button variant="ghost" size="sm" onClick={handleReset} className="h-7 text-xs text-muted-foreground">
+                <Button variant="ghost" size="sm" onClick={handleReset} className="h-7 text-[13px] text-muted-foreground">
                   <Trash2 className="h-3.5 w-3.5 mr-1" /> Reset
                 </Button>
               </div>

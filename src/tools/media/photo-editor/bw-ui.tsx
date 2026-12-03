@@ -241,10 +241,6 @@ export function ImageGrayscaleEngine() {
           <div className="h-14 w-14 rounded-2xl bg-primary/10 text-primary flex items-center justify-center mx-auto mb-4">
             <Palette className="h-7 w-7" />
           </div>
-          <h3 className="font-semibold text-lg mb-1">Convert Image to Grayscale & B&W</h3>
-          <p className="text-sm text-muted-foreground max-w-sm mx-auto mb-4">
-            Professional monochrome, vintage sepia, film noir, and architectural cyanotype styles.
-          </p>
           <Button variant="outline" className="rounded-xl shadow-xs">
             Browse Image
           </Button>
@@ -265,7 +261,7 @@ export function ImageGrayscaleEngine() {
             <div className="p-5 rounded-2xl border bg-card/60 backdrop-blur-sm space-y-4">
               <div>
                 <h4 className="font-semibold text-sm">Monochrome Presets</h4>
-                <p className="text-xs text-muted-foreground">Select historical or artistic toning</p>
+                <p className="text-[13px] text-muted-foreground">Select historical or artistic toning</p>
               </div>
 
               <div className="space-y-2">
@@ -281,8 +277,8 @@ export function ImageGrayscaleEngine() {
                   >
                     <div className={`h-8 w-8 rounded-lg shrink-0 ${m.tone} border border-white/20 shadow-xs`} />
                     <div className="flex-1 min-w-0">
-                      <p className="font-medium text-xs text-foreground">{m.label}</p>
-                      <p className="text-[11px] text-muted-foreground truncate">{m.desc}</p>
+                      <p className="font-medium text-[13px] text-foreground">{m.label}</p>
+                      <p className="text-[13px] text-muted-foreground truncate">{m.desc}</p>
                     </div>
                   </button>
                 ))}
@@ -290,14 +286,14 @@ export function ImageGrayscaleEngine() {
 
               {/* Tonal Fine-tuning sliders */}
               <div className="space-y-3 pt-3 border-t">
-                <h5 className="font-semibold text-xs flex items-center gap-1.5">
+                <h5 className="font-semibold text-[13px] flex items-center gap-1.5">
                   <Sliders className="h-3.5 w-3.5" /> Darkroom Tone Adjustments
                 </h5>
 
                 <div>
                   <div className="flex justify-between items-center mb-1">
-                    <Label className="text-xs font-medium">Contrast</Label>
-                    <span className="text-xs text-muted-foreground">{contrast > 0 ? `+${contrast}` : contrast}</span>
+                    <Label className="text-[13px] font-medium">Contrast</Label>
+                    <span className="text-[13px] text-muted-foreground">{contrast > 0 ? `+${contrast}` : contrast}</span>
                   </div>
                   <Slider
                     value={[contrast]}
@@ -310,8 +306,8 @@ export function ImageGrayscaleEngine() {
 
                 <div>
                   <div className="flex justify-between items-center mb-1">
-                    <Label className="text-xs font-medium">Exposure / Brightness</Label>
-                    <span className="text-xs text-muted-foreground">{brightness > 0 ? `+${brightness}` : brightness}</span>
+                    <Label className="text-[13px] font-medium">Exposure / Brightness</Label>
+                    <span className="text-[13px] text-muted-foreground">{brightness > 0 ? `+${brightness}` : brightness}</span>
                   </div>
                   <Slider
                     value={[brightness]}
@@ -324,10 +320,10 @@ export function ImageGrayscaleEngine() {
 
                 <div>
                   <div className="flex justify-between items-center mb-1">
-                    <Label className="text-xs font-medium flex items-center gap-1">
+                    <Label className="text-[13px] font-medium flex items-center gap-1">
                       <Camera className="h-3 w-3" /> Film Grain Noise
                     </Label>
-                    <span className="text-xs text-muted-foreground">{grain}%</span>
+                    <span className="text-[13px] text-muted-foreground">{grain}%</span>
                   </div>
                   <Slider
                     value={[grain]}
@@ -342,14 +338,14 @@ export function ImageGrayscaleEngine() {
               {/* Export format & actions */}
               <div className="space-y-3 pt-3 border-t">
                 <div className="flex items-center justify-between">
-                  <Label className="text-xs font-medium">Format</Label>
+                  <Label className="text-[13px] font-medium">Format</Label>
                   <div className="flex gap-1">
                     {(["png", "jpeg", "webp"] as const).map((fmt) => (
                       <Button
                         key={fmt}
                         size="sm"
                         variant={exportFormat === fmt ? "default" : "outline"}
-                        className="h-7 text-xs px-2.5 rounded-lg uppercase"
+                        className="h-7 text-[13px] px-2.5 rounded-lg uppercase"
                         onClick={() => setExportFormat(fmt)}
                       >
                         {fmt}
@@ -383,13 +379,13 @@ export function ImageGrayscaleEngine() {
           <div className="lg:col-span-7 flex flex-col space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <span className="text-xs font-medium text-muted-foreground">
+                <span className="text-[13px] font-medium text-muted-foreground">
                   Live Canvas Preview
                 </span>
                 <Button
                   size="sm"
                   variant={showOriginal ? "secondary" : "outline"}
-                  className="h-7 text-xs rounded-lg gap-1"
+                  className="h-7 text-[13px] rounded-lg gap-1"
                   onMouseDown={() => setShowOriginal(true)}
                   onMouseUp={() => setShowOriginal(false)}
                   onTouchStart={() => setShowOriginal(true)}
@@ -402,10 +398,10 @@ export function ImageGrayscaleEngine() {
               </div>
 
               <div className="flex items-center gap-2">
-                <span className="text-xs text-muted-foreground">
+                <span className="text-[13px] text-muted-foreground">
                   {baseImage ? `${baseImage.naturalWidth} × ${baseImage.naturalHeight} px` : ""}
                 </span>
-                <Button variant="ghost" size="sm" onClick={handleReset} className="h-7 text-xs text-muted-foreground">
+                <Button variant="ghost" size="sm" onClick={handleReset} className="h-7 text-[13px] text-muted-foreground">
                   <Trash2 className="h-3.5 w-3.5 mr-1" /> Reset
                 </Button>
               </div>

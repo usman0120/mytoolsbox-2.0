@@ -98,7 +98,8 @@ export function AiTool(p: AiToolProps) {
           value={p.input}
           onChange={(e) => p.onInput(e.target.value)}
           onKeyDown={(e) => {
-            if (e.key === "Enter" && !e.shiftKey) {
+            // Don't send while an IME is composing (Japanese, Chinese, Korean input).
+            if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
               e.preventDefault();
               if (!p.busy && p.input.trim()) p.onSubmit();
             }

@@ -172,11 +172,11 @@ export function ColorContrastEngine() {
             {/* Foreground */}
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
-                <Label className="text-xs font-semibold">Foreground / Text Color</Label>
+                <Label className="text-[13px] font-semibold">Foreground / Text Color</Label>
                 <button
                   type="button"
                   onClick={() => handleCopy(foreground, "Foreground")}
-                  className="text-[11px] text-muted-foreground hover:text-foreground font-mono flex items-center gap-1"
+                  className="text-[13px] text-muted-foreground hover:text-foreground font-mono flex items-center gap-1"
                 >
                   {copied === "Foreground" ? <Check className="h-3 w-3 text-green-500" /> : <Copy className="h-3 w-3" />}
                   {foreground}
@@ -207,11 +207,11 @@ export function ColorContrastEngine() {
             {/* Background */}
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
-                <Label className="text-xs font-semibold">Background Color</Label>
+                <Label className="text-[13px] font-semibold">Background Color</Label>
                 <button
                   type="button"
                   onClick={() => handleCopy(background, "Background")}
-                  className="text-[11px] text-muted-foreground hover:text-foreground font-mono flex items-center gap-1"
+                  className="text-[13px] text-muted-foreground hover:text-foreground font-mono flex items-center gap-1"
                 >
                   {copied === "Background" ? <Check className="h-3 w-3 text-green-500" /> : <Copy className="h-3 w-3" />}
                   {background}
@@ -252,7 +252,7 @@ export function ColorContrastEngine() {
 
             {ratio < 4.5 && (
               <div className="flex items-center gap-1.5">
-                <span className="text-xs text-muted-foreground">Fix contrast:</span>
+                <span className="text-[13px] text-muted-foreground">Fix contrast:</span>
                 <Button
                   variant="secondary"
                   size="sm"
@@ -279,7 +279,7 @@ export function ColorContrastEngine() {
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
         {/* Main Ratio Card */}
         <Card className={`md:col-span-1 border ${getRatioBadgeColor(ratio)} flex flex-col justify-center items-center p-6 text-center`}>
-          <span className="text-xs font-semibold uppercase tracking-wider mb-1">Contrast Ratio</span>
+          <span className="text-[13px] font-semibold uppercase tracking-wider mb-1">Contrast Ratio</span>
           <span className="text-5xl font-black tracking-tight">{ratio.toFixed(2)}:1</span>
           <Badge variant="outline" className="mt-2 text-xs font-semibold">
             {ratio >= 7 ? "AAA Compliant" : ratio >= 4.5 ? "AA Compliant" : ratio >= 3 ? "Large Text Only" : "Fails WCAG"}
@@ -289,7 +289,7 @@ export function ColorContrastEngine() {
         {/* WCAG Compliance Matrix */}
         <Card className="md:col-span-3">
           <CardContent className="p-4">
-            <Label className="text-xs font-semibold text-muted-foreground block mb-3">
+            <Label className="text-[13px] font-semibold text-muted-foreground block mb-3">
               WCAG 2.1 Accessibility Standards
             </Label>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
@@ -298,8 +298,8 @@ export function ColorContrastEngine() {
                   <span>WCAG AA</span>
                   {aaNormal ? <CheckCircle2 className="h-4 w-4 text-green-600" /> : <AlertCircle className="h-4 w-4 text-destructive" />}
                 </div>
-                <p className="text-[11px] text-muted-foreground">Normal Text (≥ 4.5:1)</p>
-                <span className="font-semibold text-xs mt-1 block">{aaNormal ? "PASS" : "FAIL"}</span>
+                <p className="text-[13px] text-muted-foreground">Normal Text (≥ 4.5:1)</p>
+                <span className="font-semibold text-[13px] mt-1 block">{aaNormal ? "PASS" : "FAIL"}</span>
               </div>
 
               <div className={`p-3 rounded-lg border ${aaLarge ? "bg-green-500/10 border-green-500/30" : "bg-destructive/10 border-destructive/30"}`}>
@@ -307,8 +307,8 @@ export function ColorContrastEngine() {
                   <span>WCAG AA Large</span>
                   {aaLarge ? <CheckCircle2 className="h-4 w-4 text-green-600" /> : <AlertCircle className="h-4 w-4 text-destructive" />}
                 </div>
-                <p className="text-[11px] text-muted-foreground">Large Text ≥ 18pt (≥ 3:1)</p>
-                <span className="font-semibold text-xs mt-1 block">{aaLarge ? "PASS" : "FAIL"}</span>
+                <p className="text-[13px] text-muted-foreground">Large Text ≥ 18pt (≥ 3:1)</p>
+                <span className="font-semibold text-[13px] mt-1 block">{aaLarge ? "PASS" : "FAIL"}</span>
               </div>
 
               <div className={`p-3 rounded-lg border ${aaaNormal ? "bg-green-500/10 border-green-500/30" : "bg-destructive/10 border-destructive/30"}`}>
@@ -316,8 +316,8 @@ export function ColorContrastEngine() {
                   <span>WCAG AAA</span>
                   {aaaNormal ? <CheckCircle2 className="h-4 w-4 text-green-600" /> : <AlertCircle className="h-4 w-4 text-destructive" />}
                 </div>
-                <p className="text-[11px] text-muted-foreground">Enhanced Text (≥ 7:1)</p>
-                <span className="font-semibold text-xs mt-1 block">{aaaNormal ? "PASS" : "FAIL"}</span>
+                <p className="text-[13px] text-muted-foreground">Enhanced Text (≥ 7:1)</p>
+                <span className="font-semibold text-[13px] mt-1 block">{aaaNormal ? "PASS" : "FAIL"}</span>
               </div>
 
               <div className={`p-3 rounded-lg border ${uiComponents ? "bg-green-500/10 border-green-500/30" : "bg-destructive/10 border-destructive/30"}`}>
@@ -325,8 +325,8 @@ export function ColorContrastEngine() {
                   <span>UI Elements</span>
                   {uiComponents ? <CheckCircle2 className="h-4 w-4 text-green-600" /> : <AlertCircle className="h-4 w-4 text-destructive" />}
                 </div>
-                <p className="text-[11px] text-muted-foreground">Borders & Icons (≥ 3:1)</p>
-                <span className="font-semibold text-xs mt-1 block">{uiComponents ? "PASS" : "FAIL"}</span>
+                <p className="text-[13px] text-muted-foreground">Borders & Icons (≥ 3:1)</p>
+                <span className="font-semibold text-[13px] mt-1 block">{uiComponents ? "PASS" : "FAIL"}</span>
               </div>
             </div>
           </CardContent>
@@ -335,7 +335,7 @@ export function ColorContrastEngine() {
 
       {/* Interactive UI Component Simulation Canvas */}
       <div className="space-y-2">
-        <Label className="text-xs font-semibold text-muted-foreground">Live UI Component Simulation</Label>
+        <Label className="text-[13px] font-semibold text-muted-foreground">Live UI Component Simulation</Label>
         <div
           className="p-6 rounded-2xl border shadow-sm space-y-5 transition-colors"
           style={{ backgroundColor: background, color: foreground }}
@@ -348,7 +348,7 @@ export function ColorContrastEngine() {
               ensures readability across mobile screens, bright sunlight, and for users with low vision or color
               vision deficiencies.
             </p>
-            <p className="text-xs opacity-75">Small Caption Text: 12px / 0.75rem opacity 75%.</p>
+            <p className="text-[13px] opacity-75">Small Caption Text: 12px / 0.75rem opacity 75%.</p>
           </div>
 
           {/* Interactive UI Mockups */}
@@ -381,7 +381,7 @@ export function ColorContrastEngine() {
 
       {/* Curated Accessible Presets */}
       <div className="space-y-2">
-        <Label className="text-xs font-semibold text-muted-foreground">Curated Accessible Palettes</Label>
+        <Label className="text-[13px] font-semibold text-muted-foreground">Curated Accessible Palettes</Label>
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
           {PRESET_COMBOS.map((combo) => {
             const cr = getContrastRatio(combo.fg, combo.bg);
@@ -397,7 +397,7 @@ export function ColorContrastEngine() {
                 style={{ backgroundColor: combo.bg, color: combo.fg }}
               >
                 <span className="font-semibold truncate mr-2">{combo.name}</span>
-                <span className="font-mono text-[11px] px-1.5 py-0.5 rounded bg-black/10 dark:bg-white/10 shrink-0">
+                <span className="font-mono text-[13px] px-1.5 py-0.5 rounded bg-black/10 dark:bg-white/10 shrink-0">
                   {cr.toFixed(1)}:1
                 </span>
               </button>

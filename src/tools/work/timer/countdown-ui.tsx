@@ -114,12 +114,7 @@ export function CountdownTimerEngine() {
     <div className="space-y-4">
       {/* Header bar */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 className="text-xl font-bold flex items-center gap-2">
-            <Timer className="h-5 w-5 text-primary" /> Countdown Timer
-          </h2>
-          <p className="text-sm text-muted-foreground">Live countdown to special milestones, deadlines, and global events</p>
-        </div>
+        <div />
         <div className="flex items-center gap-2">
           <Button
             variant="ghost"
@@ -139,7 +134,7 @@ export function CountdownTimerEngine() {
       {/* Target configuration */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         <div>
-          <Label className="text-xs mb-1 block">Event Title</Label>
+          <Label className="text-[13px] mb-1 block">Event Title</Label>
           <Input
             placeholder="e.g. Vacation, Birthday, Exam..."
             value={title}
@@ -148,7 +143,7 @@ export function CountdownTimerEngine() {
           />
         </div>
         <div>
-          <Label className="text-xs mb-1 block">Target Date</Label>
+          <Label className="text-[13px] mb-1 block">Target Date</Label>
           <Input
             type="date"
             value={targetDateStr}
@@ -157,7 +152,7 @@ export function CountdownTimerEngine() {
           />
         </div>
         <div>
-          <Label className="text-xs mb-1 block">Target Time</Label>
+          <Label className="text-[13px] mb-1 block">Target Time</Label>
           <Input
             type="time"
             value={targetTimeStr}
@@ -177,7 +172,7 @@ export function CountdownTimerEngine() {
           {timeLeft.isExpired ? (
             <div className="py-6 space-y-2">
               <span className="text-4xl sm:text-5xl font-black text-green-500">🎉 Time&apos;s Up!</span>
-              <p className="text-xs text-muted-foreground">The countdown target date and time has passed.</p>
+              <p className="text-[13px] text-muted-foreground">The countdown target date and time has passed.</p>
             </div>
           ) : (
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 py-2">
@@ -185,30 +180,30 @@ export function CountdownTimerEngine() {
                 <span className="text-4xl sm:text-5xl font-black font-mono text-primary">
                   {timeLeft.days}
                 </span>
-                <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider mt-1">Days</p>
+                <p className="text-[13px] font-semibold text-muted-foreground uppercase tracking-wider mt-1">Days</p>
               </div>
               <div className="p-4 bg-muted/30 rounded-xl border border-border">
                 <span className="text-4xl sm:text-5xl font-black font-mono text-primary">
                   {String(timeLeft.hours).padStart(2, "0")}
                 </span>
-                <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider mt-1">Hours</p>
+                <p className="text-[13px] font-semibold text-muted-foreground uppercase tracking-wider mt-1">Hours</p>
               </div>
               <div className="p-4 bg-muted/30 rounded-xl border border-border">
                 <span className="text-4xl sm:text-5xl font-black font-mono text-primary">
                   {String(timeLeft.minutes).padStart(2, "0")}
                 </span>
-                <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider mt-1">Minutes</p>
+                <p className="text-[13px] font-semibold text-muted-foreground uppercase tracking-wider mt-1">Minutes</p>
               </div>
               <div className="p-4 bg-muted/30 rounded-xl border border-border">
                 <span className="text-4xl sm:text-5xl font-black font-mono text-primary">
                   {String(timeLeft.seconds).padStart(2, "0")}
                 </span>
-                <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider mt-1">Seconds</p>
+                <p className="text-[13px] font-semibold text-muted-foreground uppercase tracking-wider mt-1">Seconds</p>
               </div>
             </div>
           )}
 
-          <p className="text-xs text-muted-foreground font-mono">
+          <p className="text-[13px] text-muted-foreground font-mono">
             Target: {targetDateStr ? getTargetDateTime().toLocaleString("en-US", { dateStyle: "full", timeStyle: "short" }) : "..."}
           </p>
         </div>
@@ -216,7 +211,7 @@ export function CountdownTimerEngine() {
 
       {/* Preset Milestones & Holidays */}
       <div className="space-y-2">
-        <Label className="text-xs font-semibold text-muted-foreground uppercase">Upcoming Holiday Presets</Label>
+        <Label className="text-[13px] font-semibold text-muted-foreground uppercase">Upcoming Holiday Presets</Label>
         <div className="flex flex-wrap gap-2">
           {upcomingPresets.map((preset) => (
             <Button

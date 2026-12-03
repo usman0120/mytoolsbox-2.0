@@ -186,7 +186,7 @@ export function APIRequestBuilderEngine() {
             key={p.name}
             type="button"
             onClick={() => handleLoadPreset(p)}
-            className="px-2 py-0.5 rounded-full bg-muted hover:bg-primary/10 border text-[11px] font-medium transition-colors"
+            className="px-2 py-0.5 rounded-full bg-muted hover:bg-primary/10 border text-[13px] font-medium transition-colors"
           >
             {p.name}
           </button>
@@ -215,7 +215,7 @@ export function APIRequestBuilderEngine() {
           onKeyDown={(e) => e.key === "Enter" && handleSend()}
         />
 
-        <Button onClick={handleSend} disabled={loading} className="gap-1.5 h-10 shrink-0 px-5 text-xs">
+        <Button onClick={handleSend} disabled={loading} title={loading ? "Request in progress" : undefined} className="gap-1.5 h-10 shrink-0 px-5 text-xs">
           {loading ? (
             <span className="animate-spin h-3.5 w-3.5 border-2 border-current border-t-transparent rounded-full" />
           ) : (
@@ -246,7 +246,7 @@ export function APIRequestBuilderEngine() {
           {/* Headers Editor Tab */}
           <TabsContent value="headers" className="space-y-3 pt-2">
             <div className="flex items-center justify-between">
-              <Label className="text-xs font-semibold text-muted-foreground">HTTP Request Headers</Label>
+              <Label className="text-[13px] font-semibold text-muted-foreground">HTTP Request Headers</Label>
               <Button size="sm" variant="outline" className="h-7 text-xs gap-1" onClick={addHeaderRow}>
                 <Plus className="h-3 w-3" /> Add Header
               </Button>
@@ -303,7 +303,7 @@ export function APIRequestBuilderEngine() {
           {/* Auth Tab */}
           <TabsContent value="auth" className="space-y-4 pt-2">
             <div className="flex items-center gap-3">
-              <Label className="text-xs font-semibold">Authentication Type:</Label>
+              <Label className="text-[13px] font-semibold">Authentication Type:</Label>
               <div className="flex gap-1.5">
                 {(["none", "bearer", "basic"] as const).map((t) => (
                   <Button
@@ -321,7 +321,7 @@ export function APIRequestBuilderEngine() {
 
             {authType === "bearer" && (
               <div className="space-y-1.5 max-w-md">
-                <Label className="text-xs">Token / JWT</Label>
+                <Label className="text-[13px]">Token / JWT</Label>
                 <Input
                   value={bearerToken}
                   onChange={(e) => setBearerToken(e.target.value)}
@@ -334,7 +334,7 @@ export function APIRequestBuilderEngine() {
             {authType === "basic" && (
               <div className="grid grid-cols-2 gap-3 max-w-md">
                 <div className="space-y-1">
-                  <Label className="text-xs">Username</Label>
+                  <Label className="text-[13px]">Username</Label>
                   <Input
                     value={basicUser}
                     onChange={(e) => setBasicUser(e.target.value)}
@@ -343,7 +343,7 @@ export function APIRequestBuilderEngine() {
                   />
                 </div>
                 <div className="space-y-1">
-                  <Label className="text-xs">Password</Label>
+                  <Label className="text-[13px]">Password</Label>
                   <Input
                     type="password"
                     value={basicPass}
@@ -359,9 +359,9 @@ export function APIRequestBuilderEngine() {
           {/* Body Tab */}
           <TabsContent value="body" className="space-y-3 pt-2">
             <div className="flex items-center justify-between">
-              <Label className="text-xs font-semibold text-muted-foreground">Request Payload</Label>
+              <Label className="text-[13px] font-semibold text-muted-foreground">Request Payload</Label>
               <div className="flex items-center gap-2">
-                <span className="text-xs text-muted-foreground">Content-Type:</span>
+                <span className="text-[13px] text-muted-foreground">Content-Type:</span>
                 <select
                   value={contentType}
                   onChange={(e) => setContentType(e.target.value)}
@@ -388,7 +388,7 @@ export function APIRequestBuilderEngine() {
           <TabsContent value="curl" className="space-y-3 pt-2">
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <Label className="text-xs font-semibold text-muted-foreground">Equivalent cURL Command</Label>
+                <Label className="text-[13px] font-semibold text-muted-foreground">Equivalent cURL Command</Label>
                 <Button
                   variant="outline"
                   size="sm"
@@ -405,7 +405,7 @@ export function APIRequestBuilderEngine() {
             </div>
 
             <div className="space-y-2 pt-2 border-t">
-              <Label className="text-xs font-semibold">Import from cURL Command</Label>
+              <Label className="text-[13px] font-semibold">Import from cURL Command</Label>
               <div className="flex gap-2">
                 <Input
                   value={curlImportText}
@@ -460,7 +460,7 @@ export function APIRequestBuilderEngine() {
 
             {/* Response Body */}
             <div className="space-y-1.5">
-              <Label className="text-xs font-semibold text-muted-foreground">Response Payload</Label>
+              <Label className="text-[13px] font-semibold text-muted-foreground">Response Payload</Label>
               <pre className="p-3 rounded-xl border bg-muted/40 font-mono text-xs overflow-x-auto max-h-72 whitespace-pre-wrap">
                 {response.body}
               </pre>
@@ -468,8 +468,8 @@ export function APIRequestBuilderEngine() {
 
             {/* Response Headers */}
             <div className="space-y-1.5">
-              <Label className="text-xs font-semibold text-muted-foreground">Response Headers</Label>
-              <pre className="p-3 rounded-xl border bg-muted/20 font-mono text-[11px] overflow-x-auto max-h-36 whitespace-pre-wrap text-muted-foreground">
+              <Label className="text-[13px] font-semibold text-muted-foreground">Response Headers</Label>
+              <pre className="p-3 rounded-xl border bg-muted/20 font-mono text-[13px] overflow-x-auto max-h-36 whitespace-pre-wrap text-muted-foreground">
                 {JSON.stringify(response.headers, null, 2)}
               </pre>
             </div>

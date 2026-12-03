@@ -111,20 +111,20 @@ export function GPACalculatorEngine() {
       {/* Scale + Mode */}
       <div className="flex flex-wrap gap-3 items-center">
         <div>
-          <Label className="text-xs mb-1 block">GPA Scale</Label>
+          <Label className="text-[13px] mb-1 block">GPA Scale</Label>
           <Select value={scale} onValueChange={v => setScale(v as GPAScaleType)}>
-            <SelectTrigger className="h-8 w-52 text-xs">
+            <SelectTrigger className="h-8 w-52 text-[13px]">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              {SCALES.map(s => <SelectItem key={s.value} value={s.value} className="text-xs">{s.label}</SelectItem>)}
+              {SCALES.map(s => <SelectItem key={s.value} value={s.value} className="text-[13px]">{s.label}</SelectItem>)}
             </SelectContent>
           </Select>
         </div>
         <Tabs value={mode} onValueChange={setMode} className="pt-4">
           <TabsList className="h-8">
-            <TabsTrigger value="semester" className="text-xs h-7">Semester GPA</TabsTrigger>
-            <TabsTrigger value="cgpa" className="text-xs h-7">Cumulative CGPA</TabsTrigger>
+            <TabsTrigger value="semester" className="text-[13px] h-7">Semester GPA</TabsTrigger>
+            <TabsTrigger value="cgpa" className="text-[13px] h-7">Cumulative CGPA</TabsTrigger>
           </TabsList>
         </Tabs>
       </div>
@@ -134,11 +134,11 @@ export function GPACalculatorEngine() {
           <CardContent className="pt-4">
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <Label className="text-xs mb-1 block">Prior Credits Completed</Label>
+                <Label className="text-[13px] mb-1 block">Prior Credits Completed</Label>
                 <Input value={priorCredits} onChange={e => setPriorCredits(e.target.value)} placeholder="e.g. 60" className="h-8 text-sm" />
               </div>
               <div>
-                <Label className="text-xs mb-1 block">Prior GPA</Label>
+                <Label className="text-[13px] mb-1 block">Prior GPA</Label>
                 <Input value={priorGPA} onChange={e => setPriorGPA(e.target.value)} placeholder={`e.g. ${maxScale >= 10 ? "75" : "3.2"}`} className="h-8 text-sm" />
               </div>
             </div>
@@ -149,8 +149,8 @@ export function GPACalculatorEngine() {
       {/* Courses */}
       <div className="space-y-2">
         <div className="flex items-center justify-between">
-          <Label className="text-xs font-semibold">Courses This Semester</Label>
-          <Button variant="outline" size="sm" className="h-7 text-xs gap-1" onClick={addCourse}>
+          <Label className="text-[13px] font-semibold">Courses This Semester</Label>
+          <Button variant="outline" size="sm" className="h-7 text-[13px] gap-1" onClick={addCourse}>
             <Plus className="h-3 w-3" /> Add Course
           </Button>
         </div>
@@ -160,43 +160,43 @@ export function GPACalculatorEngine() {
             <CardContent className="pt-3 pb-2">
               <div className="grid grid-cols-12 gap-2 items-center">
                 <div className="col-span-4">
-                  {i === 0 && <Label className="text-[10px] mb-1 block text-muted-foreground">Course Name</Label>}
+                  {i === 0 && <Label className="text-[13px] mb-1 block text-muted-foreground">Course Name</Label>}
                   <Input
                     value={c.name}
                     onChange={e => updateCourse(c.id, "name", e.target.value)}
                     placeholder={`Course ${i + 1}`}
-                    className="h-7 text-xs"
+                    className="h-7 text-[13px]"
                   />
                 </div>
                 <div className="col-span-2">
-                  {i === 0 && <Label className="text-[10px] mb-1 block text-muted-foreground">Grade</Label>}
+                  {i === 0 && <Label className="text-[13px] mb-1 block text-muted-foreground">Grade</Label>}
                   <Select value={c.grade} onValueChange={v => updateCourse(c.id, "grade", v ?? "")}>
-                    <SelectTrigger className="h-7 text-xs">
+                    <SelectTrigger className="h-7 text-[13px]">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                      {gradeOptions.map(g => <SelectItem key={g} value={g} className="text-xs">{g}</SelectItem>)}
+                      {gradeOptions.map(g => <SelectItem key={g} value={g} className="text-[13px]">{g}</SelectItem>)}
                     </SelectContent>
                   </Select>
                 </div>
                 <div className="col-span-2">
-                  {i === 0 && <Label className="text-[10px] mb-1 block text-muted-foreground">Credits</Label>}
+                  {i === 0 && <Label className="text-[13px] mb-1 block text-muted-foreground">Credits</Label>}
                   <Input
                     type="number" min={0.5} max={6} step={0.5}
                     value={c.credits}
                     onChange={e => updateCourse(c.id, "credits", parseFloat(e.target.value) || 0)}
-                    className="h-7 text-xs"
+                    className="h-7 text-[13px]"
                   />
                 </div>
                 {(scale === "4.0" || scale === "4.3" || scale === "5.0") && (
                   <div className="col-span-3">
-                    {i === 0 && <Label className="text-[10px] mb-1 block text-muted-foreground">Weight</Label>}
+                    {i === 0 && <Label className="text-[13px] mb-1 block text-muted-foreground">Weight</Label>}
                     <Select value={c.weight || "regular"} onValueChange={v => updateCourse(c.id, "weight", v ?? "regular")}>
-                      <SelectTrigger className="h-7 text-xs">
+                      <SelectTrigger className="h-7 text-[13px]">
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
-                        {WEIGHTS.map(w => <SelectItem key={w.value} value={w.value} className="text-xs">{w.label}</SelectItem>)}
+                        {WEIGHTS.map(w => <SelectItem key={w.value} value={w.value} className="text-[13px]">{w.label}</SelectItem>)}
                       </SelectContent>
                     </Select>
                   </div>
@@ -222,25 +222,25 @@ export function GPACalculatorEngine() {
               <div className="flex-1 space-y-2">
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <p className="text-[10px] text-muted-foreground">Weighted GPA</p>
+                    <p className="text-[13px] text-muted-foreground">Weighted GPA</p>
                     <p className="text-2xl font-bold">{result.gpa.toFixed(2)}</p>
                   </div>
                   <div>
-                    <p className="text-[10px] text-muted-foreground">Unweighted GPA</p>
+                    <p className="text-[13px] text-muted-foreground">Unweighted GPA</p>
                     <p className="text-lg font-semibold text-muted-foreground">{result.unweightedGpa.toFixed(2)}</p>
                   </div>
                   <div>
-                    <p className="text-[10px] text-muted-foreground">Total Credits</p>
+                    <p className="text-[13px] text-muted-foreground">Total Credits</p>
                     <p className="text-sm font-medium">{result.totalCredits}</p>
                   </div>
                   <div>
-                    <p className="text-[10px] text-muted-foreground">Quality Points</p>
+                    <p className="text-[13px] text-muted-foreground">Quality Points</p>
                     <p className="text-sm font-medium">{result.totalQualityPoints.toFixed(2)}</p>
                   </div>
                 </div>
-                <Badge variant="outline" className="text-xs">{result.academicStanding}</Badge>
+                <Badge variant="outline" className="text-[13px]">{result.academicStanding}</Badge>
                 {result.latinHonors && (
-                  <Badge className="text-xs ml-2 bg-yellow-500/20 text-yellow-600 border-yellow-400/30">{result.latinHonors}</Badge>
+                  <Badge className="text-[13px] ml-2 bg-yellow-500/20 text-yellow-600 border-yellow-400/30">{result.latinHonors}</Badge>
                 )}
               </div>
             </div>
@@ -259,11 +259,11 @@ export function GPACalculatorEngine() {
           <CardContent className="space-y-3">
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <Label className="text-xs mb-1 block">Target GPA</Label>
+                <Label className="text-[13px] mb-1 block">Target GPA</Label>
                 <Input value={targetGpa} onChange={e => setTargetGpa(e.target.value)} placeholder={`e.g. ${maxScale >= 10 ? "80" : "3.5"}`} className="h-8 text-sm" />
               </div>
               <div>
-                <Label className="text-xs mb-1 block">Remaining Credits</Label>
+                <Label className="text-[13px] mb-1 block">Remaining Credits</Label>
                 <Input value={remainingCred} onChange={e => setRemainingCred(e.target.value)} placeholder="e.g. 30" className="h-8 text-sm" />
               </div>
             </div>
@@ -272,7 +272,7 @@ export function GPACalculatorEngine() {
                 forecast.isAttainable ? "bg-green-500/10 text-green-600 border border-green-400/20" : "bg-red-500/10 text-red-600 border border-red-400/20"
               }`}>
                 <p className="font-semibold text-base">Required GPA: {forecast.requiredGpa > 0 ? forecast.requiredGpa.toFixed(2) : "Already achieved!"}</p>
-                <p className="text-xs mt-1">{forecast.message}</p>
+                <p className="text-[13px] mt-1">{forecast.message}</p>
               </div>
             )}
           </CardContent>

@@ -246,22 +246,7 @@ export function InvoiceMakerEngine() {
     <div className="space-y-6">
       {/* Top Controls Toolbar */}
       <div className="flex flex-wrap items-center justify-between gap-4 p-4 rounded-2xl border bg-card/60 backdrop-blur-sm shadow-xs">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400">
-            <Receipt className="h-6 w-6" />
-          </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <h2 className="text-lg font-bold tracking-tight">Invoice & Billing Platform</h2>
-              <Badge variant="outline" className="text-[10px] uppercase font-semibold text-blue-600 border-blue-500/30">
-                PDF Ready
-              </Badge>
-            </div>
-            <p className="text-xs text-muted-foreground">
-              Professional client billing with custom branding, discount calculations, and instant printable export.
-            </p>
-          </div>
-        </div>
+        <div />
 
         {/* Presets and Export Buttons */}
         <div className="flex flex-wrap items-center gap-2">
@@ -279,7 +264,7 @@ export function InvoiceMakerEngine() {
             </SelectContent>
           </Select>
 
-          <Button size="sm" onClick={exportPDF} className="h-8 text-xs gap-1.5 bg-blue-600 hover:bg-blue-700 text-white">
+          <Button size="sm" onClick={exportPDF} className="h-8 text-xs gap-1.5">
             <Printer className="h-3.5 w-3.5" />
             Print & Export PDF
           </Button>
@@ -297,7 +282,7 @@ export function InvoiceMakerEngine() {
             <CardContent className="space-y-4">
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1">
-                  <Label className="text-xs">Invoice Number</Label>
+                  <Label className="text-[13px]">Invoice Number</Label>
                   <Input
                     value={data.invoiceNumber}
                     onChange={(e) => updateField("invoiceNumber", e.target.value)}
@@ -305,7 +290,7 @@ export function InvoiceMakerEngine() {
                   />
                 </div>
                 <div className="space-y-1">
-                  <Label className="text-xs">Currency</Label>
+                  <Label className="text-[13px]">Currency</Label>
                   <Select value={data.currency} onValueChange={(v) => v && updateField("currency", v)}>
                     <SelectTrigger className="h-8 text-xs">
                       <SelectValue />
@@ -323,7 +308,7 @@ export function InvoiceMakerEngine() {
 
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1">
-                  <Label className="text-xs">Issue Date</Label>
+                  <Label className="text-[13px]">Issue Date</Label>
                   <Input
                     type="date"
                     value={data.date}
@@ -332,7 +317,7 @@ export function InvoiceMakerEngine() {
                   />
                 </div>
                 <div className="space-y-1">
-                  <Label className="text-xs">Due Date</Label>
+                  <Label className="text-[13px]">Due Date</Label>
                   <Input
                     type="date"
                     value={data.dueDate}
@@ -344,7 +329,7 @@ export function InvoiceMakerEngine() {
 
               {/* Sender Details */}
               <div className="space-y-2 pt-2 border-t">
-                <Label className="text-xs font-semibold">Your Business / Sender Info</Label>
+                <Label className="text-[13px] font-semibold">Your Business / Sender Info</Label>
                 <div className="grid grid-cols-2 gap-2">
                   <Input
                     placeholder="Company or Freelancer Name"
@@ -369,7 +354,7 @@ export function InvoiceMakerEngine() {
 
               {/* Client Details */}
               <div className="space-y-2 pt-2 border-t">
-                <Label className="text-xs font-semibold">Bill To (Client Info)</Label>
+                <Label className="text-[13px] font-semibold">Bill To (Client Info)</Label>
                 <div className="grid grid-cols-2 gap-2">
                   <Input
                     placeholder="Client Company or Individual"
@@ -395,7 +380,7 @@ export function InvoiceMakerEngine() {
               {/* Items List */}
               <div className="space-y-2 pt-2 border-t">
                 <div className="flex items-center justify-between">
-                  <Label className="text-xs font-semibold">Line Items</Label>
+                  <Label className="text-[13px] font-semibold">Line Items</Label>
                   <Button size="sm" variant="ghost" onClick={addItem} className="h-7 text-xs gap-1 text-blue-600">
                     <Plus className="h-3.5 w-3.5" />
                     Add Item
@@ -439,7 +424,7 @@ export function InvoiceMakerEngine() {
               {/* Taxes & Discounts */}
               <div className="grid grid-cols-2 gap-3 pt-2 border-t">
                 <div className="space-y-1">
-                  <Label className="text-xs">Tax Rate (%)</Label>
+                  <Label className="text-[13px]">Tax Rate (%)</Label>
                   <Input
                     type="number"
                     value={data.taxRate}
@@ -448,7 +433,7 @@ export function InvoiceMakerEngine() {
                   />
                 </div>
                 <div className="space-y-1">
-                  <Label className="text-xs">Discount Rate (%)</Label>
+                  <Label className="text-[13px]">Discount Rate (%)</Label>
                   <Input
                     type="number"
                     value={data.discountRate}
@@ -466,7 +451,7 @@ export function InvoiceMakerEngine() {
           <Card className="border-border/60 overflow-hidden shadow-lg bg-card">
             <CardHeader className="pb-3 border-b bg-muted/20">
               <div className="flex items-center justify-between">
-                <CardTitle className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                <CardTitle className="text-[13px] font-bold uppercase tracking-wider text-muted-foreground">
                   Live Document Preview
                 </CardTitle>
                 <div className="flex items-center gap-1.5">
@@ -491,21 +476,21 @@ export function InvoiceMakerEngine() {
                   <h1 className="text-2xl font-black tracking-tight" style={{ color: data.accentColor }}>
                     INVOICE
                   </h1>
-                  <p className="text-xs font-semibold text-foreground mt-0.5">#{data.invoiceNumber}</p>
-                  <p className="text-[11px] text-muted-foreground">Issued: {data.date}</p>
-                  <p className="text-[11px] text-muted-foreground">Due: {data.dueDate}</p>
+                  <p className="text-[13px] font-semibold text-foreground mt-0.5">#{data.invoiceNumber}</p>
+                  <p className="text-[13px] text-muted-foreground">Issued: {data.date}</p>
+                  <p className="text-[13px] text-muted-foreground">Due: {data.dueDate}</p>
                 </div>
                 <div className="text-right">
                   <p className="font-bold text-sm text-foreground">{data.fromName}</p>
-                  <p className="text-xs text-muted-foreground">{data.fromEmail}</p>
-                  <p className="text-xs text-muted-foreground">{data.fromPhone}</p>
-                  <p className="text-xs text-muted-foreground whitespace-pre-wrap">{data.fromAddress}</p>
+                  <p className="text-[13px] text-muted-foreground">{data.fromEmail}</p>
+                  <p className="text-[13px] text-muted-foreground">{data.fromPhone}</p>
+                  <p className="text-[13px] text-muted-foreground whitespace-pre-wrap">{data.fromAddress}</p>
                 </div>
               </div>
 
               {/* Bill To */}
               <div className="p-3 rounded-lg bg-muted/30 border text-xs space-y-0.5">
-                <span className="text-[10px] font-bold text-muted-foreground uppercase">Bill To:</span>
+                <span className="text-[13px] font-bold text-muted-foreground uppercase">Bill To:</span>
                 <p className="font-semibold text-foreground">{data.toName}</p>
                 <p className="text-muted-foreground">{data.toEmail}</p>
                 <p className="text-muted-foreground whitespace-pre-wrap">{data.toAddress}</p>
@@ -563,7 +548,7 @@ export function InvoiceMakerEngine() {
               {/* Notes */}
               {data.notes && (
                 <div className="p-3 rounded-lg border bg-muted/20 text-xs text-muted-foreground">
-                  <strong className="block text-[10px] uppercase font-bold text-foreground">Payment Notes:</strong>
+                  <strong className="block text-[13px] uppercase font-bold text-foreground">Payment Notes:</strong>
                   {data.notes}
                 </div>
               )}

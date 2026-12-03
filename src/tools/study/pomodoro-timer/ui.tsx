@@ -149,24 +149,18 @@ export function PomodoroTimerEngine() {
   return (
     <div className="space-y-4">
       {/* Header bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 className="text-xl font-bold flex items-center gap-2">
-            <Clock className="h-5 w-5 text-primary" /> Pomodoro Focus Timer
-          </h2>
-          <p className="text-sm text-muted-foreground">Boost focus with timed intervals and restorative breaks</p>
-        </div>
+      <div className="flex flex-wrap items-center justify-end gap-3">
         <div className="flex items-center gap-2">
           <Button
             variant="ghost"
             size="sm"
             onClick={() => setSoundEnabled(!soundEnabled)}
-            className="h-8 px-2 text-xs"
+            className="h-8 px-2 text-[13px]"
             title={soundEnabled ? "Mute chimes" : "Enable chimes"}
           >
             {soundEnabled ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4 text-muted-foreground" />}
           </Button>
-          <Badge variant="outline" className="gap-1 font-mono text-xs">
+          <Badge variant="outline" className="gap-1 font-mono text-[13px]">
             <Flame className="h-3.5 w-3.5 text-orange-400" /> {completedSessions} Finished
           </Badge>
         </div>
@@ -182,7 +176,7 @@ export function PomodoroTimerEngine() {
             setTimeLeft(settings.workMinutes * 60);
             setIsRunning(false);
           }}
-          className="text-xs h-7"
+          className="text-[13px] h-7"
         >
           Focus ({settings.workMinutes}m)
         </Button>
@@ -194,7 +188,7 @@ export function PomodoroTimerEngine() {
             setTimeLeft(settings.shortBreakMinutes * 60);
             setIsRunning(false);
           }}
-          className="text-xs h-7"
+          className="text-[13px] h-7"
         >
           Short Break ({settings.shortBreakMinutes}m)
         </Button>
@@ -206,7 +200,7 @@ export function PomodoroTimerEngine() {
             setTimeLeft(settings.longBreakMinutes * 60);
             setIsRunning(false);
           }}
-          className="text-xs h-7"
+          className="text-[13px] h-7"
         >
           Long Break ({settings.longBreakMinutes}m)
         </Button>
@@ -231,7 +225,7 @@ export function PomodoroTimerEngine() {
           </svg>
           <div className="absolute inset-0 flex flex-col items-center justify-center">
             <span className="text-4xl font-mono font-bold tracking-tight">{formatTime(timeLeft)}</span>
-            <Badge variant="secondary" className="mt-1 text-[10px] uppercase tracking-wider">
+            <Badge variant="secondary" className="mt-1 text-[13px] uppercase tracking-wider">
               {state.replace("-", " ")}
             </Badge>
           </div>
@@ -254,13 +248,13 @@ export function PomodoroTimerEngine() {
 
       {/* Presets */}
       <div className="flex flex-wrap justify-center gap-2 pt-2">
-        <Button variant="ghost" size="sm" onClick={() => applyPreset(25, 5, 15)} className="text-xs h-7">
+        <Button variant="ghost" size="sm" onClick={() => applyPreset(25, 5, 15)} className="text-[13px] h-7">
           Classic 25/5
         </Button>
-        <Button variant="ghost" size="sm" onClick={() => applyPreset(50, 10, 20)} className="text-xs h-7">
+        <Button variant="ghost" size="sm" onClick={() => applyPreset(50, 10, 20)} className="text-[13px] h-7">
           Deep Work 50/10
         </Button>
-        <Button variant="ghost" size="sm" onClick={() => applyPreset(15, 3, 10)} className="text-xs h-7">
+        <Button variant="ghost" size="sm" onClick={() => applyPreset(15, 3, 10)} className="text-[13px] h-7">
           Quick Sprint 15/3
         </Button>
       </div>
@@ -271,14 +265,14 @@ export function PomodoroTimerEngine() {
           <CardContent className="p-3 text-center">
             <Clock className="h-4 w-4 mx-auto mb-1 text-muted-foreground" />
             <p className="text-xl font-bold">{todayMinutes} min</p>
-            <p className="text-[10px] text-muted-foreground">Focus Time Today</p>
+            <p className="text-[13px] text-muted-foreground">Focus Time Today</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-3 text-center">
             <Sparkles className="h-4 w-4 mx-auto mb-1 text-primary" />
             <p className="text-xl font-bold">{Math.round(todayMinutes / 25)}</p>
-            <p className="text-[10px] text-muted-foreground">Pomos Completed</p>
+            <p className="text-[13px] text-muted-foreground">Pomos Completed</p>
           </CardContent>
         </Card>
       </div>

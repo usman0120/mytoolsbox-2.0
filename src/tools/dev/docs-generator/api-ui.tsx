@@ -285,13 +285,13 @@ export function AIAPIDocumentationGeneratorEngine() {
           </div>
         </div>
 
-        <Button onClick={handleGenerate} disabled={isLoading} className="gap-2 h-8 text-xs ml-auto">
+        <Button onClick={handleGenerate} disabled={isLoading} title={isLoading ? "Generating, please wait" : undefined} className="gap-2 h-8 text-xs ml-auto">
           {isLoading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Sparkles className="h-3.5 w-3.5" />}
           Generate API Docs
         </Button>
       </div>
 
-      {error && <p className="text-xs text-amber-500">{error}</p>}
+      {error && <p className="text-[13px] text-amber-500">{error}</p>}
 
       {/* Results Display */}
       {result && (
@@ -331,15 +331,15 @@ export function AIAPIDocumentationGeneratorEngine() {
                         </span>
                         <code className="font-mono font-bold text-sm text-foreground">{ep.path}</code>
                       </div>
-                      <span className="text-xs text-muted-foreground">{ep.summary}</span>
+                      <span className="text-[13px] text-muted-foreground">{ep.summary}</span>
                     </div>
 
-                    <p className="text-xs text-muted-foreground leading-relaxed">{ep.description}</p>
+                    <p className="text-[13px] text-muted-foreground leading-relaxed">{ep.description}</p>
 
                     {/* Parameters */}
                     {ep.parameters.length > 0 && (
                       <div className="space-y-1.5">
-                        <Label className="text-[11px] font-semibold text-muted-foreground uppercase">Parameters</Label>
+                        <Label className="text-[13px] font-semibold text-muted-foreground uppercase">Parameters</Label>
                         <div className="border rounded-lg divide-y text-xs overflow-hidden">
                           {ep.parameters.map((p, j) => (
                             <div key={j} className="grid grid-cols-12 gap-2 p-2 items-center hover:bg-muted/20">
@@ -360,7 +360,7 @@ export function AIAPIDocumentationGeneratorEngine() {
                     {/* Responses */}
                     {ep.responses.length > 0 && (
                       <div className="flex flex-wrap items-center gap-2 pt-1">
-                        <span className="text-[11px] text-muted-foreground font-medium">Responses:</span>
+                        <span className="text-[13px] text-muted-foreground font-medium">Responses:</span>
                         {ep.responses.map((r, j) => (
                           <Badge key={j} variant="outline" className="text-[11px] font-mono gap-1">
                             <span className={r.code < 300 ? "text-green-500 font-bold" : "text-destructive font-bold"}>

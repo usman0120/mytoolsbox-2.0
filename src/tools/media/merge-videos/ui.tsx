@@ -3,7 +3,6 @@
 import { useState, useRef, useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
 import {
   Film, Upload, Download, Loader2, CheckCircle2, XCircle,
@@ -306,9 +305,6 @@ export function MergeVideosEngine() {
 
   return (
     <div className="space-y-6">
-      <Badge variant="outline" className="gap-1.5">
-        <Clapperboard className="h-3.5 w-3.5" /> Video Merger & Stitcher
-      </Badge>
 
       {/* Upload Zone */}
       <Card className="border-2 border-dashed">
@@ -342,7 +338,7 @@ export function MergeVideosEngine() {
               <CardTitle className="text-sm font-medium flex items-center gap-2">
                 <Layers className="h-4 w-4 text-primary" /> Playlist Sequence ({videos.length} videos)
               </CardTitle>
-              <div className="text-xs text-muted-foreground">
+              <div className="text-[13px] text-muted-foreground">
                 Total: {(totalSize / (1024 * 1024)).toFixed(1)} MB • ~{Math.round(totalDuration)}s
               </div>
             </div>
@@ -353,7 +349,7 @@ export function MergeVideosEngine() {
                 key={v.id}
                 className="flex items-center gap-3 p-2.5 rounded-lg border bg-card hover:bg-muted/30 transition-colors"
               >
-                <span className="text-xs font-mono font-bold text-muted-foreground w-5 text-center">
+                <span className="text-[13px] font-mono font-bold text-muted-foreground w-5 text-center">
                   #{idx + 1}
                 </span>
 
@@ -368,8 +364,8 @@ export function MergeVideosEngine() {
                 </div>
 
                 <div className="flex-1 min-w-0">
-                  <p className="text-xs font-medium truncate">{v.name}</p>
-                  <p className="text-[11px] text-muted-foreground">
+                  <p className="text-[13px] font-medium truncate">{v.name}</p>
+                  <p className="text-[13px] text-muted-foreground">
                     {v.width}×{v.height} • {v.duration.toFixed(1)}s • {(v.size / (1024 * 1024)).toFixed(1)} MB
                   </p>
                 </div>
@@ -422,7 +418,7 @@ export function MergeVideosEngine() {
           <CardContent className="space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-1.5">
-                <label className="text-xs font-medium">Aspect Ratio / Fit Style</label>
+                <label className="text-[13px] font-medium">Aspect Ratio / Fit Style</label>
                 <div className="grid grid-cols-3 gap-1.5">
                   {(
                     [
@@ -435,7 +431,7 @@ export function MergeVideosEngine() {
                       key={m.id}
                       size="sm"
                       variant={fitMode === m.id ? "default" : "outline"}
-                      className="text-xs h-8"
+                      className="text-[13px] h-8"
                       onClick={() => setFitMode(m.id)}
                     >
                       {m.label}
@@ -445,7 +441,7 @@ export function MergeVideosEngine() {
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-medium">Output Quality</label>
+                <label className="text-[13px] font-medium">Output Quality</label>
                 <div className="grid grid-cols-2 gap-1.5">
                   {(
                     [
@@ -457,7 +453,7 @@ export function MergeVideosEngine() {
                       key={q.id}
                       size="sm"
                       variant={outputQuality === q.id ? "default" : "outline"}
-                      className="text-xs h-8"
+                      className="text-[13px] h-8"
                       onClick={() => setOutputQuality(q.id)}
                     >
                       {q.label}
@@ -467,7 +463,7 @@ export function MergeVideosEngine() {
               </div>
             </div>
 
-            <label className="flex items-center gap-2 text-xs font-medium cursor-pointer pt-1 border-t">
+            <label className="flex items-center gap-2 text-[13px] font-medium cursor-pointer pt-1 border-t">
               <input
                 type="checkbox"
                 checked={fadeTransition}
@@ -525,7 +521,7 @@ export function MergeVideosEngine() {
                 <CheckCircle2 className="h-5 w-5 text-green-500" />
                 <div>
                   <h4 className="font-semibold text-sm">Videos Merged Successfully!</h4>
-                  <p className="text-xs text-muted-foreground">
+                  <p className="text-[13px] text-muted-foreground">
                     {outputSize ? `${(outputSize / (1024 * 1024)).toFixed(1)} MB` : ""} • merged_video.webm
                   </p>
                 </div>

@@ -128,7 +128,7 @@ export function TimestampConverterEngine() {
               )}
               <span className={`relative inline-flex rounded-full h-3 w-3 ${isLiveRunning ? "bg-green-500" : "bg-muted-foreground"}`} />
             </span>
-            <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+            <span className="text-[13px] font-semibold uppercase tracking-wider text-muted-foreground">
               Current Unix Epoch
             </span>
             <Badge variant="outline" className="font-mono text-xs">
@@ -203,35 +203,35 @@ export function TimestampConverterEngine() {
               <button
                 type="button"
                 onClick={() => handleOffset(3600)}
-                className="px-2 py-0.5 rounded bg-muted hover:bg-primary/10 border text-[11px]"
+                className="px-2 py-0.5 rounded bg-muted hover:bg-primary/10 border text-[13px]"
               >
                 +1 hour
               </button>
               <button
                 type="button"
                 onClick={() => handleOffset(-3600)}
-                className="px-2 py-0.5 rounded bg-muted hover:bg-primary/10 border text-[11px]"
+                className="px-2 py-0.5 rounded bg-muted hover:bg-primary/10 border text-[13px]"
               >
                 -1 hour
               </button>
               <button
                 type="button"
                 onClick={() => handleOffset(86400)}
-                className="px-2 py-0.5 rounded bg-muted hover:bg-primary/10 border text-[11px]"
+                className="px-2 py-0.5 rounded bg-muted hover:bg-primary/10 border text-[13px]"
               >
                 +1 day
               </button>
               <button
                 type="button"
                 onClick={() => handleOffset(-86400)}
-                className="px-2 py-0.5 rounded bg-muted hover:bg-primary/10 border text-[11px]"
+                className="px-2 py-0.5 rounded bg-muted hover:bg-primary/10 border text-[13px]"
               >
                 -1 day
               </button>
               <button
                 type="button"
                 onClick={() => handleOffset(604800)}
-                className="px-2 py-0.5 rounded bg-muted hover:bg-primary/10 border text-[11px]"
+                className="px-2 py-0.5 rounded bg-muted hover:bg-primary/10 border text-[13px]"
               >
                 +1 week
               </button>
@@ -253,10 +253,10 @@ export function TimestampConverterEngine() {
                   <Card key={item.key} className="bg-muted/20">
                     <CardContent className="p-3 flex items-center justify-between">
                       <div className="min-w-0 pr-2">
-                        <span className="text-[11px] font-semibold text-muted-foreground block">
+                        <span className="text-[13px] font-semibold text-muted-foreground block">
                           {item.label}
                         </span>
-                        <span className="font-mono text-xs font-medium truncate block select-all">
+                        <span className="font-mono text-[13px] font-medium truncate block select-all">
                           {item.val}
                         </span>
                       </div>
@@ -279,22 +279,22 @@ export function TimestampConverterEngine() {
 
               {/* Extra Date Details */}
               <div className="p-4 rounded-xl border bg-muted/10">
-                <span className="text-xs font-semibold text-muted-foreground block mb-2">Calendar Attributes</span>
+                <span className="text-[13px] font-semibold text-muted-foreground block mb-2">Calendar Attributes</span>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
                   <div>
-                    <span className="text-muted-foreground block text-[11px]">Day of Week</span>
+                    <span className="text-muted-foreground block text-[13px]">Day of Week</span>
                     <span className="font-semibold">{parsedData.data.dayOfWeek}</span>
                   </div>
                   <div>
-                    <span className="text-muted-foreground block text-[11px]">Day of Year</span>
+                    <span className="text-muted-foreground block text-[13px]">Day of Year</span>
                     <span className="font-semibold">{parsedData.data.dayOfYear} of 365</span>
                   </div>
                   <div>
-                    <span className="text-muted-foreground block text-[11px]">ISO Week</span>
+                    <span className="text-muted-foreground block text-[13px]">ISO Week</span>
                     <span className="font-semibold">Week #{parsedData.data.weekNumber}</span>
                   </div>
                   <div>
-                    <span className="text-muted-foreground block text-[11px]">Leap Year</span>
+                    <span className="text-muted-foreground block text-[13px]">Leap Year</span>
                     <span className="font-semibold">{parsedData.data.isLeapYear ? "Yes" : "No"}</span>
                   </div>
                 </div>
@@ -302,7 +302,7 @@ export function TimestampConverterEngine() {
 
               {/* World Timezones */}
               <div className="space-y-2">
-                <span className="text-xs font-semibold text-muted-foreground block">
+                <span className="text-[13px] font-semibold text-muted-foreground block">
                   Global World Timezones
                 </span>
                 <div className="border rounded-xl divide-y text-xs overflow-hidden">
@@ -335,7 +335,7 @@ export function TimestampConverterEngine() {
         <TabsContent value="date-to-epoch" className="space-y-4 pt-3">
           <div className="grid grid-cols-2 sm:grid-cols-6 gap-3">
             <div>
-              <Label className="text-xs">Year (UTC)</Label>
+              <Label className="text-[13px]">Year (UTC)</Label>
               <Input
                 type="number"
                 value={humanYear}
@@ -344,7 +344,7 @@ export function TimestampConverterEngine() {
               />
             </div>
             <div>
-              <Label className="text-xs">Month (1-12)</Label>
+              <Label className="text-[13px]">Month (1-12)</Label>
               <Input
                 type="number"
                 min="1"
@@ -355,7 +355,7 @@ export function TimestampConverterEngine() {
               />
             </div>
             <div>
-              <Label className="text-xs">Day (1-31)</Label>
+              <Label className="text-[13px]">Day (1-31)</Label>
               <Input
                 type="number"
                 min="1"
@@ -366,7 +366,7 @@ export function TimestampConverterEngine() {
               />
             </div>
             <div>
-              <Label className="text-xs">Hour (0-23)</Label>
+              <Label className="text-[13px]">Hour (0-23)</Label>
               <Input
                 type="number"
                 min="0"
@@ -377,7 +377,7 @@ export function TimestampConverterEngine() {
               />
             </div>
             <div>
-              <Label className="text-xs">Minute (0-59)</Label>
+              <Label className="text-[13px]">Minute (0-59)</Label>
               <Input
                 type="number"
                 min="0"
@@ -388,7 +388,7 @@ export function TimestampConverterEngine() {
               />
             </div>
             <div>
-              <Label className="text-xs">Second (0-59)</Label>
+              <Label className="text-[13px]">Second (0-59)</Label>
               <Input
                 type="number"
                 min="0"
@@ -405,7 +405,7 @@ export function TimestampConverterEngine() {
               <Card className="bg-muted/20">
                 <CardContent className="p-4 flex items-center justify-between">
                   <div>
-                    <span className="text-xs text-muted-foreground block">Epoch Seconds</span>
+                    <span className="text-[13px] text-muted-foreground block">Epoch Seconds</span>
                     <span className="font-mono font-bold text-lg">{customDateTimestamp.sec}</span>
                   </div>
                   <Button
@@ -423,7 +423,7 @@ export function TimestampConverterEngine() {
               <Card className="bg-muted/20">
                 <CardContent className="p-4 flex items-center justify-between">
                   <div>
-                    <span className="text-xs text-muted-foreground block">Epoch Milliseconds</span>
+                    <span className="text-[13px] text-muted-foreground block">Epoch Milliseconds</span>
                     <span className="font-mono font-bold text-lg">{customDateTimestamp.ms}</span>
                   </div>
                   <Button

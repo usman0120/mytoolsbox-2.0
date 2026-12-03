@@ -1,3 +1,4 @@
+import { err, money, pct, type CalcDef } from "@/lib/calc/types";
 // Tax Calculator Engine supporting multiple filing statuses, FICA, State Tax, and Bracket Breakdown
 
 export type FilingStatus = "single" | "married_joint" | "married_separate" | "head_of_household";
@@ -194,3 +195,38 @@ export function calculateTax(
 function round(val: number): number {
   return Math.round(val * 100) / 100;
 }
+
+// ── Calculator template definition (src/lib/calc) ────────────────────────────
+
+export const def: CalcDef = {
+  fields: [
+    { key: "income", label: "Yearly income", type: "number", default: 85000, min: 0 },
+    { key: "status", label: "Filing status", type: "select", default: "single", options: [["single", "Single"], ["married_joint", "Married filing jointly"], ["married_separate", "Married filing separately"], ["head_of_household", "Head of household"]] },
+    { key: "deduction", label: "Deduction", type: "select", default: "standard", options: [["standard", "Standard deduction"], ["custom", "My own amount"]] },
+    { key: "custom", label: "Your deduction amount", type: "number", optional: true, min: 0, help: "Used only when you choose your own amount." },
+    { key: "state", label: "State income tax rate", type: "number", optional: true, suffix: "%", min: 0, max: 20, help: "A flat estimate. Leave blank if your state has none." },
+    { key: "fica", label: "Social Security and Medicare", type: "select", default: "yes", options: [["yes", "Include"], ["no", "Leave out"]] },
+  ],
+  compute: (v) => {
+    const custom = v.deduction === "custom";
+    if (custom && v.custom === null) return err("Enter your deduction amount, or choose the standard deduction.");
+    const r = calculateTax({ grossIncome: v.income as number, filingStatus: v.status as FilingStatus, useStandardDeduction: !custom, customDeductions: (v.custom as number | null) ?? 0, stateTaxRate: (v.state as number | null) ?? 0, includeFica: v.fica === "yes" });
+    return {
+      primary: { label: "Total tax", value: money(r.totalTax), sub: `${pct(r.effectiveTotalRate, 1)} of income` },
+      rows: [
+        { label: "Take-home pay", value: `${money(r.takeHomeAnnual)} (${money(r.takeHomeMonthly)} a month)` },
+        { label: "Federal income tax", value: `${money(r.federalTax)} (${pct(r.effectiveFederalRate, 1)} effective)` },
+        { label: "Top bracket you reach", value: `${r.marginalRate}%` },
+        { label: "Taxable income", value: `${money(r.taxableIncome)} after a ${money(r.totalDeductions)} deduction` },
+        { label: "Social Security and Medicare", value: money(r.ficaTotal) },
+        { label: "State tax", value: money(r.stateTax) },
+      ],
+      chart: { kind: "bars", labels: r.bracketBreakdown.map((b) => `${b.rate}%`), series: [{ name: "Tax in bracket", values: r.bracketBreakdown.map((b) => b.taxAmount) }], format: "money" },
+      table: { head: ["Rate", "Income in bracket", "Tax"], rows: r.bracketBreakdown.map((b) => [`${b.rate}%`, `${money(b.bracketMin)} to ${b.bracketMax === null ? "and up" : money(b.bracketMax)}: ${money(b.taxableInBracket)}`, money(b.taxAmount)]), caption: "Federal tax by bracket (2024 rules)" },
+      note: "Only the income inside each bracket is taxed at that bracket's rate, so reaching a higher bracket never lowers your take-home pay.",
+    };
+  },
+  formulas: ["\\text{Federal tax} = \\sum_{i} r_i \\times \\text{income in bracket } i"],
+  method: "Your deduction comes off first, then each slice of taxable income is taxed at its bracket's rate and the slices are added up. Uses 2024 U.S. federal brackets. Social Security is 6.2% up to $168,600 and Medicare 1.45%, with 0.9% extra on high incomes.",
+  disclaimer: "finance",
+};

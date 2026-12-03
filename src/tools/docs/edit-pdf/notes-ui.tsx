@@ -127,7 +127,7 @@ export function PDFHighlighterNotesEngine() {
         >
           <FileText className="h-10 w-10 mx-auto text-muted-foreground mb-3" />
           <p className="text-sm font-medium">Drop a PDF or click to upload</p>
-          <p className="text-xs text-muted-foreground mt-1">Max 50MB · Text-based PDFs only (not scanned images)</p>
+          <p className="text-[13px] text-muted-foreground mt-1">Max 50MB · Text-based PDFs only (not scanned images)</p>
           <input ref={fileInputRef} type="file" accept=".pdf,application/pdf" className="hidden" onChange={handleFileSelect} />
         </div>
       ) : (
@@ -135,9 +135,9 @@ export function PDFHighlighterNotesEngine() {
           <FileText className="h-5 w-5 text-primary shrink-0" />
           <div className="flex-1 min-w-0">
             <p className="text-sm font-medium truncate">{file.name}</p>
-            <p className="text-[10px] text-muted-foreground">{pageCount} page(s) · {(file.size / 1024).toFixed(1)} KB</p>
+            <p className="text-[13px] text-muted-foreground">{pageCount} page(s) · {(file.size / 1024).toFixed(1)} KB</p>
           </div>
-          <Button variant="ghost" size="sm" className="h-7 text-xs" onClick={() => { setFile(null); setText(""); setHighlights([]); }}>
+          <Button variant="ghost" size="sm" className="h-7 text-[13px]" onClick={() => { setFile(null); setText(""); setHighlights([]); }}>
             <X className="h-3.5 w-3.5" />
           </Button>
         </div>
@@ -154,8 +154,8 @@ export function PDFHighlighterNotesEngine() {
           {/* Document text (left, 3 cols) */}
           <div className="lg:col-span-3 space-y-2">
             <div className="flex items-center justify-between">
-              <Label className="text-xs font-semibold">Document Text</Label>
-              <Badge variant="outline" className="text-[10px]">{text.length.toLocaleString()} chars</Badge>
+              <Label className="text-[13px] font-semibold">Document Text</Label>
+              <Badge variant="outline" className="text-[13px]">{text.length.toLocaleString()} chars</Badge>
             </div>
             <Textarea
               id="pdf-text-area"
@@ -163,19 +163,19 @@ export function PDFHighlighterNotesEngine() {
               onChange={e => setText(e.target.value)}
               onMouseUp={handleTextSelect}
               onKeyUp={handleTextSelect}
-              className="font-mono text-xs min-h-72 resize-none"
+              className="font-mono text-[13px] min-h-72 resize-none"
               readOnly={false}
             />
-            <p className="text-[10px] text-muted-foreground">Select text above to highlight it.</p>
+            <p className="text-[13px] text-muted-foreground">Select text above to highlight it.</p>
           </div>
 
           {/* Annotation panel (right, 2 cols) */}
           <div className="lg:col-span-2 space-y-3">
-            <Label className="text-xs font-semibold block">Annotation Tool</Label>
+            <Label className="text-[13px] font-semibold block">Annotation Tool</Label>
 
             {/* Color picker */}
             <div>
-              <Label className="text-[10px] text-muted-foreground mb-1 block">Highlight Color</Label>
+              <Label className="text-[13px] text-muted-foreground mb-1 block">Highlight Color</Label>
               <div className="flex gap-1.5 flex-wrap">
                 {(Object.entries(HIGHLIGHT_COLORS) as Array<[HighlightColor, string]>).map(([key, hex]) => (
                   <button
@@ -191,14 +191,14 @@ export function PDFHighlighterNotesEngine() {
 
             {/* Tag selector */}
             <div>
-              <Label className="text-[10px] text-muted-foreground mb-1 block">Tag</Label>
+              <Label className="text-[13px] text-muted-foreground mb-1 block">Tag</Label>
               <Select value={activeTag} onValueChange={v => setActiveTag(v as NoteTag)}>
-                <SelectTrigger className="h-8 text-xs">
+                <SelectTrigger className="h-8 text-[13px]">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
                   {(Object.entries(NOTE_TAGS) as Array<[NoteTag, { label: string; emoji: string }]>).map(([key, { label, emoji }]) => (
-                    <SelectItem key={key} value={key} className="text-xs">{emoji} {label}</SelectItem>
+                    <SelectItem key={key} value={key} className="text-[13px]">{emoji} {label}</SelectItem>
                   ))}
                 </SelectContent>
               </Select>
@@ -206,20 +206,20 @@ export function PDFHighlighterNotesEngine() {
 
             {/* Selected text preview */}
             {selectedText && (
-              <div className="rounded p-2 text-xs border" style={{ background: HIGHLIGHT_COLORS[activeColor] + "44" }}>
-                <p className="text-[10px] text-muted-foreground mb-1">Selected:</p>
+              <div className="rounded p-2 text-[13px] border" style={{ background: HIGHLIGHT_COLORS[activeColor] + "44" }}>
+                <p className="text-[13px] text-muted-foreground mb-1">Selected:</p>
                 <p className="font-medium line-clamp-3">&ldquo;{selectedText}&rdquo;</p>
               </div>
             )}
 
             {/* Note input */}
             <div>
-              <Label className="text-[10px] text-muted-foreground mb-1 block">Note (optional)</Label>
+              <Label className="text-[13px] text-muted-foreground mb-1 block">Note (optional)</Label>
               <Textarea
                 value={noteText}
                 onChange={e => setNoteText(e.target.value)}
                 placeholder="Add a note for this highlight..."
-                className="text-xs min-h-16 resize-none"
+                className="text-[13px] min-h-16 resize-none"
               />
             </div>
 
@@ -239,7 +239,7 @@ export function PDFHighlighterNotesEngine() {
       {highlights.length > 0 && (
         <div className="space-y-3">
           <div className="flex items-center justify-between">
-            <Label className="text-xs font-semibold">{highlights.length} Highlight{highlights.length !== 1 ? "s" : ""}</Label>
+            <Label className="text-[13px] font-semibold">{highlights.length} Highlight{highlights.length !== 1 ? "s" : ""}</Label>
             <div className="flex gap-2">
               <div className="relative">
                 <Search className="absolute left-2 top-1/2 -translate-y-1/2 h-3 w-3 text-muted-foreground" />
@@ -247,10 +247,10 @@ export function PDFHighlighterNotesEngine() {
                   value={searchQuery}
                   onChange={e => setSearchQuery(e.target.value)}
                   placeholder="Search highlights..."
-                  className="h-7 pl-6 text-xs w-44"
+                  className="h-7 pl-6 text-[13px] w-44"
                 />
               </div>
-              <Button size="sm" variant="outline" className="h-7 text-xs gap-1" onClick={exportMarkdown}>
+              <Button size="sm" variant="outline" className="h-7 text-[13px] gap-1" onClick={exportMarkdown}>
                 <Download className="h-3 w-3" /> Study Guide
               </Button>
             </div>
@@ -270,8 +270,8 @@ export function PDFHighlighterNotesEngine() {
                             {tagMeta.emoji} {tagMeta.label}
                           </Badge>
                         </div>
-                        <p className="text-xs font-medium line-clamp-2">&ldquo;{h.text}&rdquo;</p>
-                        {h.note && <p className="text-[10px] text-muted-foreground mt-0.5 italic">📝 {h.note}</p>}
+                        <p className="text-[13px] font-medium line-clamp-2">&ldquo;{h.text}&rdquo;</p>
+                        {h.note && <p className="text-[13px] text-muted-foreground mt-0.5 italic">📝 {h.note}</p>}
                       </div>
                       <Button variant="ghost" size="icon" className="h-6 w-6 shrink-0" onClick={() => removeHighlight(h.id)}>
                         <Trash2 className="h-3 w-3 text-muted-foreground" />

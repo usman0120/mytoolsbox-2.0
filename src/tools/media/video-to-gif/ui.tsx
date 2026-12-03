@@ -221,10 +221,6 @@ export function VideoToGifEngine() {
         <Card className="border-2 border-dashed">
           <CardContent className="p-8 text-center">
             <Film className="h-12 w-12 mx-auto mb-4 text-primary opacity-80" />
-            <h3 className="font-semibold text-lg mb-1">Convert Video to Animated GIF</h3>
-            <p className="text-sm text-muted-foreground mb-4">
-              Extract clips, control frame rate, add text captions, and generate real GIF89a files.
-            </p>
             <label>
               <input
                 type="file"
@@ -236,7 +232,7 @@ export function VideoToGifEngine() {
                 <Upload className="h-4 w-4" /> Choose Video File
               </Button>
             </label>
-            <p className="text-xs text-muted-foreground mt-3">MP4, WebM, MOV up to 200MB</p>
+            <p className="text-[13px] text-muted-foreground mt-3">MP4, WebM, MOV up to 200MB</p>
           </CardContent>
         </Card>
       )}
@@ -252,7 +248,7 @@ export function VideoToGifEngine() {
                   <CardTitle className="text-sm font-medium flex items-center gap-2">
                     <Film className="h-4 w-4 text-primary" /> Source Video
                   </CardTitle>
-                  <Badge variant="outline" className="text-xs">
+                  <Badge variant="outline" className="text-[13px]">
                     {videoDuration > 0 ? `${videoDuration.toFixed(1)}s` : "Loading..."}
                   </Badge>
                 </div>
@@ -264,7 +260,7 @@ export function VideoToGifEngine() {
                   controls
                   className="w-full rounded-lg border border-border bg-black/90 aspect-video object-contain"
                 />
-                <div className="flex items-center justify-between text-xs text-muted-foreground">
+                <div className="flex items-center justify-between text-[13px] text-muted-foreground">
                   <span className="truncate max-w-[200px]">{videoFile?.name}</span>
                   <span>{((videoFile?.size ?? 0) / (1024 * 1024)).toFixed(1)} MB</span>
                 </div>
@@ -282,7 +278,7 @@ export function VideoToGifEngine() {
                 {/* Start & Duration */}
                 <div className="grid grid-cols-2 gap-3">
                   <div className="space-y-1">
-                    <Label className="text-xs">Start Time: {startTime.toFixed(1)}s</Label>
+                    <Label className="text-[13px]">Start Time: {startTime.toFixed(1)}s</Label>
                     <Slider
                       value={[startTime]}
                       min={0}
@@ -292,7 +288,7 @@ export function VideoToGifEngine() {
                     />
                   </div>
                   <div className="space-y-1">
-                    <Label className="text-xs">Duration: {duration.toFixed(1)}s</Label>
+                    <Label className="text-[13px]">Duration: {duration.toFixed(1)}s</Label>
                     <Slider
                       value={[duration]}
                       min={0.5}
@@ -306,7 +302,7 @@ export function VideoToGifEngine() {
                 {/* FPS and Width */}
                 <div className="grid grid-cols-2 gap-3">
                   <div className="space-y-1">
-                    <Label className="text-xs">FPS: {fps}</Label>
+                    <Label className="text-[13px]">FPS: {fps}</Label>
                     <Slider
                       value={[fps]}
                       min={5}
@@ -316,7 +312,7 @@ export function VideoToGifEngine() {
                     />
                   </div>
                   <div className="space-y-1">
-                    <Label className="text-xs">Width: {width}px</Label>
+                    <Label className="text-[13px]">Width: {width}px</Label>
                     <Slider
                       value={[width]}
                       min={200}
@@ -329,14 +325,14 @@ export function VideoToGifEngine() {
 
                 {/* Speed Multiplier */}
                 <div className="space-y-1.5">
-                  <Label className="text-xs">Playback Speed</Label>
+                  <Label className="text-[13px]">Playback Speed</Label>
                   <div className="grid grid-cols-4 gap-1.5">
                     {[0.5, 1.0, 1.5, 2.0].map((s) => (
                       <Button
                         key={s}
                         size="sm"
                         variant={speed === s ? "default" : "outline"}
-                        className="h-7 text-xs"
+                        className="h-7 text-[13px]"
                         onClick={() => setSpeed(s)}
                       >
                         {s}x
@@ -348,7 +344,7 @@ export function VideoToGifEngine() {
                 {/* Text Captions */}
                 <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={bounce} onChange={(event) => setBounce(event.target.checked)} disabled={isConverting} />Bounce loop (forward and reverse)</label>
                 <div className="space-y-2 pt-2 border-t">
-                  <div className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
+                  <div className="flex items-center gap-1.5 text-[13px] font-medium text-muted-foreground">
                     <Type className="h-3.5 w-3.5" /> Meme Text Overlay (Optional)
                   </div>
                   <div className="grid grid-cols-2 gap-2">
@@ -356,13 +352,13 @@ export function VideoToGifEngine() {
                       placeholder="Top caption..."
                       value={topText}
                       onChange={(e) => setTopText(e.target.value)}
-                      className="h-8 text-xs"
+                      className="h-8 text-[13px]"
                     />
                     <Input
                       placeholder="Bottom caption..."
                       value={bottomText}
                       onChange={(e) => setBottomText(e.target.value)}
-                      className="h-8 text-xs"
+                      className="h-8 text-[13px]"
                     />
                   </div>
                 </div>
@@ -407,7 +403,7 @@ export function VideoToGifEngine() {
                     <FileVideo className="h-5 w-5 text-green-500" />
                     <div>
                       <h4 className="font-semibold text-sm">Animated GIF Ready</h4>
-                      <p className="text-xs text-muted-foreground">
+                      <p className="text-[13px] text-muted-foreground">
                         {gifSize ? `${(gifSize / 1024).toFixed(1)} KB` : ""} • {fps} FPS • {width}px width
                       </p>
                     </div>

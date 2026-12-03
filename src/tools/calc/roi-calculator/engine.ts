@@ -1,3 +1,4 @@
+import { money, num, pct, type CalcDef } from "@/lib/calc/types";
 // Return on Investment (ROI) & CAGR Engine
 
 export interface ROIResult {
@@ -105,3 +106,33 @@ export function calculateROI(
 function round(n: number): number {
   return Math.round(n * 100) / 100;
 }
+
+// ── Calculator template definition (src/lib/calc) ────────────────────────────
+
+export const def: CalcDef = {
+  fields: [
+    { key: "initial", label: "Amount invested", type: "number", default: 10000, min: 0.01 },
+    { key: "final", label: "Final value", type: "number", default: 15000, min: 0 },
+    { key: "years", label: "Time held", type: "number", default: 3, suffix: "yrs", min: 0.1, max: 100 },
+    { key: "contribution", label: "Added each year", type: "number", optional: true, min: 0, help: "Extra money you put in every year." },
+    { key: "inflation", label: "Yearly inflation", type: "number", optional: true, suffix: "%", min: 0, max: 100, help: "Leave blank to skip the inflation-adjusted figure." },
+  ],
+  compute: (v) => {
+    const infl = (v.inflation as number | null) ?? 0;
+    const r = calculateROI({ initialInvestment: v.initial as number, finalValue: v.final as number, years: v.years as number, annualContribution: (v.contribution as number | null) ?? 0, inflationRate: infl });
+    const rows = [
+      { label: "Total invested", value: money(r.totalInvested, 2) },
+      { label: "Net gain", value: money(r.netReturn, 2) },
+      { label: "Annualized return (CAGR)", value: pct(r.annualizedROI, 2) },
+    ];
+    if (infl > 0) rows.push({ label: "Return after inflation", value: pct(r.realROI, 2) });
+    return {
+      primary: { label: "Return on investment", value: pct(r.roiPercent, 2), sub: r.isProfit ? "A gain" : "A loss" },
+      rows,
+      note: `Your ${money(r.totalInvested)} grew to ${money(r.finalValue)} over ${num(r.years, 1)} years, about ${pct(r.annualizedROI, 2)} a year.`,
+    };
+  },
+  formulas: ["\\text{ROI} = \\frac{\\text{final value} - \\text{invested}}{\\text{invested}}", "\\text{CAGR} = \\left(\\frac{\\text{final value}}{\\text{invested}}\\right)^{1/t} - 1"],
+  method: "ROI is the gain as a share of everything you put in, including yearly additions. CAGR spreads that growth into one steady yearly rate. The inflation figure shrinks the return by the price rise over the same period.",
+  disclaimer: "finance",
+};

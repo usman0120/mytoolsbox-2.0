@@ -41,13 +41,13 @@ export function FarmerAIEngine() {
   const [assistantTab, setAssistantTab] = useState("weather");
 
   return (
-    <div className="space-y-6">
+    <div className="mx-auto max-w-[760px] space-y-6">
       {/* Disclaimer Banner */}
       <div className="rounded-lg bg-amber-500/10 border border-amber-500/20 p-3 flex items-start gap-2">
         <AlertTriangle className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
         <div>
-          <p className="text-xs font-medium text-amber-700 dark:text-amber-400">Important Disclaimer</p>
-          <p className="text-xs text-amber-600/80 dark:text-amber-400/70 leading-relaxed">
+          <p className="text-[13px] font-medium text-amber-700 dark:text-amber-400">General guidance only</p>
+          <p className="text-[13px] text-amber-600/80 dark:text-amber-400/70 leading-relaxed">
             This platform provides estimates and general guidance based on agricultural science. For high-stakes decisions (pesticide application, disease treatment, livestock health), always consult your local agricultural extension officer, Krishi Vigyan Kendra (KVK), or a qualified agronomist. AI-generated advice should not replace professional diagnosis.
           </p>
         </div>
@@ -67,7 +67,7 @@ export function FarmerAIEngine() {
           <Tabs value={calcTab} onValueChange={(v) => setCalcTab(v ?? "")}>
             <TabsList className="w-full overflow-x-auto flex-nowrap mb-4">
               {CALCULATOR_TABS.map((tab) => (
-                <TabsTrigger key={tab.value} value={tab.value} className="gap-1.5 text-xs whitespace-nowrap">
+                <TabsTrigger key={tab.value} value={tab.value} className="gap-1.5 text-[13px] whitespace-nowrap">
                   <tab.icon className="h-3.5 w-3.5" />
                   <span className="hidden sm:inline">{tab.label}</span>
                   <span className="sm:hidden">{tab.shortLabel}</span>
@@ -94,7 +94,7 @@ export function FarmerAIEngine() {
           <CardTitle className="text-base flex items-center gap-2">
             <Sparkles className="h-4 w-4 text-violet-500" />
             AI-Powered Assistants
-            <Badge className="text-[10px] h-4 px-1.5 bg-violet-500/10 text-violet-600 border-violet-500/20 rounded-full ml-1">
+            <Badge className="text-[13px] h-4 px-1.5 bg-violet-500/10 text-violet-600 border-violet-500/20 rounded-full ml-1">
               AI
             </Badge>
           </CardTitle>
@@ -103,7 +103,7 @@ export function FarmerAIEngine() {
           <Tabs value={assistantTab} onValueChange={(v) => setAssistantTab(v ?? "")}>
             <TabsList className="w-full overflow-x-auto flex-nowrap mb-4">
               {ASSISTANT_TABS.map((tab) => (
-                <TabsTrigger key={tab.value} value={tab.value} className="gap-1.5 text-xs">
+                <TabsTrigger key={tab.value} value={tab.value} className="gap-1.5 text-[13px]">
                   <tab.icon className="h-3.5 w-3.5" />
                   <span className="hidden sm:inline">{tab.label}</span>
                 </TabsTrigger>

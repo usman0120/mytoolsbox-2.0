@@ -298,7 +298,7 @@ export function ResearchAssistantEngine() {
           <CardContent className="p-4">
             <div className="flex items-center gap-2 mb-1">
               <Library className="h-4 w-4 text-cyan-500" />
-              <span className="text-xs text-muted-foreground">Sources</span>
+              <span className="text-[13px] text-muted-foreground">Sources</span>
             </div>
             <p className="text-2xl font-bold">{sources.length}</p>
           </CardContent>
@@ -307,7 +307,7 @@ export function ResearchAssistantEngine() {
           <CardContent className="p-4">
             <div className="flex items-center gap-2 mb-1">
               <Bookmark className="h-4 w-4 text-purple-500" />
-              <span className="text-xs text-muted-foreground">Notes</span>
+              <span className="text-[13px] text-muted-foreground">Notes</span>
             </div>
             <p className="text-2xl font-bold">{notes.length}</p>
           </CardContent>
@@ -316,7 +316,7 @@ export function ResearchAssistantEngine() {
           <CardContent className="p-4">
             <div className="flex items-center gap-2 mb-1">
               <Quote className="h-4 w-4 text-green-500" />
-              <span className="text-xs text-muted-foreground">Cited</span>
+              <span className="text-[13px] text-muted-foreground">Cited</span>
             </div>
             <p className="text-2xl font-bold">{sources.filter((s) => s.cited).length}</p>
           </CardContent>
@@ -325,7 +325,7 @@ export function ResearchAssistantEngine() {
           <CardContent className="p-4">
             <div className="flex items-center gap-2 mb-1">
               <Tag className="h-4 w-4 text-amber-500" />
-              <span className="text-xs text-muted-foreground">Tags</span>
+              <span className="text-[13px] text-muted-foreground">Tags</span>
             </div>
             <p className="text-2xl font-bold">{allTags.length}</p>
           </CardContent>
@@ -406,7 +406,7 @@ export function ResearchAssistantEngine() {
                   ))}
                 </div>
                 <div className="flex-1" />
-                <Button onClick={addSource} disabled={!newSource.title?.trim()}>
+                <Button onClick={addSource} disabled={!newSource.title?.trim()} title={!newSource.title?.trim() ? "Add a title first" : undefined}>
                   <Plus className="h-4 w-4 mr-1" /> Add Source
                 </Button>
               </div>
@@ -424,23 +424,23 @@ export function ResearchAssistantEngine() {
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2 mb-1">
-                          <Badge variant="outline" className="text-xs capitalize shrink-0">{source.type}</Badge>
+                          <Badge variant="outline" className="text-[13px] capitalize shrink-0">{source.type}</Badge>
                           <h4 className="font-medium text-sm truncate">{source.title}</h4>
                           {source.cited && <Star className="h-3.5 w-3.5 text-green-500 shrink-0" />}
                         </div>
-                        <p className="text-xs text-muted-foreground">
+                        <p className="text-[13px] text-muted-foreground">
                           {[source.author, source.year, source.publisher].filter(Boolean).join(" · ")}
                         </p>
                         {source.url && (
-                          <a href={source.url} target="_blank" rel="noopener noreferrer" className="text-xs text-cyan-500 hover:underline flex items-center gap-1 mt-1">
+                          <a href={source.url} target="_blank" rel="noopener noreferrer" className="text-[13px] text-cyan-500 hover:underline flex items-center gap-1 mt-1">
                             <ExternalLink className="h-3 w-3" /> {source.url}
                           </a>
                         )}
-                        {source.notes && <p className="text-xs text-muted-foreground mt-1 italic">{source.notes}</p>}
+                        {source.notes && <p className="text-[13px] text-muted-foreground mt-1 italic">{source.notes}</p>}
                         {source.tags.length > 0 && (
                           <div className="flex gap-1 mt-1.5 flex-wrap">
                             {source.tags.map((tag) => (
-                              <Badge key={tag} variant="secondary" className="text-[10px]">{tag}</Badge>
+                              <Badge key={tag} variant="secondary" className="text-[13px]">{tag}</Badge>
                             ))}
                           </div>
                         )}
@@ -495,7 +495,7 @@ export function ResearchAssistantEngine() {
                   ))}
                 </div>
                 <div className="flex-1" />
-                <Button onClick={addNote} disabled={!newNote.title.trim()}>
+                <Button onClick={addNote} disabled={!newNote.title.trim()} title={!newNote.title.trim() ? "Add a title first" : undefined}>
                   <Plus className="h-4 w-4 mr-1" /> Add Note
                 </Button>
               </div>
@@ -515,20 +515,20 @@ export function ResearchAssistantEngine() {
                       <div className="flex items-start justify-between gap-3">
                         <div className="flex-1 min-w-0">
                           <h4 className="font-medium text-sm mb-1">{note.title}</h4>
-                          <p className="text-xs text-muted-foreground whitespace-pre-wrap">{note.content}</p>
+                          <p className="text-[13px] text-muted-foreground whitespace-pre-wrap">{note.content}</p>
                           {linkedSource && (
-                            <p className="text-xs text-cyan-500 mt-1 flex items-center gap-1">
+                            <p className="text-[13px] text-cyan-500 mt-1 flex items-center gap-1">
                               <Link2 className="h-3 w-3" /> {linkedSource.title}
                             </p>
                           )}
                           {note.tags.length > 0 && (
                             <div className="flex gap-1 mt-1.5 flex-wrap">
                               {note.tags.map((tag) => (
-                                <Badge key={tag} variant="secondary" className="text-[10px]">{tag}</Badge>
+                                <Badge key={tag} variant="secondary" className="text-[13px]">{tag}</Badge>
                               ))}
                             </div>
                           )}
-                          <p className="text-[10px] text-muted-foreground mt-1">
+                          <p className="text-[13px] text-muted-foreground mt-1">
                             {new Date(note.createdAt).toLocaleDateString()}
                           </p>
                         </div>
@@ -571,7 +571,7 @@ export function ResearchAssistantEngine() {
                 <div className="text-center py-8">
                   <Star className="h-12 w-12 mx-auto mb-3 text-muted-foreground/30" />
                   <p className="text-muted-foreground">No cited sources yet</p>
-                  <p className="text-xs text-muted-foreground mt-1">
+                  <p className="text-[13px] text-muted-foreground mt-1">
                     Click the star icon on sources to add them to your bibliography
                   </p>
                 </div>
@@ -635,7 +635,7 @@ export function ResearchAssistantEngine() {
                     <div className="flex items-center gap-2 min-w-0">
                       <Star className="h-3.5 w-3.5 text-green-500 shrink-0" />
                       <span className="truncate">{source.title}</span>
-                      <span className="text-xs text-muted-foreground shrink-0">{source.author}</span>
+                      <span className="text-[13px] text-muted-foreground shrink-0">{source.author}</span>
                     </div>
                     <Button variant="ghost" size="icon" className="h-6 w-6" onClick={() => toggleCited(source.id)}>
                       <X className="h-3.5 w-3.5" />

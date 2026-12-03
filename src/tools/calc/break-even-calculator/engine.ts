@@ -1,3 +1,4 @@
+import { err, money, num, pct, type CalcDef } from "@/lib/calc/types";
 // Break-Even Analysis Engine
 
 export interface BreakEvenResult {
@@ -131,3 +132,44 @@ export function calculateBreakEven(
 function round(n: number): number {
   return Math.round(n * 100) / 100;
 }
+
+// ── Calculator template definition (src/lib/calc) ────────────────────────────
+
+export const def: CalcDef = {
+  fields: [
+    { key: "fixed", label: "Fixed costs", type: "number", default: 10000, min: 0, help: "Costs that stay the same however much you sell: rent, salaries, software." },
+    { key: "price", label: "Selling price per unit", type: "number", default: 50, min: 0.01 },
+    { key: "variable", label: "Variable cost per unit", type: "number", default: 20, min: 0, help: "What each extra unit costs you: materials, packaging, fees." },
+    { key: "target", label: "Profit goal", type: "number", optional: true, min: 0 },
+    { key: "projected", label: "Units you expect to sell", type: "number", optional: true, min: 0 },
+  ],
+  compute: (v) => {
+    const price = v.price as number;
+    const variable = v.variable as number;
+    if (price <= variable) return err("The selling price must be higher than the variable cost per unit, or you never break even.");
+    const r = calculateBreakEven({
+      fixedCosts: v.fixed as number,
+      variableCostPerUnit: variable,
+      sellingPricePerUnit: price,
+      targetProfit: (v.target as number | null) ?? 0,
+      projectedUnits: (v.projected as number | null) ?? 0,
+    });
+    const rows = [
+      { label: "Break-even revenue", value: money(r.breakEvenRevenue, 2) },
+      { label: "Profit per unit", value: money(r.contributionMargin, 2) },
+      { label: "Contribution margin", value: pct(r.contributionMarginRatio, 1) },
+    ];
+    if (v.target) rows.push({ label: `Units for a ${money(v.target as number)} profit`, value: num(r.unitsForTargetProfit, 0) }, { label: "Revenue for that profit", value: money(r.revenueForTargetProfit, 2) });
+    if (v.projected) rows.push({ label: "Margin of safety", value: `${num(r.marginOfSafetyUnits, 0)} units (${pct(r.marginOfSafetyPercent, 1)})` });
+    return {
+      primary: { label: "Break-even point", value: `${num(r.breakEvenUnits, 0)} units` },
+      rows,
+      chart: { kind: "line", labels: r.volumeSensitivity.map((s) => num(s.units, 0)), series: [{ name: "Revenue", values: r.volumeSensitivity.map((s) => s.revenue) }, { name: "Total cost", values: r.volumeSensitivity.map((s) => s.totalCost) }], format: "money" },
+      table: { head: ["Units", "Revenue", "Total cost", "Profit"], rows: r.volumeSensitivity.map((s) => [num(s.units, 0), money(s.revenue), money(s.totalCost), money(s.profit)]), caption: "Around the break-even point" },
+      note: r.breakEvenUnits > 0 ? `Sell ${num(r.breakEvenUnits, 0)} units and you cover all costs. Every unit after that adds ${money(r.contributionMargin, 2)} of profit.` : undefined,
+    };
+  },
+  formulas: ["\\text{Break-even units} = \\frac{\\text{fixed costs}}{\\text{price} - \\text{variable cost}}"],
+  method: "Each unit contributes its price minus its variable cost toward fixed costs. Fixed costs divided by that contribution, rounded up to a whole unit, is the break-even volume.",
+  disclaimer: "finance",
+};

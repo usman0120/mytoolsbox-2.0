@@ -178,7 +178,7 @@ export function MimeTypesEngine() {
                     <h3 className="font-mono font-bold text-base text-foreground select-all">
                       {selectedEntry.mimeType}
                     </h3>
-                    <p className="text-xs text-muted-foreground">{selectedEntry.description}</p>
+                    <p className="text-[13px] text-muted-foreground">{selectedEntry.description}</p>
                   </div>
                 </div>
 
@@ -190,9 +190,9 @@ export function MimeTypesEngine() {
               {/* Copy actions */}
               <div className="space-y-3 pt-1">
                 <div className="space-y-1">
-                  <Label className="text-xs font-semibold text-muted-foreground">MIME Type</Label>
+                  <Label className="text-[13px] font-semibold text-muted-foreground">MIME Type</Label>
                   <div className="flex items-center justify-between p-2.5 rounded-lg border bg-muted/20">
-                    <span className="font-mono text-xs select-all">{selectedEntry.mimeType}</span>
+                    <span className="font-mono text-[13px] select-all">{selectedEntry.mimeType}</span>
                     <Button
                       variant="ghost"
                       size="sm"
@@ -206,9 +206,9 @@ export function MimeTypesEngine() {
                 </div>
 
                 <div className="space-y-1">
-                  <Label className="text-xs font-semibold text-muted-foreground">HTTP Response Header</Label>
+                  <Label className="text-[13px] font-semibold text-muted-foreground">HTTP Response Header</Label>
                   <div className="flex items-center justify-between p-2.5 rounded-lg border bg-muted/20">
-                    <span className="font-mono text-xs select-all text-primary">
+                    <span className="font-mono text-[13px] select-all text-primary">
                       Content-Type: {selectedEntry.mimeType}
                       {selectedEntry.category === "Text" || selectedEntry.category === "Code" ? "; charset=utf-8" : ""}
                     </span>
@@ -235,7 +235,7 @@ export function MimeTypesEngine() {
 
         {/* Scrollable list */}
         <div className="lg:col-span-6 space-y-1.5 max-h-130 overflow-y-auto pr-1">
-          <Label className="text-xs font-semibold text-muted-foreground block mb-1">
+          <Label className="text-[13px] font-semibold text-muted-foreground block mb-1">
             Matching Types ({filteredList.length})
           </Label>
 
@@ -257,10 +257,10 @@ export function MimeTypesEngine() {
                     {entry.extension}
                   </Badge>
                   <div className="min-w-0">
-                    <p className="text-xs font-mono font-medium truncate text-foreground">
+                    <p className="text-[13px] font-mono font-medium truncate text-foreground">
                       {entry.mimeType}
                     </p>
-                    <p className="text-[11px] text-muted-foreground truncate">{entry.description}</p>
+                    <p className="text-[13px] text-muted-foreground truncate">{entry.description}</p>
                   </div>
                 </div>
                 <ChevronRight className={`h-4 w-4 shrink-0 ${isSelected ? "text-primary" : "text-muted-foreground"}`} />

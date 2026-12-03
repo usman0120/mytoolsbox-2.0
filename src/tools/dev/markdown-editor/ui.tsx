@@ -404,7 +404,7 @@ export function MarkdownPreviewEngine() {
           <Card className="flex flex-col">
             <CardContent className="p-3 flex-1 flex flex-col">
               <div className="flex items-center justify-between mb-2">
-                <Label className="text-xs font-semibold text-muted-foreground">Markdown Source</Label>
+                <Label className="text-[13px] font-semibold text-muted-foreground">Markdown Source</Label>
                 <Button
                   variant="ghost"
                   size="sm"
@@ -430,8 +430,8 @@ export function MarkdownPreviewEngine() {
           <Card className="flex flex-col">
             <CardContent className="p-3 flex-1 flex flex-col">
               <div className="flex items-center justify-between mb-2">
-                <Label className="text-xs font-semibold text-muted-foreground">Live Rendered View</Label>
-                <span className="text-[11px] text-muted-foreground">Real-time sync</span>
+                <Label className="text-[13px] font-semibold text-muted-foreground">Live Rendered View</Label>
+                <span className="text-[13px] text-muted-foreground">Real-time sync</span>
               </div>
               <div
                 className="flex-1 min-h-120 p-5 rounded-lg border bg-card overflow-y-auto"

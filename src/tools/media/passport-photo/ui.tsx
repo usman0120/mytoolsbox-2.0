@@ -238,7 +238,7 @@ export function PassportPhotoMaker() {
                   <Input type="number" aria-label="Height in mm" value={custom.h} min={20} max={120} onChange={(e) => setCustom({ ...custom, h: Number(e.target.value) })} />
                 </div>
               )}
-              <p className="text-xs text-muted-foreground">Rules change. Check the official requirements before you submit.</p>
+              <p className="text-[13px] text-muted-foreground">Rules change. Check the official requirements before you submit.</p>
             </div>
 
             <div className="space-y-2">
@@ -276,7 +276,7 @@ export function PassportPhotoMaker() {
                   Download JPG
                 </Button>
               </div>
-              <p className="text-xs text-muted-foreground">
+              <p className="text-[13px] text-muted-foreground">
                 {sizeNote ?? `${mmToPx(preset.widthMm, DPI)}×${mmToPx(preset.heightMm, DPI)} px at ${DPI} DPI. Leave max size empty for best quality.`}
               </p>
             </div>
@@ -298,7 +298,7 @@ export function PassportPhotoMaker() {
                   JPG
                 </Button>
               </div>
-              <p className="text-xs text-muted-foreground">{count} photos per sheet. Print at 100% (actual size), then cut along the grey lines.</p>
+              <p className="text-[13px] text-muted-foreground">{count} photos per sheet. Print at 100% (actual size), then cut along the grey lines.</p>
             </div>
           </aside>
         </div>

@@ -193,7 +193,7 @@ export function QRGeneratorEngine() {
               key={t.id}
               size="sm"
               variant={qrType === t.id ? "default" : "ghost"}
-              className="flex-1 rounded-xl text-xs gap-1.5 h-8 min-w-[70px]"
+              className="flex-1 rounded-xl text-[13px] gap-1.5 h-8 min-w-[70px]"
               onClick={() => setQrType(t.id)}
             >
               {t.icon}
@@ -206,25 +206,25 @@ export function QRGeneratorEngine() {
         <div className="p-5 rounded-2xl border bg-card/60 backdrop-blur-sm space-y-4">
           {qrType === "url" && (
             <div className="space-y-1.5">
-              <Label className="text-xs font-medium">Destination URL</Label>
+              <Label className="text-[13px] font-medium">Destination URL</Label>
               <Input
                 value={url}
                 onChange={(e) => setUrl(e.target.value)}
                 placeholder="https://yourwebsite.com"
-                className="rounded-xl text-xs"
+                className="rounded-xl text-[13px]"
               />
-              <p className="text-[11px] text-muted-foreground">Scans directly to open in browser</p>
+              <p className="text-[13px] text-muted-foreground">Scans directly to open in browser</p>
             </div>
           )}
 
           {qrType === "text" && (
             <div className="space-y-1.5">
-              <Label className="text-xs font-medium">Plain Text Content</Label>
+              <Label className="text-[13px] font-medium">Plain Text Content</Label>
               <Textarea
                 value={plainText}
                 onChange={(e) => setPlainText(e.target.value)}
                 placeholder="Enter any text, code snippet, or notes..."
-                className="rounded-xl text-xs resize-none min-h-[90px]"
+                className="rounded-xl text-[13px] resize-none min-h-[90px]"
               />
             </div>
           )}
@@ -232,32 +232,32 @@ export function QRGeneratorEngine() {
           {qrType === "wifi" && (
             <div className="space-y-3">
               <div>
-                <Label className="text-xs font-medium">Network SSID (Name)</Label>
+                <Label className="text-[13px] font-medium">Network SSID (Name)</Label>
                 <Input
                   value={wifiSsid}
                   onChange={(e) => setWifiSsid(e.target.value)}
                   placeholder="MyOffice_WiFi"
-                  className="rounded-xl text-xs mt-1"
+                  className="rounded-xl text-[13px] mt-1"
                 />
               </div>
               <div>
-                <Label className="text-xs font-medium">Wi-Fi Password</Label>
+                <Label className="text-[13px] font-medium">Wi-Fi Password</Label>
                 <Input
                   type="text"
                   value={wifiPassword}
                   onChange={(e) => setWifiPassword(e.target.value)}
                   placeholder="SecretPass123"
-                  className="rounded-xl text-xs mt-1"
+                  className="rounded-xl text-[13px] mt-1"
                 />
               </div>
               <div className="flex items-center gap-2">
-                <Label className="text-xs font-medium">Encryption:</Label>
+                <Label className="text-[13px] font-medium">Encryption:</Label>
                 {(["WPA", "WEP", "nopass"] as const).map((enc) => (
                   <Button
                     key={enc}
                     size="sm"
                     variant={wifiAuth === enc ? "default" : "outline"}
-                    className="h-6 text-[11px] rounded-lg px-2"
+                    className="h-6 text-[13px] rounded-lg px-2"
                     onClick={() => setWifiAuth(enc)}
                   >
                     {enc === "nopass" ? "Open" : enc}
@@ -270,39 +270,39 @@ export function QRGeneratorEngine() {
           {qrType === "vcard" && (
             <div className="grid grid-cols-2 gap-3">
               <div className="col-span-2">
-                <Label className="text-xs font-medium">Full Name</Label>
+                <Label className="text-[13px] font-medium">Full Name</Label>
                 <Input
                   value={vcardName}
                   onChange={(e) => setVcardName(e.target.value)}
                   placeholder="Jane Doe"
-                  className="rounded-xl text-xs mt-1"
+                  className="rounded-xl text-[13px] mt-1"
                 />
               </div>
               <div>
-                <Label className="text-xs font-medium">Phone Number</Label>
+                <Label className="text-[13px] font-medium">Phone Number</Label>
                 <Input
                   value={vcardPhone}
                   onChange={(e) => setVcardPhone(e.target.value)}
                   placeholder="+1 555-0192"
-                  className="rounded-xl text-xs mt-1"
+                  className="rounded-xl text-[13px] mt-1"
                 />
               </div>
               <div>
-                <Label className="text-xs font-medium">Email Address</Label>
+                <Label className="text-[13px] font-medium">Email Address</Label>
                 <Input
                   value={vcardEmail}
                   onChange={(e) => setVcardEmail(e.target.value)}
                   placeholder="jane@company.com"
-                  className="rounded-xl text-xs mt-1"
+                  className="rounded-xl text-[13px] mt-1"
                 />
               </div>
               <div className="col-span-2">
-                <Label className="text-xs font-medium">Company / Organization</Label>
+                <Label className="text-[13px] font-medium">Company / Organization</Label>
                 <Input
                   value={vcardOrg}
                   onChange={(e) => setVcardOrg(e.target.value)}
                   placeholder="Tech Innovations Inc."
-                  className="rounded-xl text-xs mt-1"
+                  className="rounded-xl text-[13px] mt-1"
                 />
               </div>
             </div>
@@ -311,30 +311,30 @@ export function QRGeneratorEngine() {
           {qrType === "email" && (
             <div className="space-y-3">
               <div>
-                <Label className="text-xs font-medium">Recipient Email</Label>
+                <Label className="text-[13px] font-medium">Recipient Email</Label>
                 <Input
                   value={emailTo}
                   onChange={(e) => setEmailTo(e.target.value)}
                   placeholder="contact@support.com"
-                  className="rounded-xl text-xs mt-1"
+                  className="rounded-xl text-[13px] mt-1"
                 />
               </div>
               <div>
-                <Label className="text-xs font-medium">Subject Line</Label>
+                <Label className="text-[13px] font-medium">Subject Line</Label>
                 <Input
                   value={emailSubject}
                   onChange={(e) => setEmailSubject(e.target.value)}
                   placeholder="Inquiry about services"
-                  className="rounded-xl text-xs mt-1"
+                  className="rounded-xl text-[13px] mt-1"
                 />
               </div>
               <div>
-                <Label className="text-xs font-medium">Default Body</Label>
+                <Label className="text-[13px] font-medium">Default Body</Label>
                 <Textarea
                   value={emailBody}
                   onChange={(e) => setEmailBody(e.target.value)}
                   placeholder="Hi there, I'd like to get in touch..."
-                  className="rounded-xl text-xs resize-none min-h-[60px] mt-1"
+                  className="rounded-xl text-[13px] resize-none min-h-[60px] mt-1"
                 />
               </div>
             </div>
@@ -342,13 +342,13 @@ export function QRGeneratorEngine() {
 
           {/* Design & Colors */}
           <div className="space-y-3 pt-3 border-t">
-            <h5 className="font-semibold text-xs flex items-center gap-1.5">
+            <h5 className="font-semibold text-[13px] flex items-center gap-1.5">
               <Palette className="h-3.5 w-3.5" /> Appearance & Styling
             </h5>
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <Label className="text-xs font-medium">Pattern Color</Label>
+                <Label className="text-[13px] font-medium">Pattern Color</Label>
                 <div className="flex items-center gap-2 mt-1">
                   <input
                     type="color"
@@ -356,12 +356,12 @@ export function QRGeneratorEngine() {
                     onChange={(e) => setColor(e.target.value)}
                     className="h-8 w-10 rounded-lg cursor-pointer border p-0.5 bg-background"
                   />
-                  <span className="text-xs text-muted-foreground uppercase">{color}</span>
+                  <span className="text-[13px] text-muted-foreground uppercase">{color}</span>
                 </div>
               </div>
 
               <div>
-                <Label className="text-xs font-medium">Background</Label>
+                <Label className="text-[13px] font-medium">Background</Label>
                 <div className="flex items-center gap-2 mt-1">
                   <input
                     type="color"
@@ -370,7 +370,7 @@ export function QRGeneratorEngine() {
                     onChange={(e) => setBgColor(e.target.value)}
                     className="h-8 w-10 rounded-lg cursor-pointer border p-0.5 bg-background disabled:opacity-40"
                   />
-                  <div className="flex items-center gap-1 text-[11px] text-muted-foreground">
+                  <div className="flex items-center gap-1 text-[13px] text-muted-foreground">
                     <input
                       type="checkbox"
                       id="trans-toggle"
@@ -389,14 +389,14 @@ export function QRGeneratorEngine() {
             {/* Logo in Center */}
             <div className="space-y-2 pt-1">
               <div className="flex items-center justify-between">
-                <Label className="text-xs font-medium flex items-center gap-1.5">
+                <Label className="text-[13px] font-medium flex items-center gap-1.5">
                   <ImageIcon className="h-3.5 w-3.5" /> Center Logo / Icon
                 </Label>
                 {logoDataUrl && (
                   <Button
                     variant="ghost"
                     size="sm"
-                    className="h-5 text-[10px] text-muted-foreground"
+                    className="h-5 text-[13px] text-muted-foreground"
                     onClick={() => {
                       setLogoFile(null);
                       setLogoDataUrl(null);
@@ -414,10 +414,10 @@ export function QRGeneratorEngine() {
                 {logoDataUrl ? (
                   <div className="flex items-center justify-center gap-2">
                     <img src={logoDataUrl} alt="Logo" className="h-7 w-7 object-contain rounded" />
-                    <span className="text-xs text-muted-foreground">Change center logo</span>
+                    <span className="text-[13px] text-muted-foreground">Change center logo</span>
                   </div>
                 ) : (
-                  <p className="text-[11px] text-muted-foreground">Upload PNG/SVG brand icon to place in center</p>
+                  <p className="text-[13px] text-muted-foreground">Upload PNG/SVG brand icon to place in center</p>
                 )}
                 <input
                   ref={fileInputRef}
@@ -431,8 +431,8 @@ export function QRGeneratorEngine() {
               {logoDataUrl && (
                 <div className="pt-1">
                   <div className="flex justify-between items-center mb-1">
-                    <Label className="text-[11px] text-muted-foreground">Logo Size</Label>
-                    <span className="text-[11px] text-muted-foreground">{logoScale}%</span>
+                    <Label className="text-[13px] text-muted-foreground">Logo Size</Label>
+                    <span className="text-[13px] text-muted-foreground">{logoScale}%</span>
                   </div>
                   <Slider
                     value={[logoScale]}
@@ -448,8 +448,8 @@ export function QRGeneratorEngine() {
             {/* Error correction & Size */}
             <div className="space-y-2 pt-2 border-t">
               <div className="flex justify-between items-center">
-                <Label className="text-xs font-medium">Resolution Size</Label>
-                <span className="text-xs text-muted-foreground">{size} × {size} px</span>
+                <Label className="text-[13px] font-medium">Resolution Size</Label>
+                <span className="text-[13px] text-muted-foreground">{size} × {size} px</span>
               </div>
               <Slider
                 value={[size]}
@@ -485,7 +485,7 @@ export function QRGeneratorEngine() {
 
           <div className="text-center space-y-1">
             <p className="font-semibold text-sm">Ready to Scan</p>
-            <p className="text-xs text-muted-foreground max-w-xs truncate">
+            <p className="text-[13px] text-muted-foreground max-w-xs truncate">
               {computePayload()}
             </p>
           </div>
@@ -493,14 +493,14 @@ export function QRGeneratorEngine() {
           {/* Export bar */}
           <div className="w-full max-w-sm space-y-3 pt-2 border-t">
             <div className="flex items-center justify-between">
-              <Label className="text-xs font-medium">Export Format</Label>
+              <Label className="text-[13px] font-medium">Export Format</Label>
               <div className="flex gap-1">
                 {(["png", "svg", "webp"] as const).map((fmt) => (
                   <Button
                     key={fmt}
                     size="sm"
                     variant={format === fmt ? "default" : "outline"}
-                    className="h-7 text-xs px-2.5 rounded-lg uppercase"
+                    className="h-7 text-[13px] px-2.5 rounded-lg uppercase"
                     onClick={() => setFormat(fmt)}
                   >
                     {fmt}

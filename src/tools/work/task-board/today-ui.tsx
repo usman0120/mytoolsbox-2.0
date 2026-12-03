@@ -119,12 +119,7 @@ export function DailyPlannerEngine() {
     <div className="space-y-4">
       {/* Top Header */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 className="text-xl font-bold flex items-center gap-2">
-            <CalendarDays className="h-5 w-5 text-primary" /> Daily Planner & Time Blocker
-          </h2>
-          <p className="text-sm text-muted-foreground">Plan daily time blocks, top 3 priorities, and track your daily productivity score</p>
-        </div>
+        <div />
         <div className="flex items-center gap-2">
           <Input
             type="date"
@@ -152,8 +147,8 @@ export function DailyPlannerEngine() {
               <span className="font-mono font-bold text-sm text-primary">{score}%</span>
             </div>
             <div>
-              <p className="font-semibold text-xs">Daily Productivity Score</p>
-              <p className="text-[11px] text-muted-foreground">
+              <p className="font-semibold text-[13px]">Daily Productivity Score</p>
+              <p className="text-[13px] text-muted-foreground">
                 {completedPriorities}/{totalPriorities} priorities & {completedSlots}/{totalSlots} schedule blocks completed
               </p>
             </div>
@@ -167,7 +162,7 @@ export function DailyPlannerEngine() {
       {/* Focus & Gratitude Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <Card className="p-3 space-y-1">
-          <Label className="text-xs flex items-center gap-1 font-semibold text-primary">
+          <Label className="text-[13px] flex items-center gap-1 font-semibold text-primary">
             <Target className="h-3.5 w-3.5" /> Main Focus Goal
           </Label>
           <Input
@@ -178,7 +173,7 @@ export function DailyPlannerEngine() {
           />
         </Card>
         <Card className="p-3 space-y-1">
-          <Label className="text-xs flex items-center gap-1 font-semibold text-green-500">
+          <Label className="text-[13px] flex items-center gap-1 font-semibold text-green-500">
             <Heart className="h-3.5 w-3.5" /> Gratitude & Wins
           </Label>
           <Input
@@ -195,9 +190,9 @@ export function DailyPlannerEngine() {
         <div className="md:col-span-5 space-y-3">
           <Card>
             <CardHeader className="pb-2">
-              <CardTitle className="text-xs text-muted-foreground uppercase flex items-center justify-between">
+              <CardTitle className="text-[13px] text-muted-foreground uppercase flex items-center justify-between">
                 <span>Top Priorities</span>
-                <span className="font-mono text-[10px]">{completedPriorities}/{plan.priorities.length}</span>
+                <span className="font-mono text-[13px]">{completedPriorities}/{plan.priorities.length}</span>
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-2">
@@ -248,7 +243,7 @@ export function DailyPlannerEngine() {
           {/* Notes Card */}
           <Card>
             <CardHeader className="pb-2">
-              <CardTitle className="text-xs text-muted-foreground uppercase">Day Notes & Reflection</CardTitle>
+              <CardTitle className="text-[13px] text-muted-foreground uppercase">Day Notes & Reflection</CardTitle>
             </CardHeader>
             <CardContent>
               <Textarea
@@ -266,8 +261,8 @@ export function DailyPlannerEngine() {
         <div className="md:col-span-7 space-y-2">
           <Card>
             <CardHeader className="pb-2 flex flex-row items-center justify-between">
-              <CardTitle className="text-xs text-muted-foreground uppercase">Time-Blocked Schedule</CardTitle>
-              <span className="text-[10px] text-muted-foreground font-mono">
+              <CardTitle className="text-[13px] text-muted-foreground uppercase">Time-Blocked Schedule</CardTitle>
+              <span className="text-[13px] text-muted-foreground font-mono">
                 {completedSlots}/{plan.slots.length} Blocks Finished
               </span>
             </CardHeader>
@@ -290,7 +285,7 @@ export function DailyPlannerEngine() {
                     )}
                   </button>
 
-                  <span className="font-mono text-[11px] text-muted-foreground w-24 shrink-0 font-medium">
+                  <span className="font-mono text-[13px] text-muted-foreground w-24 shrink-0 font-medium">
                     {slot.startTime} - {slot.endTime}
                   </span>
 

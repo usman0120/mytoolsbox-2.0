@@ -159,7 +159,7 @@ export function DiagramStudio() {
           ))}
         </div>
         <div className="flex items-center gap-1">
-          <Button variant="ghost" size="sm" onClick={saveToAccount} disabled={saving}>
+          <Button variant="ghost" size="sm" onClick={saveToAccount} disabled={saving} title={saving ? "Saving in progress" : undefined}>
             {saving ? "Saving…" : "Save to account"}
           </Button>
           <Button variant="ghost" size="icon" onClick={toggleFull} aria-label={full ? "Exit full screen" : "Full screen"}>
@@ -271,7 +271,7 @@ function CodeTab({ code, setCode, dark, onShapes }: { code: string; setCode: (c:
             Stop
           </Button>
         ) : (
-          <Button type="submit" disabled={!prompt.trim()}>
+          <Button type="submit" disabled={!prompt.trim()} title={!prompt.trim() ? "Describe the diagram first" : undefined}>
             Draw with AI
           </Button>
         )}
@@ -279,9 +279,9 @@ function CodeTab({ code, setCode, dark, onShapes }: { code: string; setCode: (c:
 
       <div className="grid min-h-0 flex-1 grid-rows-[minmax(200px,40%)_1fr] md:grid-cols-[minmax(280px,38%)_1fr] md:grid-rows-1">
         <div className="flex min-h-0 flex-col border-b md:border-r md:border-b-0">
-          <div className="flex items-center justify-between gap-2 px-3 py-1.5 text-xs text-muted-foreground">
+          <div className="flex items-center justify-between gap-2 px-3 py-1.5 text-[13px] text-muted-foreground">
             <span>Mermaid code</span>
-            <select aria-label="Start from an example" value="" onChange={(e) => pickExample(e.target.value)} className="h-7 rounded-md border bg-background px-1.5 text-xs text-foreground">
+            <select aria-label="Start from an example" value="" onChange={(e) => pickExample(e.target.value)} className="h-7 rounded-md border bg-background px-1.5 text-[13px] text-foreground">
               <option value="">Examples…</option>
               {MERMAID_EXAMPLES.map((e) => (
                 <option key={e.id} value={e.id}>
@@ -310,17 +310,17 @@ function CodeTab({ code, setCode, dark, onShapes }: { code: string; setCode: (c:
         <div className="flex min-h-0 flex-col">
           <div className="relative min-h-0 flex-1 overflow-auto p-4">
             {svg && <div className={cn("flex justify-center [&_svg]:h-auto [&_svg]:max-w-full", error && "opacity-40")} dangerouslySetInnerHTML={{ __html: svg }} />}
-            {error && <pre className="mt-3 rounded-lg border border-destructive/30 bg-destructive/5 p-3 text-xs whitespace-pre-wrap text-destructive">{error}</pre>}
+            {error && <pre className="mt-3 rounded-lg border border-destructive/30 bg-destructive/5 p-3 text-[13px] whitespace-pre-wrap text-destructive">{error}</pre>}
           </div>
           <div className="flex flex-wrap items-center gap-1 border-t p-2">
-            <Button size="sm" onClick={() => onShapes(code)} disabled={!svg || !!error}>
+            <Button size="sm" onClick={() => onShapes(code)} disabled={!svg || !!error} title={!svg || error ? "Nothing drawn yet" : undefined}>
               Edit as shapes
             </Button>
             <span className="flex-1" />
-            <Button size="sm" variant="ghost" onClick={exportPng} disabled={!svg}>
+            <Button size="sm" variant="ghost" onClick={exportPng} disabled={!svg} title={!svg ? "Nothing drawn yet" : undefined}>
               PNG
             </Button>
-            <Button size="sm" variant="ghost" onClick={exportSvg} disabled={!svg}>
+            <Button size="sm" variant="ghost" onClick={exportSvg} disabled={!svg} title={!svg ? "Nothing drawn yet" : undefined}>
               SVG
             </Button>
             <Button size="sm" variant="ghost" onClick={() => download(new Blob([code], { type: "text/plain" }), "diagram.mmd")}>

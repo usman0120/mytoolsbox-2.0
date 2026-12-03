@@ -120,7 +120,7 @@ export function UUIDGeneratorEngine() {
         {/* Global Type Selector */}
         {activeTab !== "inspect" && (
           <div className="flex items-center gap-2">
-            <span className="text-xs text-muted-foreground font-medium">Type:</span>
+            <span className="text-[13px] text-muted-foreground font-medium">Type:</span>
             <select
               value={idType}
               onChange={(e) => {
@@ -285,7 +285,7 @@ export function UUIDGeneratorEngine() {
               </div>
 
               <div className="flex items-center gap-2">
-                <span className="text-xs text-muted-foreground font-medium">Output Format:</span>
+                <span className="text-[13px] text-muted-foreground font-medium">Output Format:</span>
                 {(
                   [
                     { id: "lines", label: "Line by line" },
@@ -314,7 +314,7 @@ export function UUIDGeneratorEngine() {
             {bulkOutput && (
               <div className="space-y-2 pt-2">
                 <div className="flex items-center justify-between">
-                  <Label className="text-xs font-semibold text-muted-foreground">Generated List</Label>
+                  <Label className="text-[13px] font-semibold text-muted-foreground">Generated List</Label>
                   <div className="flex items-center gap-1.5">
                     <Button
                       variant="outline"
@@ -384,17 +384,17 @@ export function UUIDGeneratorEngine() {
                     </div>
                     <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs pt-1">
                       <div className="p-2.5 rounded-lg border bg-background">
-                        <span className="text-muted-foreground block text-[11px]">Version</span>
+                        <span className="text-muted-foreground block text-[13px]">Version</span>
                         <span className="font-bold text-sm">Version {inspection.version}</span>
                       </div>
                       <div className="p-2.5 rounded-lg border bg-background">
-                        <span className="text-muted-foreground block text-[11px]">Variant</span>
+                        <span className="text-muted-foreground block text-[13px]">Variant</span>
                         <span className="font-semibold">{inspection.variant}</span>
                       </div>
                       {inspection.timestamp && (
                         <div className="p-2.5 rounded-lg border bg-background">
-                          <span className="text-muted-foreground block text-[11px]">Embedded Timestamp</span>
-                          <span className="font-mono text-[11px] font-semibold">{inspection.timestamp}</span>
+                          <span className="text-muted-foreground block text-[13px]">Embedded Timestamp</span>
+                          <span className="font-mono text-[13px] font-semibold">{inspection.timestamp}</span>
                         </div>
                       )}
                     </div>

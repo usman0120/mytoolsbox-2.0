@@ -16,7 +16,6 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { cropImage } from "@/tools/media/crop-image/engine";
 
 type AspectRatio = "free" | "1:1" | "16:9" | "4:3" | "9:16";
@@ -186,15 +185,9 @@ export function ImageCropperEngine() {
     <div className="w-full min-w-0 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-border/50">
         <div className="flex items-center gap-2">
-          <Badge variant="outline" className="bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20">
-            Image Cropper Studio
-          </Badge>
-          <span className="text-xs text-muted-foreground">
-            Crop images with freeform handles, social aspect ratios, and circular avatar mode
-          </span>
         </div>
         {file && (
-          <Button variant="ghost" size="sm" onClick={handleReset} className="h-8 gap-1.5 text-xs text-muted-foreground hover:text-foreground">
+          <Button variant="ghost" size="sm" onClick={handleReset} className="h-8 gap-1.5 text-[13px] text-muted-foreground hover:text-foreground">
             <Trash2 className="h-3.5 w-3.5" /> Start Over
           </Button>
         )}
@@ -246,7 +239,7 @@ export function ImageCropperEngine() {
               </div>
               <div className="min-w-0">
                 <p className="font-semibold text-sm truncate">{file.name}</p>
-                <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                <div className="flex items-center gap-2 text-[13px] text-muted-foreground">
                   <span>{naturalSize.width}×{naturalSize.height} px</span>
                   <span>•</span>
                   <span>{(file.size / 1024).toFixed(1)} KB</span>
@@ -281,7 +274,7 @@ export function ImageCropperEngine() {
                 <div className="space-y-4">
                   <div>
                     <h4 className="font-semibold text-sm mb-1">Aspect Ratio Presets</h4>
-                    <p className="text-xs text-muted-foreground">Lock proportions or crop freeform.</p>
+                    <p className="text-[13px] text-muted-foreground">Lock proportions or crop freeform.</p>
                   </div>
 
                   <div className="grid grid-cols-2 gap-2">
@@ -297,7 +290,7 @@ export function ImageCropperEngine() {
                         type="button"
                         size="sm"
                         variant={aspect === asp.id ? "default" : "outline"}
-                        className={`rounded-xl text-xs ${aspect === asp.id ? "bg-amber-600 hover:bg-amber-700 text-white" : ""}`}
+                        className={`rounded-xl text-[13px] ${aspect === asp.id ? "bg-amber-600 hover:bg-amber-700 text-white" : ""}`}
                         onClick={() => handleApplyAspect(asp.id as AspectRatio)}
                       >
                         {asp.label}
@@ -309,8 +302,8 @@ export function ImageCropperEngine() {
                   <div className="pt-2 border-t border-border/40">
                     <div className="flex items-center justify-between p-3 rounded-xl bg-muted/30 border border-border/40">
                       <div>
-                        <p className="text-xs font-semibold">Circle / Avatar Mode</p>
-                        <p className="text-[11px] text-muted-foreground">Crops inside circle with transparent edges.</p>
+                        <p className="text-[13px] font-semibold">Circle / Avatar Mode</p>
+                        <p className="text-[13px] text-muted-foreground">Crops inside circle with transparent edges.</p>
                       </div>
                       <input
                         type="checkbox"
@@ -325,9 +318,9 @@ export function ImageCropperEngine() {
                   </div>
 
                   {croppedStats && (
-                    <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-xs space-y-1">
+                    <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-[13px] space-y-1">
                       <p className="font-semibold text-emerald-700 dark:text-emerald-400">Cropped Result:</p>
-                      <p className="font-mono text-[11px]">{croppedStats.width}×{croppedStats.height} px ({(croppedStats.size / 1024).toFixed(1)} KB)</p>
+                      <p className="font-mono text-[13px]">{croppedStats.width}×{croppedStats.height} px ({(croppedStats.size / 1024).toFixed(1)} KB)</p>
                     </div>
                   )}
                 </div>
@@ -338,11 +331,11 @@ export function ImageCropperEngine() {
             <section aria-label="Crop workspace" className="order-first min-w-0 xl:col-start-1 xl:row-start-1">
               <div>
                 <div className="space-y-3">
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-[13px]">
                     <span className="font-semibold flex items-center gap-1.5">
                       <Eye className="h-4 w-4 text-amber-600" /> Crop preview
                     </span>
-                    <span className="text-muted-foreground text-[11px] font-mono">
+                    <span className="text-muted-foreground text-[13px] font-mono">
                       Crop: {Math.round((cropBox.width / 100) * naturalSize.width)}×{Math.round((cropBox.height / 100) * naturalSize.height)} px
                     </span>
                   </div>

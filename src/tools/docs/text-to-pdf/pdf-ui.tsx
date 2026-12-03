@@ -21,7 +21,6 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { convertRawTextToPdf, TextToPDFOptions } from "@/tools/docs/text-to-pdf/engine";
 
 const SAMPLE_TEXT = `# Annual Operations & Strategy Report
@@ -146,15 +145,9 @@ export function TextToPDFEngine() {
     <div className="w-full min-w-0 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-border/50">
         <div className="flex items-center gap-2">
-          <Badge variant="outline" className="bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20">
-            Text & Markdown to PDF
-          </Badge>
-          <span className="text-xs text-muted-foreground">
-            Convert plain text or formatted Markdown into clean, publication-ready PDF documents
-          </span>
         </div>
         {(file || outputUrl) && (
-          <Button variant="ghost" size="sm" onClick={handleReset} className="h-8 gap-1.5 text-xs text-muted-foreground hover:text-foreground">
+          <Button variant="ghost" size="sm" onClick={handleReset} className="h-8 gap-1.5 text-[13px] text-muted-foreground hover:text-foreground">
             <Trash2 className="h-3.5 w-3.5" /> Start Over
           </Button>
         )}
@@ -176,7 +169,7 @@ export function TextToPDFEngine() {
               <CheckCircle2 className="h-5 w-5 text-emerald-600" />
               <div>
                 <p className="text-sm font-semibold text-emerald-700 dark:text-emerald-400">PDF Successfully Generated!</p>
-                <p className="text-xs text-muted-foreground">{pageCountMsg}</p>
+                <p className="text-[13px] text-muted-foreground">{pageCountMsg}</p>
               </div>
             </div>
             <div className="flex gap-2">
@@ -196,10 +189,10 @@ export function TextToPDFEngine() {
         <div className="min-w-0 space-y-4">
           <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as typeof activeTab)} className="space-y-4">
             <TabsList className="grid h-auto grid-cols-1 sm:grid-cols-2 rounded-lg p-1 bg-muted/50 border border-border/50">
-              <TabsTrigger value="file" className="rounded-lg gap-2 text-xs sm:text-sm">
+              <TabsTrigger value="file" className="rounded-lg gap-2 text-[13px] sm:text-sm">
                 <Upload className="h-4 w-4" /> Upload File (.txt, .md)
               </TabsTrigger>
-              <TabsTrigger value="editor" className="rounded-lg gap-2 text-xs sm:text-sm">
+              <TabsTrigger value="editor" className="rounded-lg gap-2 text-[13px] sm:text-sm">
                 <FileCode className="h-4 w-4" /> Type / Paste Markdown
               </TabsTrigger>
             </TabsList>
@@ -219,7 +212,7 @@ export function TextToPDFEngine() {
                     <FileText className="h-6 w-6" />
                   </div>
                   <h4 className="font-semibold text-sm mb-1">Drop a text or markdown file</h4>
-                  <p className="text-xs text-muted-foreground max-w-sm mx-auto mb-3">
+                  <p className="text-[13px] text-muted-foreground max-w-sm mx-auto mb-3">
                     Supports .txt, .md, .log, .csv, and plain code files.
                   </p>
                   <input
@@ -239,15 +232,15 @@ export function TextToPDFEngine() {
                     <div className="flex items-center gap-3">
                       <FileText className="h-7 w-7 text-blue-600 shrink-0" />
                       <div>
-                        <p className="text-xs font-semibold truncate max-w-[200px]">{file.name}</p>
-                        <p className="text-[11px] text-muted-foreground">{(file.size / 1024).toFixed(1)} KB • {textContent.split("\n").length} lines</p>
+                        <p className="text-[13px] font-semibold truncate max-w-[200px]">{file.name}</p>
+                        <p className="text-[13px] text-muted-foreground">{(file.size / 1024).toFixed(1)} KB • {textContent.split("\n").length} lines</p>
                       </div>
                     </div>
-                    <Button size="sm" variant="ghost" onClick={() => setFile(null)} className="text-xs h-7">
+                    <Button size="sm" variant="ghost" onClick={() => setFile(null)} className="text-[13px] h-7">
                       Replace File
                     </Button>
                   </div>
-                  <div className="p-3 rounded-xl bg-muted/20 border border-border/40 max-h-[220px] overflow-y-auto font-mono text-[11px] leading-relaxed whitespace-pre-wrap">
+                  <div className="p-3 rounded-xl bg-muted/20 border border-border/40 max-h-[220px] overflow-y-auto font-mono text-[13px] leading-relaxed whitespace-pre-wrap">
                     {textContent.slice(0, 1500)}
                     {textContent.length > 1500 && "... (truncated in preview)"}
                   </div>
@@ -257,8 +250,8 @@ export function TextToPDFEngine() {
 
             <TabsContent value="editor" className="space-y-4">
               <div className="space-y-2">
-                <div className="flex justify-between items-center text-xs">
-                  <Label className="text-xs">Live Text & Markdown Editor</Label>
+                <div className="flex justify-between items-center text-[13px]">
+                  <Label className="text-[13px]">Live Text & Markdown Editor</Label>
                   <span className="text-muted-foreground">{textContent.length} characters</span>
                 </div>
                 <textarea
@@ -284,32 +277,32 @@ export function TextToPDFEngine() {
 
               <div className="space-y-3">
                 <div className="space-y-1.5">
-                  <Label className="text-xs">Document Title (Hero Header)</Label>
+                  <Label className="text-[13px]">Document Title (Hero Header)</Label>
                   <Input
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
                     placeholder="e.g. Project Whitepaper"
-                    className="rounded-xl text-xs h-9"
+                    className="rounded-xl text-[13px] h-9"
                   />
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label className="text-xs">Author / Organization (optional)</Label>
+                  <Label className="text-[13px]">Author / Organization (optional)</Label>
                   <Input
                     value={author}
                     onChange={(e) => setAuthor(e.target.value)}
                     placeholder="e.g. Engineering Team"
-                    className="rounded-xl text-xs h-9"
+                    className="rounded-xl text-[13px] h-9"
                   />
                 </div>
 
                 <div className="grid grid-cols-2 gap-3">
                   <div className="space-y-1.5">
-                    <Label className="text-xs">Font Family</Label>
+                    <Label className="text-[13px]">Font Family</Label>
                     <select
                       value={fontFamily}
                       onChange={(e) => setFontFamily(e.target.value as typeof fontFamily)}
-                      className="w-full rounded-xl border border-border/50 bg-background p-2 text-xs h-9"
+                      className="w-full rounded-xl border border-border/50 bg-background p-2 text-[13px] h-9"
                     >
                       <option value="Helvetica">Helvetica (Sans-Serif)</option>
                       <option value="TimesRoman">Times Roman (Serif)</option>
@@ -317,11 +310,11 @@ export function TextToPDFEngine() {
                     </select>
                   </div>
                   <div className="space-y-1.5">
-                    <Label className="text-xs">Font Size</Label>
+                    <Label className="text-[13px]">Font Size</Label>
                     <select
                       value={fontSize}
                       onChange={(e) => setFontSize(Number(e.target.value))}
-                      className="w-full rounded-xl border border-border/50 bg-background p-2 text-xs h-9"
+                      className="w-full rounded-xl border border-border/50 bg-background p-2 text-[13px] h-9"
                     >
                       <option value={9}>9 pt (Compact)</option>
                       <option value={10}>10 pt (Small)</option>
@@ -334,11 +327,11 @@ export function TextToPDFEngine() {
 
                 <div className="grid grid-cols-2 gap-3">
                   <div className="space-y-1.5">
-                    <Label className="text-xs">Page Format</Label>
+                    <Label className="text-[13px]">Page Format</Label>
                     <select
                       value={pageSize}
                       onChange={(e) => setPageSize(e.target.value as typeof pageSize)}
-                      className="w-full rounded-xl border border-border/50 bg-background p-2 text-xs h-9"
+                      className="w-full rounded-xl border border-border/50 bg-background p-2 text-[13px] h-9"
                     >
                       <option value="a4">A4 (Standard)</option>
                       <option value="letter">US Letter</option>
@@ -346,11 +339,11 @@ export function TextToPDFEngine() {
                     </select>
                   </div>
                   <div className="space-y-1.5">
-                    <Label className="text-xs">Page Margins</Label>
+                    <Label className="text-[13px]">Page Margins</Label>
                     <select
                       value={margin}
                       onChange={(e) => setMargin(e.target.value as typeof margin)}
-                      className="w-full rounded-xl border border-border/50 bg-background p-2 text-xs h-9"
+                      className="w-full rounded-xl border border-border/50 bg-background p-2 text-[13px] h-9"
                     >
                       <option value="narrow">Narrow (0.5 in / 36pt)</option>
                       <option value="normal">Normal (0.75 in / 54pt)</option>
@@ -361,7 +354,7 @@ export function TextToPDFEngine() {
 
                 <div className="pt-2 border-t border-border/40 space-y-3">
                   <div className="flex items-center justify-between">
-                    <Label className="text-xs cursor-pointer" htmlFor="toggle-num">
+                    <Label className="text-[13px] cursor-pointer" htmlFor="toggle-num">
                       Add page numbers (Page X of Y)
                     </Label>
                     <input
@@ -378,13 +371,13 @@ export function TextToPDFEngine() {
                       value={headerText}
                       onChange={(e) => setHeaderText(e.target.value)}
                       placeholder="Header label (optional)"
-                      className="rounded-xl text-[11px] h-8"
+                      className="rounded-xl text-[13px] h-8"
                     />
                     <Input
                       value={footerText}
                       onChange={(e) => setFooterText(e.target.value)}
                       placeholder="Footer label (optional)"
-                      className="rounded-xl text-[11px] h-8"
+                      className="rounded-xl text-[13px] h-8"
                     />
                   </div>
                 </div>
@@ -393,7 +386,7 @@ export function TextToPDFEngine() {
               <Button
                 onClick={handleConvert}
                 disabled={processing}
-                className="w-full py-5 rounded-2xl text-xs sm:text-sm font-semibold shadow-md gap-2 bg-blue-600 hover:bg-blue-700 text-white mt-2"
+                className="w-full py-5 rounded-2xl text-[13px] sm:text-sm font-semibold shadow-md gap-2 bg-blue-600 hover:bg-blue-700 text-white mt-2"
               >
                 {processing ? (
                   <>

@@ -128,7 +128,7 @@ export function CronHelperEngine() {
         <Card>
           <CardContent className="p-5 space-y-4">
             <div className="space-y-1.5">
-              <Label className="text-xs font-semibold">Frequency</Label>
+              <Label className="text-[13px] font-semibold">Frequency</Label>
               <div className="flex flex-wrap gap-1.5">
                 {(
                   [
@@ -158,7 +158,7 @@ export function CronHelperEngine() {
             {/* Interval controls */}
             {builderFreq === "minutes" && (
               <div className="space-y-1.5">
-                <Label className="text-xs font-medium">Run every</Label>
+                <Label className="text-[13px] font-medium">Run every</Label>
                 <div className="flex items-center gap-2">
                   <Input
                     type="number"
@@ -172,7 +172,7 @@ export function CronHelperEngine() {
                     }}
                     className="w-24 font-mono text-xs"
                   />
-                  <span className="text-xs text-muted-foreground">minute(s)</span>
+                  <span className="text-[13px] text-muted-foreground">minute(s)</span>
                 </div>
               </div>
             )}
@@ -180,7 +180,7 @@ export function CronHelperEngine() {
             {(builderFreq === "daily" || builderFreq === "weekly" || builderFreq === "monthly") && (
               <div className="grid grid-cols-2 gap-3 max-w-sm">
                 <div>
-                  <Label className="text-xs font-medium">Hour (0-23)</Label>
+                  <Label className="text-[13px] font-medium">Hour (0-23)</Label>
                   <Input
                     type="number"
                     min="0"
@@ -195,7 +195,7 @@ export function CronHelperEngine() {
                   />
                 </div>
                 <div>
-                  <Label className="text-xs font-medium">Minute (0-59)</Label>
+                  <Label className="text-[13px] font-medium">Minute (0-59)</Label>
                   <Input
                     type="number"
                     min="0"
@@ -214,7 +214,7 @@ export function CronHelperEngine() {
 
             {builderFreq === "weekly" && (
               <div className="space-y-1.5">
-                <Label className="text-xs font-medium">Days of the week</Label>
+                <Label className="text-[13px] font-medium">Days of the week</Label>
                 <div className="flex flex-wrap gap-1.5">
                   {[
                     { day: 1, name: "Mon" },
@@ -242,7 +242,7 @@ export function CronHelperEngine() {
 
             {builderFreq === "monthly" && (
               <div className="space-y-1.5 max-w-xs">
-                <Label className="text-xs font-medium">Day of month (1-31)</Label>
+                <Label className="text-[13px] font-medium">Day of month (1-31)</Label>
                 <Input
                   type="number"
                   min="1"
@@ -259,7 +259,7 @@ export function CronHelperEngine() {
             )}
 
             <div className="pt-2 flex items-center justify-between border-t">
-              <span className="text-xs text-muted-foreground">Generated Cron:</span>
+              <span className="text-[13px] text-muted-foreground">Generated Cron:</span>
               <span className="font-mono font-bold text-sm bg-muted px-2.5 py-1 rounded border">
                 {expression}
               </span>
@@ -281,7 +281,7 @@ export function CronHelperEngine() {
 
           {/* Quick Preset Badges */}
           <div className="flex flex-wrap items-center gap-1.5 pt-1">
-            <span className="text-xs text-muted-foreground mr-1">Presets:</span>
+            <span className="text-[13px] text-muted-foreground mr-1">Presets:</span>
             {PRESETS.map((p) => (
               <button
                 key={p.expr}
@@ -312,7 +312,7 @@ export function CronHelperEngine() {
                 <Lightbulb className="h-5 w-5 text-primary shrink-0 mt-0.5" />
                 <div>
                   <h4 className="font-bold text-sm text-foreground">Human Translation</h4>
-                  <p className="text-xs text-muted-foreground leading-relaxed mt-0.5">
+                  <p className="text-[13px] text-muted-foreground leading-relaxed mt-0.5">
                     &ldquo;{validation.data.description}&rdquo;
                   </p>
                 </div>
@@ -321,7 +321,7 @@ export function CronHelperEngine() {
 
             {/* Field Breakdown Columns */}
             <div className="space-y-1.5">
-              <Label className="text-xs font-semibold text-muted-foreground">Field Breakdown</Label>
+              <Label className="text-[13px] font-semibold text-muted-foreground">Field Breakdown</Label>
               <div className="grid grid-cols-5 gap-2 text-center text-xs">
                 {[
                   { name: "Minute", range: "0-59" },
@@ -331,11 +331,11 @@ export function CronHelperEngine() {
                   { name: "Day of Week", range: "0-7" },
                 ].map((col, idx) => (
                   <div key={col.name} className="p-2.5 rounded-lg border bg-muted/20">
-                    <span className="text-[10px] text-muted-foreground block">{col.name}</span>
+                    <span className="text-[13px] text-muted-foreground block">{col.name}</span>
                     <span className="font-mono font-bold text-sm text-primary my-0.5 block">
                       {validation.data!.fields[idx]}
                     </span>
-                    <span className="text-[10px] text-muted-foreground block">{col.range}</span>
+                    <span className="text-[13px] text-muted-foreground block">{col.range}</span>
                   </div>
                 ))}
               </div>
@@ -343,7 +343,7 @@ export function CronHelperEngine() {
 
             {/* Next Scheduled Runs */}
             <div className="space-y-2">
-              <Label className="text-xs font-semibold text-muted-foreground">Next Scheduled Executions</Label>
+              <Label className="text-[13px] font-semibold text-muted-foreground">Next Scheduled Executions</Label>
               <div className="border rounded-xl divide-y text-xs overflow-hidden">
                 {validation.data.nextRuns.map((run, i) => (
                   <div key={i} className="flex items-center justify-between p-2.5 hover:bg-muted/20">

@@ -735,11 +735,11 @@ export function ImageEditorEngine() {
       {activeTool === "text" && (
         <div className="flex flex-wrap items-center gap-3 p-2 bg-muted/30 rounded-lg">
           <Input aria-label="Overlay text" placeholder="Type text..." value={newText} onChange={(e) => setNewText(e.target.value)} className="max-w-50 h-8" />
-          <span className="text-xs">Color:</span>
+          <span className="text-[13px]">Color:</span>
           <input aria-label="Text color" type="color" value={textColor} onChange={(e) => setTextColor(e.target.value)} className="w-11 h-11 rounded cursor-pointer" />
-          <span className="text-xs">Size:</span>
+          <span className="text-[13px]">Size:</span>
           <Input aria-label="Text size" type="number" value={textSize} onChange={(e) => setTextSize(Number(e.target.value) || 24)} className="w-16 h-8" min={8} max={200} />
-          <span className="text-xs">Font:</span>
+          <span className="text-[13px]">Font:</span>
           <select aria-label="Text font" value={textFont} onChange={(e) => setTextFont(e.target.value)} className="h-11 rounded-md border bg-background text-sm px-2">
             {FONT_FAMILIES.map((f) => <option key={f} value={f}>{f}</option>)}
           </select>
@@ -748,19 +748,19 @@ export function ImageEditorEngine() {
 
       {activeTool === "draw" && (
         <div className="flex flex-wrap items-center gap-3 py-2">
-          <span className="text-xs">Color:</span>
+          <span className="text-[13px]">Color:</span>
           <input aria-label="Brush color" type="color" value={drawColor} onChange={(e) => setDrawColor(e.target.value)} className="w-11 h-11 rounded cursor-pointer" />
-          <span className="text-xs">Size:</span>
+          <span className="text-[13px]">Size:</span>
           <input aria-label="Brush size" type="range" min="1" max="30" value={drawSize} onChange={(e) => setDrawSize(parseInt(e.target.value))} className="w-24" />
-          <span className="text-xs text-muted-foreground">{drawSize}px</span>
+          <span className="text-[13px] text-muted-foreground">{drawSize}px</span>
         </div>
       )}
 
       {activeTool === "erase" && (
         <div className="flex items-center gap-3 p-2 bg-muted/30 rounded-lg">
-          <span className="text-xs">Eraser Size:</span>
+          <span className="text-[13px]">Eraser Size:</span>
           <input aria-label="Eraser size" type="range" min="1" max="30" value={drawSize} onChange={(e) => setDrawSize(parseInt(e.target.value))} className="w-24" />
-          <span className="text-xs text-muted-foreground">{drawSize}px</span>
+          <span className="text-[13px] text-muted-foreground">{drawSize}px</span>
         </div>
       )}
 
@@ -782,15 +782,15 @@ export function ImageEditorEngine() {
               </Button>
             ))}
           </div>
-          <span className="text-xs">Fill:</span>
+          <span className="text-[13px]">Fill:</span>
           <input aria-label="Shape fill color" type="color" value={shapeFill} onChange={(e) => setShapeFill(e.target.value)} className="w-11 h-11 rounded cursor-pointer" />
-          <span className="text-xs">Stroke:</span>
+          <span className="text-[13px]">Stroke:</span>
           <input aria-label="Shape stroke color" type="color" value={shapeStroke} onChange={(e) => setShapeStroke(e.target.value)} className="w-11 h-11 rounded cursor-pointer" />
-          <span className="text-xs">Width:</span>
+          <span className="text-[13px]">Width:</span>
           <input aria-label="Shape stroke width" type="range" min="1" max="10" value={shapeStrokeWidth} onChange={(e) => setShapeStrokeWidth(parseInt(e.target.value))} className="w-20" />
-          <span className="text-xs">Opacity:</span>
+          <span className="text-[13px]">Opacity:</span>
           <input aria-label="Shape opacity" type="range" min="10" max="100" value={shapeOpacity} onChange={(e) => setShapeOpacity(parseInt(e.target.value))} className="w-20" />
-          <span className="text-xs text-muted-foreground">{shapeOpacity}%</span>
+          <span className="text-[13px] text-muted-foreground">{shapeOpacity}%</span>
         </div>
       )}
 
@@ -826,7 +826,7 @@ export function ImageEditorEngine() {
             >
               <ImagePlus className="h-8 w-8 text-muted-foreground/50" />
               <p className="text-muted-foreground">Click to upload an image</p>
-              <p className="text-xs text-muted-foreground/70">JPEG, PNG, WebP supported</p>
+              <p className="text-[13px] text-muted-foreground/70">JPEG, PNG, WebP supported</p>
             </button>
           )}
         </div>
@@ -836,10 +836,10 @@ export function ImageEditorEngine() {
           {image && (
             <Tabs defaultValue="filters">
               <TabsList className="w-full h-auto flex-wrap">
-                <TabsTrigger value="filters" className="flex-1 text-xs">Filters</TabsTrigger>
-                <TabsTrigger value="layers" className="flex-1 text-xs">Layers</TabsTrigger>
-                <TabsTrigger value="resize" className="flex-1 text-xs">Resize</TabsTrigger>
-                <TabsTrigger value="bg" className="flex-1 text-xs">Background</TabsTrigger>
+                <TabsTrigger value="filters" className="flex-1 text-[13px]">Filters</TabsTrigger>
+                <TabsTrigger value="layers" className="flex-1 text-[13px]">Layers</TabsTrigger>
+                <TabsTrigger value="resize" className="flex-1 text-[13px]">Resize</TabsTrigger>
+                <TabsTrigger value="bg" className="flex-1 text-[13px]">Background</TabsTrigger>
               </TabsList>
 
               {/* ── Filters Tab ── */}
@@ -880,7 +880,7 @@ export function ImageEditorEngine() {
                       { icon: Droplet, label: "Saturation", value: filters.saturation, min: 0, max: 200, key: "saturation" as const },
                     ].map(({ icon: Icon, label, value, min, max, key }) => (
                       <div key={key} className="space-y-1.5">
-                        <div className="flex justify-between text-xs">
+                        <div className="flex justify-between text-[13px]">
                           <span className="flex items-center gap-1"><Icon className="h-3 w-3" /> {label}</span>
                           <span>{value}%</span>
                         </div>
@@ -888,14 +888,14 @@ export function ImageEditorEngine() {
                       </div>
                     ))}
                     <div className="space-y-1.5">
-                      <div className="flex justify-between text-xs">
+                      <div className="flex justify-between text-[13px]">
                         <span className="flex items-center gap-1"><Wand2 className="h-3 w-3" /> Warmth</span>
                         <span>{filters.warmth > 0 ? "+" : ""}{filters.warmth}</span>
                       </div>
                       <Slider aria-label="Warmth" value={[filters.warmth + 50]} onValueChange={(v) => { const val = Array.isArray(v) ? v[0] : v; pushUndo(); setFilters((f) => ({ ...f, warmth: val - 50 })); }} min={0} max={100} />
                     </div>
                     <div className="space-y-1.5">
-                      <div className="flex justify-between text-xs">
+                      <div className="flex justify-between text-[13px]">
                         <span>Blur</span>
                         <span>{filters.blur}px</span>
                       </div>
@@ -939,12 +939,12 @@ export function ImageEditorEngine() {
                   </CardHeader>
                   <CardContent className="space-y-1.5">
                     {layers.length === 0 && (
-                      <p className="text-xs text-muted-foreground text-center py-4">No layers. Add overlay images.</p>
+                      <p className="text-[13px] text-muted-foreground text-center py-4">No layers. Add overlay images.</p>
                     )}
                     {layers.map((layer) => (
                       <div
                         key={layer.id}
-                        className={`flex flex-wrap items-center gap-1 text-xs py-2 border-b ${selectedLayerId === layer.id ? "border-primary bg-primary/5" : "border-border hover:bg-muted/50"}`}
+                        className={`flex flex-wrap items-center gap-1 text-[13px] py-2 border-b ${selectedLayerId === layer.id ? "border-primary bg-primary/5" : "border-border hover:bg-muted/50"}`}
                       >
                         <Button variant="ghost" size="icon" className="h-11 w-11" title="Toggle layer visibility" aria-label={`Toggle ${layer.name} visibility`} aria-pressed={layer.visible} onClick={() => { pushUndo(); toggleLayerVisibility(layer.id); }}>
                           {layer.visible ? <Eye className="h-3 w-3" /> : <EyeOff className="h-3 w-3" />}
@@ -974,22 +974,22 @@ export function ImageEditorEngine() {
                       </CardHeader>
                       <CardContent className="space-y-3">
                         <div>
-                          <label className="text-xs text-muted-foreground">Name</label>
+                          <label className="text-[13px] text-muted-foreground">Name</label>
                           <Input aria-label="Layer name" value={layer.name} onChange={(e) => updateLayer(layer.id, { name: e.target.value })} className="h-8 text-sm mt-1" />
                         </div>
                         <div className="space-y-1.5">
-                          <div className="flex justify-between text-xs">
+                          <div className="flex justify-between text-[13px]">
                             <span>Opacity</span><span>{layer.opacity}%</span>
                           </div>
                           <Slider aria-label="Layer opacity" value={[layer.opacity]} onValueChange={(v) => updateLayer(layer.id, { opacity: Array.isArray(v) ? v[0] : v })} min={10} max={100} />
                         </div>
                         <div className="grid grid-cols-2 gap-2">
                           <div>
-                            <label className="text-xs text-muted-foreground">X</label>
+                            <label className="text-[13px] text-muted-foreground">X</label>
                             <Input aria-label="Layer X position" type="number" value={layer.x} onChange={(e) => updateLayer(layer.id, { x: Number(e.target.value) || 0 })} className="h-8 text-sm mt-1" />
                           </div>
                           <div>
-                            <label className="text-xs text-muted-foreground">Y</label>
+                            <label className="text-[13px] text-muted-foreground">Y</label>
                             <Input aria-label="Layer Y position" type="number" value={layer.y} onChange={(e) => updateLayer(layer.id, { y: Number(e.target.value) || 0 })} className="h-8 text-sm mt-1" />
                           </div>
                         </div>
@@ -1008,24 +1008,24 @@ export function ImageEditorEngine() {
                     </CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-3">
-                    <div className="flex items-center gap-2 text-xs">
+                    <div className="flex items-center gap-2 text-[13px]">
                       <span>Lock aspect ratio</span>
                       <input aria-label="Lock aspect ratio" type="checkbox" checked={lockAspect} onChange={(e) => setLockAspect(e.target.checked)} className="h-5 w-5 accent-primary" />
                     </div>
                     <div className="grid grid-cols-2 gap-2">
                       <div>
-                        <label className="text-xs text-muted-foreground">Width (px)</label>
+                        <label className="text-[13px] text-muted-foreground">Width (px)</label>
                         <Input aria-label="Width in pixels" type="number" value={resizeW} onChange={(e) => handleResizeWChange(Number(e.target.value) || 1)} className="h-8 text-sm mt-1" min={1} />
                       </div>
                       <div>
-                        <label className="text-xs text-muted-foreground">Height (px)</label>
+                        <label className="text-[13px] text-muted-foreground">Height (px)</label>
                         <Input aria-label="Height in pixels" type="number" value={resizeH} onChange={(e) => handleResizeHChange(Number(e.target.value) || 1)} className="h-8 text-sm mt-1" min={1} />
                       </div>
                     </div>
                     <Button size="sm" onClick={applyResize} className="w-full gap-1.5">
                       <Maximize2 className="h-3.5 w-3.5" /> Apply Resize
                     </Button>
-                    <p className="text-xs text-muted-foreground">Current: {imageSize.width} × {imageSize.height}px</p>
+                    <p className="text-[13px] text-muted-foreground">Current: {imageSize.width} × {imageSize.height}px</p>
                   </CardContent>
                 </Card>
               </TabsContent>
@@ -1039,15 +1039,15 @@ export function ImageEditorEngine() {
                     </CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-3">
-                    <div className="flex items-center gap-2 text-xs">
+                    <div className="flex items-center gap-2 text-[13px]">
                       <span>Show background</span>
                       <input aria-label="Show background" type="checkbox" checked={showBg} onChange={(e) => { pushUndo(); setShowBg(e.target.checked); }} className="h-5 w-5 accent-primary" />
                     </div>
                     {showBg && (
                       <div className="flex items-center gap-2">
-                        <span className="text-xs">Color:</span>
+                        <span className="text-[13px]">Color:</span>
                         <input aria-label="Background color" type="color" value={bgColor} onChange={(e) => setBgColor(e.target.value)} className="w-11 h-11 rounded cursor-pointer" />
-                        <span className="text-xs text-muted-foreground">{bgColor}</span>
+                        <span className="text-[13px] text-muted-foreground">{bgColor}</span>
                       </div>
                     )}
                   </CardContent>
@@ -1061,7 +1061,7 @@ export function ImageEditorEngine() {
                     </CardHeader>
                     <CardContent className="space-y-1.5">
                       {textOverlays.map((overlay) => (
-                        <div key={overlay.id} className="flex items-center gap-2 text-xs p-1.5 rounded hover:bg-muted/50">
+                        <div key={overlay.id} className="flex items-center gap-2 text-[13px] p-1.5 rounded hover:bg-muted/50">
                           <Type className="h-3 w-3 text-muted-foreground" />
                           <span className="truncate flex-1">{overlay.text}</span>
                           <Button variant="ghost" size="icon" className="h-11 w-11 text-destructive" title="Delete text" aria-label={`Delete text ${overlay.text}`}
@@ -1071,7 +1071,7 @@ export function ImageEditorEngine() {
                         </div>
                       ))}
                       {shapeOverlays.map((shape) => (
-                        <div key={shape.id} className="flex items-center gap-2 text-xs p-1.5 rounded hover:bg-muted/50">
+                        <div key={shape.id} className="flex items-center gap-2 text-[13px] p-1.5 rounded hover:bg-muted/50">
                           <Square className="h-3 w-3 text-muted-foreground" />
                           <span className="truncate flex-1 capitalize">{shape.type}</span>
                           <Button variant="ghost" size="icon" className="h-11 w-11 text-destructive" title="Delete shape" aria-label={`Delete ${shape.type}`}

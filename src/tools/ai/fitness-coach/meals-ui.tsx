@@ -151,35 +151,22 @@ export function NutritionAIEngine() {
   const currentDay = plan.days[selectedDayIndex] || plan.days[0];
 
   return (
-    <div className="space-y-6">
-      {/* Platform Header Navigation */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border/50 pb-4">
-        <div className="flex items-center gap-2">
-          <div className="p-2 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
-            <Utensils className="h-6 w-6" />
-          </div>
-          <div>
-            <h2 className="text-xl font-bold tracking-tight">AI Nutrition & Meal Planner Platform</h2>
-            <p className="text-xs text-muted-foreground">7-day tailored meal blueprints, automated grocery checklists & clinical AI nutrition</p>
-          </div>
-        </div>
-      </div>
-
+    <div className="mx-auto max-w-[760px] space-y-6">
       <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as typeof activeTab)} className="w-full">
         <TabsList className="grid grid-cols-2 md:grid-cols-4 w-full h-auto p-1 bg-muted/60">
-          <TabsTrigger value="planner" className="gap-2 py-2 text-xs md:text-sm">
+          <TabsTrigger value="planner" className="gap-2 py-2 text-[13px] md:text-sm">
             <Calendar className="h-4 w-4 text-emerald-500" />
             7-Day Meal Plan
           </TabsTrigger>
-          <TabsTrigger value="grocery" className="gap-2 py-2 text-xs md:text-sm">
+          <TabsTrigger value="grocery" className="gap-2 py-2 text-[13px] md:text-sm">
             <ShoppingCart className="h-4 w-4 text-blue-500" />
             Smart Grocery
           </TabsTrigger>
-          <TabsTrigger value="analyzer" className="gap-2 py-2 text-xs md:text-sm">
+          <TabsTrigger value="analyzer" className="gap-2 py-2 text-[13px] md:text-sm">
             <Apple className="h-4 w-4 text-amber-500" />
             Recipe Analyzer
           </TabsTrigger>
-          <TabsTrigger value="consult" className="gap-2 py-2 text-xs md:text-sm">
+          <TabsTrigger value="consult" className="gap-2 py-2 text-[13px] md:text-sm">
             <Sparkles className="h-4 w-4 text-violet-500" />
             AI Nutritionist
           </TabsTrigger>
@@ -202,9 +189,9 @@ export function NutritionAIEngine() {
             <CardContent>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 <div>
-                  <Label className="text-xs font-semibold mb-1.5 block">Dietary Style</Label>
+                  <Label className="text-[13px] font-semibold mb-1.5 block">Dietary Style</Label>
                   <Select value={dietType} onValueChange={(v) => setDietType((v ?? "high_protein") as DietType)}>
-                    <SelectTrigger className="text-xs">
+                    <SelectTrigger className="text-[13px]">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -218,23 +205,23 @@ export function NutritionAIEngine() {
                 </div>
 
                 <div>
-                  <Label className="text-xs font-semibold mb-1.5 block">Daily Calorie Target</Label>
+                  <Label className="text-[13px] font-semibold mb-1.5 block">Daily Calorie Target</Label>
                   <div className="flex items-center gap-2">
                     <Input
                       type="number"
                       value={targetCalories}
                       onChange={(e) => setTargetCalories(Number(e.target.value))}
-                      className="h-9 text-xs"
+                      className="h-9 text-[13px]"
                       step={50}
                     />
-                    <span className="text-xs text-muted-foreground">kcal</span>
+                    <span className="text-[13px] text-muted-foreground">kcal</span>
                   </div>
                 </div>
 
                 <div>
-                  <Label className="text-xs font-semibold mb-1.5 block">Meal Structure</Label>
+                  <Label className="text-[13px] font-semibold mb-1.5 block">Meal Structure</Label>
                   <Select value={mealFreq} onValueChange={(v) => setMealFreq((v ?? "3_meals_2_snacks") as MealFrequency)}>
-                    <SelectTrigger className="text-xs">
+                    <SelectTrigger className="text-[13px]">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -246,7 +233,7 @@ export function NutritionAIEngine() {
                 </div>
 
                 <div className="flex items-end">
-                  <Button onClick={handleGeneratePlan} className="w-full gap-2 text-xs bg-emerald-600 hover:bg-emerald-700 text-white">
+                  <Button onClick={handleGeneratePlan} className="w-full gap-2 text-[13px]">
                     <RefreshCw className="h-3.5 w-3.5" /> Rebuild 7-Day Plan
                   </Button>
                 </div>
@@ -261,7 +248,7 @@ export function NutritionAIEngine() {
                 key={d.dayNumber}
                 variant={selectedDayIndex === index ? "default" : "outline"}
                 size="sm"
-                className="text-xs h-8 px-3"
+                className="text-[13px] h-8 px-3"
                 onClick={() => setSelectedDayIndex(index)}
               >
                 {d.dayName}
@@ -276,9 +263,9 @@ export function NutritionAIEngine() {
                 <h3 className="text-base font-bold text-foreground">
                   {currentDay.dayName} Nutrition Overview
                 </h3>
-                <p className="text-xs text-muted-foreground">{currentDay.meals.length} Scheduled Meals</p>
+                <p className="text-[13px] text-muted-foreground">{currentDay.meals.length} Scheduled Meals</p>
               </div>
-              <div className="flex items-center gap-3 text-xs font-mono">
+              <div className="flex items-center gap-3 text-[13px] font-mono">
                 <span className="p-1.5 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-bold">
                   {currentDay.totalCalories} kcal
                 </span>
@@ -301,28 +288,28 @@ export function NutritionAIEngine() {
                   <div>
                     <CardHeader className="pb-2 bg-muted/20 border-b border-border/40">
                       <div className="flex items-center justify-between">
-                        <Badge variant="outline" className="text-[10px] uppercase font-bold text-emerald-600 dark:text-emerald-400 border-emerald-500/30">
+                        <Badge variant="outline" className="text-[13px] uppercase font-bold text-emerald-600 dark:text-emerald-400 border-emerald-500/30">
                           {meal.category}
                         </Badge>
-                        <span className="flex items-center gap-1 text-[11px] text-muted-foreground font-mono">
+                        <span className="flex items-center gap-1 text-[13px] text-muted-foreground font-mono">
                           <Clock className="h-3 w-3" /> {meal.prepTimeMins} min
                         </span>
                       </div>
                       <CardTitle className="text-sm font-semibold mt-1 leading-snug">{meal.name}</CardTitle>
                     </CardHeader>
                     <CardContent className="pt-3 space-y-3">
-                      <div className="flex items-center justify-between text-xs font-mono bg-muted/40 p-1.5 rounded-md">
+                      <div className="flex items-center justify-between text-[13px] font-mono bg-muted/40 p-1.5 rounded-md">
                         <span className="font-bold text-emerald-600 dark:text-emerald-400">{meal.calories} kcal</span>
                         <span className="text-muted-foreground">P:{meal.protein}g · C:{meal.carbs}g · F:{meal.fat}g</span>
                       </div>
 
                       <div className="space-y-1">
-                        <span className="text-[11px] font-semibold text-muted-foreground block">Key Ingredients:</span>
-                        <ul className="text-xs space-y-0.5 text-muted-foreground">
+                        <span className="text-[13px] font-semibold text-muted-foreground block">Key Ingredients:</span>
+                        <ul className="text-[13px] space-y-0.5 text-muted-foreground">
                           {meal.ingredients.map((ing, i) => (
                             <li key={i} className="flex justify-between">
                               <span>• {ing.name}</span>
-                              <span className="font-mono text-[11px]">{ing.amount}</span>
+                              <span className="font-mono text-[13px]">{ing.amount}</span>
                             </li>
                           ))}
                         </ul>
@@ -330,7 +317,7 @@ export function NutritionAIEngine() {
                     </CardContent>
                   </div>
 
-                  <div className="p-3 border-t border-border/40 bg-muted/10 text-[11px] text-muted-foreground italic">
+                  <div className="p-3 border-t border-border/40 bg-muted/10 text-[13px] text-muted-foreground italic">
                     {meal.instructions[0]}
                   </div>
                 </Card>
@@ -358,7 +345,7 @@ export function NutritionAIEngine() {
                 <Button
                   variant="outline"
                   size="sm"
-                  className="text-xs gap-1.5"
+                  className="text-[13px] gap-1.5"
                   onClick={() => {
                     const txt = grocerySections
                       .map(
@@ -381,11 +368,11 @@ export function NutritionAIEngine() {
                   placeholder="Add item (e.g. Grass-fed butter, lemons, dark chocolate)"
                   value={newGroceryItem}
                   onChange={(e) => setNewGroceryItem(e.target.value)}
-                  className="h-8 text-xs flex-1 min-w-[200px]"
+                  className="h-8 text-[13px] flex-1 min-w-[200px]"
                   onKeyDown={(e) => e.key === "Enter" && addCustomGrocery()}
                 />
                 <Select value={newGroceryCat} onValueChange={(v) => setNewGroceryCat(v ?? "Produce")}>
-                  <SelectTrigger className="h-8 text-xs w-36">
+                  <SelectTrigger className="h-8 text-[13px] w-36">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -396,7 +383,7 @@ export function NutritionAIEngine() {
                     <SelectItem value="Spices & Oils">Spices & Oils</SelectItem>
                   </SelectContent>
                 </Select>
-                <Button size="sm" onClick={addCustomGrocery} className="h-8 text-xs gap-1">
+                <Button size="sm" onClick={addCustomGrocery} className="h-8 text-[13px] gap-1">
                   <Plus className="h-3 w-3" /> Add
                 </Button>
               </div>
@@ -406,10 +393,10 @@ export function NutritionAIEngine() {
                 {grocerySections.map((sec, catIdx) => (
                   <div key={sec.category} className="p-4 rounded-xl border border-border/60 bg-card space-y-3">
                     <div className="flex items-center justify-between border-b border-border/40 pb-2">
-                      <span className="font-semibold text-xs tracking-wide uppercase text-foreground">
+                      <span className="font-semibold text-[13px] tracking-wide uppercase text-foreground">
                         {sec.category}
                       </span>
-                      <Badge variant="secondary" className="text-[10px]">
+                      <Badge variant="secondary" className="text-[13px]">
                         {sec.items.length} items
                       </Badge>
                     </div>
@@ -419,7 +406,7 @@ export function NutritionAIEngine() {
                         <div
                           key={item.name + itemIdx}
                           onClick={() => toggleGroceryItem(catIdx, itemIdx)}
-                          className={`flex items-start justify-between gap-2 p-1.5 rounded cursor-pointer transition-colors text-xs ${
+                          className={`flex items-start justify-between gap-2 p-1.5 rounded cursor-pointer transition-colors text-[13px] ${
                             item.checked ? "line-through opacity-50 bg-muted/20" : "hover:bg-muted/40"
                           }`}
                         >
@@ -431,7 +418,7 @@ export function NutritionAIEngine() {
                             )}
                             <span className="text-foreground">{item.name}</span>
                           </div>
-                          <span className="text-[11px] font-mono text-muted-foreground shrink-0">
+                          <span className="text-[13px] font-mono text-muted-foreground shrink-0">
                             {item.amount}
                           </span>
                         </div>
@@ -461,27 +448,27 @@ export function NutritionAIEngine() {
               </CardHeader>
               <CardContent className="space-y-4">
                 <div>
-                  <Label className="text-xs font-semibold mb-1 block">Recipe Name</Label>
+                  <Label className="text-[13px] font-semibold mb-1 block">Recipe Name</Label>
                   <Input
                     value={recipeName}
                     onChange={(e) => setRecipeName(e.target.value)}
                     placeholder="e.g. Turkey Sweet Potato Skillet"
-                    className="h-9 text-xs"
+                    className="h-9 text-[13px]"
                   />
                 </div>
 
                 <div>
-                  <Label className="text-xs font-semibold mb-1 block">Ingredients List (one per line)</Label>
+                  <Label className="text-[13px] font-semibold mb-1 block">Ingredients List (one per line)</Label>
                   <Textarea
                     value={ingredientsText}
                     onChange={(e) => setIngredientsText(e.target.value)}
                     rows={6}
-                    className="text-xs font-mono"
+                    className="text-[13px] font-mono"
                     placeholder="200g chicken breast&#10;150g sweet potato&#10;1 tbsp olive oil"
                   />
                 </div>
 
-                <Button onClick={handleAnalyzeRecipe} className="w-full text-xs gap-1.5">
+                <Button onClick={handleAnalyzeRecipe} className="w-full text-[13px] gap-1.5">
                   Analyze Nutrition
                 </Button>
               </CardContent>
@@ -498,9 +485,9 @@ export function NutritionAIEngine() {
                       <CardDescription>Macro breakdown & health score.</CardDescription>
                     </div>
                     <div className="text-right">
-                      <span className="text-[10px] uppercase font-bold text-muted-foreground block">Health Score</span>
+                      <span className="text-[13px] uppercase font-bold text-muted-foreground block">Health Score</span>
                       <span className="text-2xl font-black text-emerald-600 dark:text-emerald-400">
-                        {analysisResult.healthScore} <span className="text-xs font-normal text-muted-foreground">/ 100</span>
+                        {analysisResult.healthScore} <span className="text-[13px] font-normal text-muted-foreground">/ 100</span>
                       </span>
                     </div>
                   </div>
@@ -508,30 +495,30 @@ export function NutritionAIEngine() {
                 <CardContent className="space-y-6">
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
                     <div className="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20">
-                      <span className="text-[10px] text-muted-foreground uppercase font-semibold block">Calories</span>
+                      <span className="text-[13px] text-muted-foreground uppercase font-semibold block">Calories</span>
                       <span className="text-xl font-bold font-mono text-emerald-600 dark:text-emerald-400">{analysisResult.totalCalories}</span>
                     </div>
                     <div className="p-2.5 rounded-lg bg-rose-500/10 border border-rose-500/20">
-                      <span className="text-[10px] text-muted-foreground uppercase font-semibold block">Protein</span>
+                      <span className="text-[13px] text-muted-foreground uppercase font-semibold block">Protein</span>
                       <span className="text-xl font-bold font-mono text-rose-600 dark:text-rose-400">{analysisResult.protein}g</span>
                     </div>
                     <div className="p-2.5 rounded-lg bg-cyan-500/10 border border-cyan-500/20">
-                      <span className="text-[10px] text-muted-foreground uppercase font-semibold block">Carbs</span>
+                      <span className="text-[13px] text-muted-foreground uppercase font-semibold block">Carbs</span>
                       <span className="text-xl font-bold font-mono text-cyan-600 dark:text-cyan-400">{analysisResult.carbs}g</span>
                     </div>
                     <div className="p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/20">
-                      <span className="text-[10px] text-muted-foreground uppercase font-semibold block">Fats</span>
+                      <span className="text-[13px] text-muted-foreground uppercase font-semibold block">Fats</span>
                       <span className="text-xl font-bold font-mono text-amber-600 dark:text-amber-400">{analysisResult.fat}g</span>
                     </div>
                   </div>
 
                   <div className="space-y-2">
-                    <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground block">
+                    <span className="text-[13px] font-semibold uppercase tracking-wider text-muted-foreground block">
                       Nutritional Highlights
                     </span>
                     <div className="flex flex-wrap gap-2">
                       {analysisResult.keyNutrients.map((kn) => (
-                        <Badge key={kn} variant="outline" className="text-xs py-1 px-2.5 bg-muted/40">
+                        <Badge key={kn} variant="outline" className="text-[13px] py-1 px-2.5 bg-muted/40">
                           {kn}
                         </Badge>
                       ))}
@@ -573,7 +560,7 @@ export function NutritionAIEngine() {
                     key={promptText}
                     variant="outline"
                     size="sm"
-                    className="text-xs h-auto py-1 px-2.5 rounded-full text-muted-foreground hover:text-foreground"
+                    className="text-[13px] h-auto py-1 px-2.5 rounded-full text-muted-foreground hover:text-foreground"
                     onClick={() => {
                       setNutriPrompt(promptText);
                       handleConsultNutritionist(promptText);
@@ -596,7 +583,8 @@ export function NutritionAIEngine() {
                   <Button
                     onClick={() => handleConsultNutritionist()}
                     disabled={isNutriLoading}
-                    className="gap-2 text-xs bg-violet-600 hover:bg-violet-700 text-white"
+                    title={isNutriLoading ? "Waiting for the reply" : undefined}
+                    className="gap-2 text-[13px]"
                   >
                     {isNutriLoading ? (
                       <>
@@ -604,7 +592,7 @@ export function NutritionAIEngine() {
                       </>
                     ) : (
                       <>
-                        <Sparkles className="h-3.5 w-3.5" /> Consult Nutritionist (20 cr)
+                        <Sparkles className="h-3.5 w-3.5" /> Consult Nutritionist
                       </>
                     )}
                   </Button>
@@ -614,19 +602,19 @@ export function NutritionAIEngine() {
               {nutriResponse && (
                 <div className="mt-6 p-4 rounded-xl bg-card border border-border/60 shadow-xs space-y-3">
                   <div className="flex items-center justify-between border-b border-border/40 pb-2">
-                    <span className="text-xs font-semibold text-violet-600 dark:text-violet-400 flex items-center gap-1.5">
+                    <span className="text-[13px] font-semibold text-violet-600 dark:text-violet-400 flex items-center gap-1.5">
                       <Sparkles className="h-3.5 w-3.5" /> Clinical Nutrition Assessment
                     </span>
                     <Button
                       variant="ghost"
                       size="sm"
-                      className="h-7 text-xs gap-1"
+                      className="h-7 text-[13px] gap-1"
                       onClick={() => copyText(nutriResponse)}
                     >
                       <Copy className="h-3 w-3" /> Copy
                     </Button>
                   </div>
-                  <div className="text-xs leading-relaxed whitespace-pre-wrap text-foreground">
+                  <div className="text-[13px] leading-relaxed whitespace-pre-wrap text-foreground">
                     {nutriResponse}
                   </div>
                 </div>

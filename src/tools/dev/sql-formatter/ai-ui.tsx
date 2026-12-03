@@ -200,7 +200,7 @@ export function AISQLAssistantEngine() {
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="text-xs text-muted-foreground font-medium">Dialect:</span>
+          <span className="text-[13px] text-muted-foreground font-medium">Dialect:</span>
           <select
             value={dialect}
             onChange={(e) => setDialect(e.target.value)}
@@ -216,7 +216,7 @@ export function AISQLAssistantEngine() {
 
       {/* Input area */}
       <div className="space-y-1.5">
-        <Label className="text-xs font-semibold">
+        <Label className="text-[13px] font-semibold">
           {action === "generate" ? "Describe What Data You Want to Retrieve" : "SQL Query"}
         </Label>
         <Textarea
@@ -232,7 +232,7 @@ export function AISQLAssistantEngine() {
 
         {action === "generate" && (
           <div className="flex flex-wrap items-center gap-1.5 pt-1">
-            <span className="text-xs text-muted-foreground mr-1">Examples:</span>
+            <span className="text-[13px] text-muted-foreground mr-1">Examples:</span>
             {[
               "Find top 10 customers by revenue",
               "Users registered in last 30 days",
@@ -246,7 +246,7 @@ export function AISQLAssistantEngine() {
                   setInput(p);
                   setResult(ruleBasedSQLAssist(p, "generate", dialect));
                 }}
-                className="px-2 py-0.5 rounded-full bg-muted hover:bg-primary/10 border text-[11px] font-medium transition-colors"
+                className="px-2 py-0.5 rounded-full bg-muted hover:bg-primary/10 border text-[13px] font-medium transition-colors"
               >
                 {p}
               </button>
@@ -255,7 +255,7 @@ export function AISQLAssistantEngine() {
         )}
       </div>
 
-      <Button onClick={handleAssist} disabled={isLoading} className="w-full gap-2 h-9 text-xs">
+      <Button onClick={handleAssist} disabled={isLoading} title={isLoading ? "Working, please wait" : undefined} className="w-full gap-2 h-9 text-xs">
         {isLoading ? (
           <Loader2 className="h-4 w-4 animate-spin" />
         ) : (
@@ -264,7 +264,7 @@ export function AISQLAssistantEngine() {
         Run {action === "generate" ? "SQL Generation" : action.charAt(0).toUpperCase() + action.slice(1)}
       </Button>
 
-      {error && <p className="text-xs text-amber-500">{error}</p>}
+      {error && <p className="text-[13px] text-amber-500">{error}</p>}
 
       {/* Result Display */}
       {result && (
@@ -273,7 +273,7 @@ export function AISQLAssistantEngine() {
           <Card className="border-2 border-primary/20">
             <CardContent className="p-4 space-y-2">
               <div className="flex items-center justify-between">
-                <Label className="text-xs font-bold text-foreground">
+                <Label className="text-[13px] font-bold text-foreground">
                   {action === "generate" ? "Generated SQL Query" : action === "format" ? "Formatted SQL" : "SQL Query"}
                 </Label>
                 <Button
@@ -297,7 +297,7 @@ export function AISQLAssistantEngine() {
             <Card className="border-2 border-green-500/20 bg-green-500/5">
               <CardContent className="p-4 space-y-2">
                 <div className="flex items-center justify-between">
-                  <Label className="text-xs font-bold text-green-700 dark:text-green-300 flex items-center gap-1.5">
+                  <Label className="text-[13px] font-bold text-green-700 dark:text-green-300 flex items-center gap-1.5">
                     <Zap className="h-3.5 w-3.5" /> Optimized Query Rewrite
                   </Label>
                   <Button
@@ -321,10 +321,10 @@ export function AISQLAssistantEngine() {
           {result.explanation && (
             <Card>
               <CardContent className="p-4 space-y-1">
-                <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider block">
+                <span className="text-[13px] font-bold text-muted-foreground uppercase tracking-wider block">
                   Analysis & Breakdown
                 </span>
-                <p className="text-xs text-foreground/90 leading-relaxed whitespace-pre-wrap">
+                <p className="text-[13px] text-foreground/90 leading-relaxed whitespace-pre-wrap">
                   {result.explanation}
                 </p>
               </CardContent>
@@ -334,7 +334,7 @@ export function AISQLAssistantEngine() {
           {/* Suggestions */}
           {result.suggestions && result.suggestions.length > 0 && (
             <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/20 space-y-2">
-              <span className="text-xs font-bold text-amber-700 dark:text-amber-300 flex items-center gap-1.5">
+              <span className="text-[13px] font-bold text-amber-700 dark:text-amber-300 flex items-center gap-1.5">
                 <Lightbulb className="h-3.5 w-3.5" /> Performance & Indexing Suggestions
               </span>
               <div className="space-y-1.5 pl-1">

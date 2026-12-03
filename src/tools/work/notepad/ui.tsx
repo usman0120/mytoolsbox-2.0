@@ -128,12 +128,7 @@ export function NotesAppEngine() {
     <div className="space-y-4">
       {/* Top action bar */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 className="text-xl font-bold flex items-center gap-2">
-            <FileText className="h-5 w-5 text-primary" /> Notes
-          </h2>
-          <p className="text-sm text-muted-foreground">Markdown notes with tags, instant search, and local storage</p>
-        </div>
+        <div />
         <div className="flex items-center gap-2">
           <Button onClick={handleCreateNote} size="sm" className="gap-1.5 text-xs">
             <Plus className="h-3.5 w-3.5" /> New Note
@@ -161,7 +156,7 @@ export function NotesAppEngine() {
             <div className="flex flex-wrap gap-1 items-center max-h-16 overflow-y-auto">
               <Badge
                 variant={selectedTag === "all" ? "default" : "outline"}
-                className="cursor-pointer text-[10px] px-2 py-0.5"
+                className="cursor-pointer text-[13px] px-2 py-0.5"
                 onClick={() => setSelectedTag("all")}
               >
                 All
@@ -170,7 +165,7 @@ export function NotesAppEngine() {
                 <Badge
                   key={t}
                   variant={selectedTag === t ? "default" : "outline"}
-                  className="cursor-pointer text-[10px] px-2 py-0.5"
+                  className="cursor-pointer text-[13px] px-2 py-0.5"
                   onClick={() => setSelectedTag(t)}
                 >
                   #{t}
@@ -206,10 +201,10 @@ export function NotesAppEngine() {
                     </button>
                   </div>
                 </div>
-                <p className="text-[11px] text-muted-foreground line-clamp-1 mt-1">
+                <p className="text-[13px] text-muted-foreground line-clamp-1 mt-1">
                   {note.content.replace(/^[#\s*-]+/, "") || "Empty note"}
                 </p>
-                <div className="flex items-center justify-between mt-2 text-[10px] text-muted-foreground">
+                <div className="flex items-center justify-between mt-2 text-[13px] text-muted-foreground">
                   <span>{new Date(note.updatedAt).toLocaleDateString()}</span>
                   {note.tags.length > 0 && (
                     <div className="flex gap-1 truncate">
@@ -260,9 +255,9 @@ export function NotesAppEngine() {
                   value={newTagInput}
                   onChange={(e) => setNewTagInput(e.target.value)}
                   onKeyDown={(e) => e.key === "Enter" && handleAddTag()}
-                  className="h-6 w-24 text-[10px] px-1.5"
+                  className="h-6 w-24 text-[13px] px-1.5"
                 />
-                <Button size="sm" variant="ghost" onClick={handleAddTag} className="h-6 text-[10px] px-1.5">
+                <Button size="sm" variant="ghost" onClick={handleAddTag} className="h-6 text-[13px] px-1.5">
                   Add
                 </Button>
               </div>
@@ -279,7 +274,7 @@ export function NotesAppEngine() {
                     <Eye className="h-3 w-3" /> Preview
                   </TabsTrigger>
                 </TabsList>
-                <div className="flex items-center gap-3 text-[11px] text-muted-foreground font-mono">
+                <div className="flex items-center gap-3 text-[13px] text-muted-foreground font-mono">
                   <span>{stats.wordCount} words</span>
                   <span>{stats.charCount} chars</span>
                   <span className="flex items-center gap-1">

@@ -73,14 +73,14 @@ export function PeriodicTable() {
                   dim(e) && "opacity-25",
                 )}
               >
-                <span className="text-[9px] text-muted-foreground">{e.z}</span>
+                <span className="text-[13px] text-muted-foreground">{e.z}</span>
                 <span className="text-[15px] font-semibold">{e.symbol}</span>
               </button>
             ))}
-            <span className="flex items-center justify-center text-[10px] text-muted-foreground" style={{ gridRow: 6, gridColumn: 3 }}>
+            <span className="flex items-center justify-center text-[13px] text-muted-foreground" style={{ gridRow: 6, gridColumn: 3 }}>
               57–71
             </span>
-            <span className="flex items-center justify-center text-[10px] text-muted-foreground" style={{ gridRow: 7, gridColumn: 3 }}>
+            <span className="flex items-center justify-center text-[13px] text-muted-foreground" style={{ gridRow: 7, gridColumn: 3 }}>
               89–103
             </span>
             <div style={{ gridRow: 8, gridColumn: "1 / -1" }} className="h-2" />
@@ -89,7 +89,7 @@ export function PeriodicTable() {
 
         <aside ref={details} className="scroll-mt-20 self-start rounded-xl border bg-card p-4" aria-live="polite">
           <div className={cn("flex size-20 flex-col items-center justify-center rounded-lg", TINT[selected.category])}>
-            <span className="text-xs text-muted-foreground">{selected.z}</span>
+            <span className="text-[13px] text-muted-foreground">{selected.z}</span>
             <span className="text-3xl font-bold">{selected.symbol}</span>
           </div>
           <h2 className="mt-3 text-xl font-semibold">{selected.name}</h2>
@@ -112,7 +112,7 @@ export function PeriodicTable() {
           <Link href={`/calc/molar-mass-calculator?formula=${encodeURIComponent(selected.symbol)}`} className="mt-4 inline-block text-sm font-medium underline-offset-4 hover:underline">
             Molar mass of a compound →
           </Link>
-          <p className="mt-3 text-xs text-muted-foreground">Masses in brackets are for the most stable known isotope.</p>
+          <p className="mt-3 text-[13px] text-muted-foreground">Masses in brackets are for the most stable known isotope.</p>
         </aside>
       </div>
 
@@ -123,7 +123,7 @@ export function PeriodicTable() {
             type="button"
             aria-pressed={cat === c}
             onClick={() => setCat(cat === c ? null : c)}
-            className={cn("flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs", cat === c ? "border-foreground" : "hover:border-foreground/30")}
+            className={cn("flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[13px]", cat === c ? "border-foreground" : "hover:border-foreground/30")}
           >
             <span className={cn("size-3 rounded-sm", TINT[c])} />
             {CATEGORY_LABEL[c]}

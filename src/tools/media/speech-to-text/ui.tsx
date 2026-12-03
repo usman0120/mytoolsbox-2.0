@@ -133,7 +133,7 @@ export function SpeechToTextEngine() {
                           }}
                           className="flex w-full gap-3 px-4 py-2 text-left hover:bg-muted/60"
                         >
-                          <span className="tabular w-14 shrink-0 text-xs leading-6 text-muted-foreground">{formatTime(s.start)}</span>
+                          <span className="tabular w-14 shrink-0 text-[13px] leading-6 text-muted-foreground">{formatTime(s.start)}</span>
                           <span className="leading-6">{s.text.trim()}</span>
                         </button>
                       </li>
@@ -182,7 +182,7 @@ export function SpeechToTextEngine() {
               { value: "accurate", label: `Accurate · ${WHISPER_MODELS.accurate.sizeMb} MB` },
             ]}
           />
-          <p className="text-xs text-muted-foreground">Downloads once, then works offline. Accurate is better for accents, noise and non-English speech.</p>
+          <p className="text-[13px] text-muted-foreground">Downloads once, then works offline. Accurate is better for accents, noise and non-English speech.</p>
         </div>
         <div className="flex items-center justify-between">
           <Label htmlFor="translate">Translate to English</Label>
@@ -214,7 +214,7 @@ export function SpeechToTextEngine() {
               </Button>
             </div>
           )}
-          <p className="text-xs text-muted-foreground">Runs on your device. A one-hour recording can take several minutes on a laptop.</p>
+          <p className="text-[13px] text-muted-foreground">Runs on your device. A one-hour recording can take several minutes on a laptop.</p>
         </div>
       </aside>
     </div>

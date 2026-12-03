@@ -341,7 +341,7 @@ export function ScreenRecorderEngine() {
                 >
                   <Monitor className="h-6 w-6 text-primary mb-2" />
                   <div className="font-semibold text-sm">Screen / Window</div>
-                  <div className="text-xs text-muted-foreground mt-0.5">
+                  <div className="text-[13px] text-muted-foreground mt-0.5">
                     Record full desktop, app window, or browser tab
                   </div>
                 </button>
@@ -357,7 +357,7 @@ export function ScreenRecorderEngine() {
                 >
                   <Camera className="h-6 w-6 text-primary mb-2" />
                   <div className="font-semibold text-sm">Webcam Only</div>
-                  <div className="text-xs text-muted-foreground mt-0.5">
+                  <div className="text-[13px] text-muted-foreground mt-0.5">
                     Direct camera video feed recording
                   </div>
                 </button>
@@ -366,10 +366,10 @@ export function ScreenRecorderEngine() {
               {recordingMode === "screen" && (
                 <div className="p-3 bg-muted/40 rounded-lg flex items-center justify-between border">
                   <div className="space-y-0.5">
-                    <div className="text-xs font-medium flex items-center gap-1.5">
+                    <div className="text-[13px] font-medium flex items-center gap-1.5">
                       <Camera className="h-3.5 w-3.5 text-primary" /> Webcam Picture-in-Picture
                     </div>
-                    <div className="text-[11px] text-muted-foreground">
+                    <div className="text-[13px] text-muted-foreground">
                       Overlay facecam bubble in corner of screen recording
                     </div>
                   </div>
@@ -394,12 +394,12 @@ export function ScreenRecorderEngine() {
             <CardContent className="space-y-4">
               {/* Audio toggles */}
               <div className="space-y-2">
-                <Label className="text-xs text-muted-foreground">Audio Sources</Label>
+                <Label className="text-[13px] text-muted-foreground">Audio Sources</Label>
                 <div className="grid grid-cols-2 gap-2">
                   <button
                     type="button"
                     onClick={() => setIncludeMic(!includeMic)}
-                    className={`flex items-center gap-2 p-2.5 rounded-lg border text-xs font-medium transition-all ${
+                    className={`flex items-center gap-2 p-2.5 rounded-lg border text-[13px] font-medium transition-all ${
                       includeMic ? "border-primary bg-primary/5 text-primary" : "border-border text-muted-foreground"
                     }`}
                   >
@@ -410,7 +410,7 @@ export function ScreenRecorderEngine() {
                   <button
                     type="button"
                     onClick={() => setIncludeSystemAudio(!includeSystemAudio)}
-                    className={`flex items-center gap-2 p-2.5 rounded-lg border text-xs font-medium transition-all ${
+                    className={`flex items-center gap-2 p-2.5 rounded-lg border text-[13px] font-medium transition-all ${
                       includeSystemAudio ? "border-primary bg-primary/5 text-primary" : "border-border text-muted-foreground"
                     }`}
                   >
@@ -422,7 +422,7 @@ export function ScreenRecorderEngine() {
 
               {/* Quality selector */}
               <div className="space-y-1.5">
-                <Label className="text-xs text-muted-foreground">Recording Quality</Label>
+                <Label className="text-[13px] text-muted-foreground">Recording Quality</Label>
                 <div className="grid grid-cols-3 gap-1.5">
                   {(
                     [
@@ -436,7 +436,7 @@ export function ScreenRecorderEngine() {
                       type="button"
                       size="sm"
                       variant={qualityPreset === q.id ? "default" : "outline"}
-                      className="text-xs h-8"
+                      className="text-[13px] h-8"
                       onClick={() => setQualityPreset(q.id)}
                     >
                       {q.label}
@@ -478,7 +478,7 @@ export function ScreenRecorderEngine() {
             {/* Mic indicator */}
             {includeMic && (
               <div className="max-w-xs mx-auto space-y-1">
-                <div className="flex items-center justify-between text-xs text-muted-foreground">
+                <div className="flex items-center justify-between text-[13px] text-muted-foreground">
                   <span className="flex items-center gap-1">
                     <Mic className="h-3.5 w-3.5" /> Mic Input
                   </span>
@@ -526,7 +526,7 @@ export function ScreenRecorderEngine() {
                 <CheckCircle2 className="h-5 w-5 text-green-500" />
                 <div>
                   <h4 className="font-semibold text-sm">Recording Completed</h4>
-                  <p className="text-xs text-muted-foreground">
+                  <p className="text-[13px] text-muted-foreground">
                     Duration: {formatDuration(duration)} • Size:{" "}
                     {recordedBlob ? (recordedBlob.size / (1024 * 1024)).toFixed(1) : 0} MB
                   </p>

@@ -611,6 +611,7 @@ export function DesignStudio() {
               )
             }
             disabled={saving}
+            title={saving ? "Saving in progress" : undefined}
           >
             {saving ? "Saving…" : "Save to account"}
           </Button>
@@ -644,7 +645,7 @@ export function DesignStudio() {
                 aria-selected={panel === p}
                 onClick={() => setPanel(p)}
                 className={cn(
-                  "flex-1 rounded-md px-1 py-1.5 text-xs font-medium capitalize",
+                  "flex-1 rounded-md px-1 py-1.5 text-[13px] font-medium capitalize",
                   panel === p
                     ? "bg-muted text-foreground"
                     : "text-muted-foreground hover:text-foreground",
@@ -766,7 +767,7 @@ function TemplatesPanel({ onPick }: { onPick: (t: DesignTemplate) => void }) {
     <div className="space-y-4">
       {SIZES.filter((s) => TEMPLATES.some((t) => t.size === s.id)).map((s) => (
         <section key={s.id}>
-          <h3 className="mb-1.5 text-xs font-medium text-muted-foreground">
+          <h3 className="mb-1.5 text-[13px] font-medium text-muted-foreground">
             {s.name}
           </h3>
           <div className="grid grid-cols-2 gap-2">
@@ -793,7 +794,7 @@ function TemplatesPanel({ onPick }: { onPick: (t: DesignTemplate) => void }) {
                     />
                   )}
                 </span>
-                <span className="mt-1 block truncate text-xs">{t.name}</span>
+                <span className="mt-1 block truncate text-[13px]">{t.name}</span>
               </button>
             ))}
           </div>
@@ -830,7 +831,7 @@ function TextPanel({ onAdd }: { onAdd: (k: TextKind) => void }) {
       >
         Add body text
       </button>
-      <p className="pt-2 text-xs text-muted-foreground">
+      <p className="pt-2 text-[13px] text-muted-foreground">
         Double-click text on the canvas to edit it.
       </p>
     </div>
@@ -953,7 +954,7 @@ function PhotosPanel({
         Upload a photo
       </Button>
       <section>
-        <h3 className="mb-1.5 text-xs font-medium text-muted-foreground">
+        <h3 className="mb-1.5 text-[13px] font-medium text-muted-foreground">
           From your Tray
         </h3>
         {items.length ? (
@@ -979,7 +980,7 @@ function PhotosPanel({
             ))}
           </div>
         ) : (
-          <p className="text-xs text-muted-foreground">
+          <p className="text-[13px] text-muted-foreground">
             Images you open or create in other tools appear here.
           </p>
         )}
@@ -1008,7 +1009,7 @@ function BrandPanel({
   const [pick, setPick] = useState("#0ea5e9");
   return (
     <div className="space-y-3">
-      <p className="text-xs text-muted-foreground">
+      <p className="text-[13px] text-muted-foreground">
         Your colours appear in every colour picker. They are kept in this
         browser.
       </p>
@@ -1022,7 +1023,7 @@ function BrandPanel({
             className="group relative size-9 rounded-md border"
             style={{ background: c }}
           >
-            <span className="absolute inset-0 hidden items-center justify-center rounded-md bg-black/40 text-xs text-white group-hover:flex">
+            <span className="absolute inset-0 hidden items-center justify-center rounded-md bg-black/40 text-[13px] text-white group-hover:flex">
               ×
             </span>
           </button>
@@ -1079,7 +1080,7 @@ function PageProps({
           refresh();
         }}
       />
-      <p className="text-xs text-muted-foreground">
+      <p className="text-[13px] text-muted-foreground">
         Select something on the canvas to edit it. Drag photos onto the page or
         paste them with Ctrl+V.
       </p>
@@ -1415,6 +1416,7 @@ function PhotoProps({
         size="sm"
         className="w-full"
         disabled={!!busy}
+        title={busy ? "Another action is running" : undefined}
         onClick={removeBg}
       >
         {busy ?? "Remove background"}
@@ -1622,7 +1624,7 @@ function NumField({
   };
   return (
     <label className={cn("block", className)}>
-      <span className="mb-0.5 block text-[11px] text-muted-foreground">
+      <span className="mb-0.5 block text-[13px] text-muted-foreground">
         {label}
       </span>
       <input
@@ -1655,7 +1657,7 @@ function ColorField({
   const none = !value || value === "rgba(0,0,0,0)" || value === "transparent";
   return (
     <div className="space-y-1.5">
-      <Label className="text-xs">{label}</Label>
+      <Label className="text-[13px]">{label}</Label>
       <div className="flex flex-wrap items-center gap-1.5">
         <label
           className={cn(
@@ -1680,7 +1682,7 @@ function ColorField({
             type="button"
             onClick={() => onChange("")}
             className={cn(
-              "h-7 rounded-md border px-2 text-xs",
+              "h-7 rounded-md border px-2 text-[13px]",
               none && "border-foreground",
             )}
           >
@@ -1786,7 +1788,7 @@ function ExportMenu({
               className="flex w-full items-baseline justify-between gap-2 rounded-md px-2.5 py-2 text-left text-sm hover:bg-muted"
             >
               <span className="font-medium">{label}</span>
-              <span className="text-xs text-muted-foreground">{hint}</span>
+              <span className="text-[13px] text-muted-foreground">{hint}</span>
             </button>
           ))}
         </div>

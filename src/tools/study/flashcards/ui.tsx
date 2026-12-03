@@ -201,7 +201,7 @@ function Study({ deck, onUpdate, onEdit }: { deck: Deck; onUpdate: (fn: (d: Deck
 
   return (
     <div className="mx-auto max-w-2xl">
-      <div className="mb-2 flex justify-between text-xs text-muted-foreground">
+      <div className="mb-2 flex justify-between text-[13px] text-muted-foreground">
         <span>
           Card {pos + 1} of {ids.length}
         </span>
@@ -228,7 +228,7 @@ function Study({ deck, onUpdate, onEdit }: { deck: Deck; onUpdate: (fn: (d: Deck
           {GRADES.map(({ g, label, cls }) => (
             <button key={g} type="button" onClick={() => grade(g)} className={cn("rounded-lg border bg-card px-2 py-2.5 text-center", cls)}>
               <span className="block text-sm font-medium">{label}</span>
-              <span className="block text-xs text-muted-foreground">
+              <span className="block text-[13px] text-muted-foreground">
                 {nextLabel(card, g, now)} · {g}
               </span>
             </button>
@@ -292,7 +292,7 @@ function Edit({ deck, onUpdate }: { deck: Deck; onUpdate: (fn: (d: Deck) => Deck
             <Label htmlFor="back">Back</Label>
             <textarea id="back" rows={2} value={back} onChange={(e) => setBack(e.target.value)} placeholder="Answer or definition" className={area} />
           </div>
-          <Button type="submit" disabled={!front.trim() || !back.trim()}>
+          <Button type="submit" disabled={!front.trim() || !back.trim()} title={!front.trim() || !back.trim() ? "Fill in both sides of the card first" : undefined}>
             Add card
           </Button>
         </form>
@@ -301,8 +301,8 @@ function Edit({ deck, onUpdate }: { deck: Deck; onUpdate: (fn: (d: Deck) => Deck
           <h3 className="text-sm font-semibold">Paste many</h3>
           <textarea rows={4} value={bulk} onChange={(e) => setBulk(e.target.value)} placeholder={"One per line:\nmitosis - cell division into two identical cells\nosmosis: movement of water across a membrane"} className={area} />
           <div className="flex items-center justify-between gap-2">
-            <span className="text-xs text-muted-foreground">{bulk ? `${preview.length} cards found` : "Separate with a tab, dash, colon or comma"}</span>
-            <Button size="sm" disabled={!preview.length} onClick={() => (add(preview), setBulk(""))}>
+            <span className="text-[13px] text-muted-foreground">{bulk ? `${preview.length} cards found` : "Separate with a tab, dash, colon or comma"}</span>
+            <Button size="sm" disabled={!preview.length} title={!preview.length ? "Paste cards above first" : undefined} onClick={() => (add(preview), setBulk(""))}>
               Add {preview.length || ""}
             </Button>
           </div>
@@ -312,8 +312,8 @@ function Edit({ deck, onUpdate }: { deck: Deck; onUpdate: (fn: (d: Deck) => Deck
           <h3 className="text-sm font-semibold">Make cards from notes with AI</h3>
           <textarea rows={4} value={notes} onChange={(e) => setNotes(e.target.value)} maxLength={6000} placeholder="Paste lecture notes or a textbook passage" className={area} />
           <div className="flex items-center justify-between gap-2">
-            <span className="text-xs text-muted-foreground">Uses your daily AI allowance. Check the cards before studying.</span>
-            <Button size="sm" disabled={busy || !notes.trim()} onClick={fromNotes}>
+            <span className="text-[13px] text-muted-foreground">Uses your daily AI allowance. Check the cards before studying.</span>
+            <Button size="sm" disabled={busy || !notes.trim()} title={busy ? "Working on it" : !notes.trim() ? "Paste your notes first" : undefined} onClick={fromNotes}>
               {busy ? "Making cards…" : "Make cards"}
             </Button>
           </div>
@@ -339,7 +339,7 @@ function Edit({ deck, onUpdate }: { deck: Deck; onUpdate: (fn: (d: Deck) => Deck
             <Button size="sm" variant="ghost" onClick={() => csv.current?.click()}>
               Import CSV
             </Button>
-            <Button size="sm" variant="ghost" disabled={!deck.cards.length} onClick={() => download(new Blob([toCsv(deck.cards)], { type: "text/csv" }), `${deck.name.replace(/[^\w-]+/g, "-")}.csv`)}>
+            <Button size="sm" variant="ghost" disabled={!deck.cards.length} title={!deck.cards.length ? "Add a card first" : undefined} onClick={() => download(new Blob([toCsv(deck.cards)], { type: "text/csv" }), `${deck.name.replace(/[^\w-]+/g, "-")}.csv`)}>
               Export CSV
             </Button>
           </div>

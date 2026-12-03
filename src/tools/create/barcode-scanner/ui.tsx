@@ -164,14 +164,9 @@ export function BarcodeScannerEngine() {
     <div className="space-y-4">
       {/* Top Header */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 className="text-xl font-bold flex items-center gap-2">
-            <Scan className="h-5 w-5 text-primary" /> Barcode & QR Code Scanner
-          </h2>
-          <p className="text-sm text-muted-foreground">Scan and validate UPC, EAN-13, and QR codes via camera, image upload, or digits</p>
-        </div>
+        <div />
         {history.length > 0 && (
-          <Button variant="ghost" size="sm" onClick={handleClearHistory} className="text-xs text-muted-foreground hover:text-destructive">
+          <Button variant="ghost" size="sm" onClick={handleClearHistory} className="text-[13px] text-muted-foreground hover:text-destructive">
             <Trash2 className="h-3.5 w-3.5 mr-1" /> Clear History
           </Button>
         )}
@@ -188,13 +183,13 @@ export function BarcodeScannerEngine() {
             }}
           >
             <TabsList className="grid grid-cols-3">
-              <TabsTrigger value="upload" className="text-xs gap-1.5">
+              <TabsTrigger value="upload" className="text-[13px] gap-1.5">
                 <Upload className="h-3.5 w-3.5" /> Upload Image
               </TabsTrigger>
-              <TabsTrigger value="camera" className="text-xs gap-1.5">
+              <TabsTrigger value="camera" className="text-[13px] gap-1.5">
                 <Camera className="h-3.5 w-3.5" /> Camera
               </TabsTrigger>
-              <TabsTrigger value="manual" className="text-xs gap-1.5">
+              <TabsTrigger value="manual" className="text-[13px] gap-1.5">
                 <QrCode className="h-3.5 w-3.5" /> Manual Digits
               </TabsTrigger>
             </TabsList>
@@ -202,8 +197,8 @@ export function BarcodeScannerEngine() {
             <TabsContent value="upload" className="mt-3">
               <label className="border-2 border-dashed border-border hover:border-primary/50 transition-colors rounded-xl p-8 flex flex-col items-center justify-center cursor-pointer bg-muted/20 hover:bg-muted/30 text-center min-h-[220px]">
                 <Upload className="h-8 w-8 text-muted-foreground mb-2" />
-                <p className="text-xs font-semibold">Click to upload barcode or QR code image</p>
-                <p className="text-[10px] text-muted-foreground mt-1">PNG, JPG, WebP supported</p>
+                <p className="text-[13px] font-semibold">Click to upload barcode or QR code image</p>
+                <p className="text-[13px] text-muted-foreground mt-1">PNG, JPG, WebP supported</p>
                 <input type="file" accept="image/*" className="hidden" onChange={handleImageUpload} />
               </label>
             </TabsContent>
@@ -216,7 +211,7 @@ export function BarcodeScannerEngine() {
                 {!cameraActive && (
                   <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/70 p-4 text-center">
                     <Camera className="h-8 w-8 text-muted-foreground mb-2" />
-                    <Button onClick={startCamera} size="sm" className="text-xs gap-1.5">
+                    <Button onClick={startCamera} size="sm" className="text-[13px] gap-1.5">
                       Start Camera Scanner
                     </Button>
                   </div>
@@ -224,7 +219,7 @@ export function BarcodeScannerEngine() {
 
                 {cameraActive && (
                   <div className="absolute inset-x-0 bottom-3 flex justify-center">
-                    <Button onClick={stopCamera} variant="destructive" size="sm" className="text-xs">
+                    <Button onClick={stopCamera} variant="destructive" size="sm" className="text-[13px]">
                       Stop Camera
                     </Button>
                   </div>
@@ -234,20 +229,20 @@ export function BarcodeScannerEngine() {
 
             <TabsContent value="manual" className="mt-3 space-y-2">
               <Card className="p-4">
-                <Label className="text-xs mb-1 block">Barcode / QR String Verification</Label>
+                <Label className="text-[13px] mb-1 block">Barcode / QR String Verification</Label>
                 <div className="flex gap-2">
                   <Input
                     placeholder="Enter EAN-13, UPC-A, or QR text..."
                     value={manualInput}
                     onChange={(e) => setManualInput(e.target.value)}
                     onKeyDown={(e) => e.key === "Enter" && handleManualSubmit()}
-                    className="h-8 text-xs font-mono"
+                    className="h-8 text-[13px] font-mono"
                   />
-                  <Button onClick={handleManualSubmit} size="sm" className="h-8 text-xs px-3">
+                  <Button onClick={handleManualSubmit} size="sm" className="h-8 text-[13px] px-3">
                     Verify
                   </Button>
                 </div>
-                <p className="text-[10px] text-muted-foreground mt-2">
+                <p className="text-[13px] text-muted-foreground mt-2">
                   Example valid EAN-13: <code>4006381333931</code> | Valid UPC-A: <code>036000291452</code>
                 </p>
               </Card>
@@ -259,24 +254,24 @@ export function BarcodeScannerEngine() {
             <Card className="p-4 border-primary/40 bg-primary/5">
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold uppercase tracking-wider text-primary">Scan Result</span>
+                  <span className="text-[13px] font-bold uppercase tracking-wider text-primary">Scan Result</span>
                   <div className="flex items-center gap-1.5">
-                    <Badge variant="outline" className="text-[10px] uppercase font-mono">
+                    <Badge variant="outline" className="text-[13px] uppercase font-mono">
                       {scannedResult.format}
                     </Badge>
                     {scannedResult.isValidChecksum ? (
-                      <Badge variant="outline" className="text-[10px] gap-1 text-green-500 border-green-500/30">
+                      <Badge variant="outline" className="text-[13px] gap-1 text-green-500 border-green-500/30">
                         <CheckCircle2 className="h-3 w-3" /> Checksum Valid
                       </Badge>
                     ) : (
-                      <Badge variant="destructive" className="text-[10px] gap-1">
+                      <Badge variant="destructive" className="text-[13px] gap-1">
                         <AlertCircle className="h-3 w-3" /> Invalid Checksum
                       </Badge>
                     )}
                   </div>
                 </div>
 
-                <div className="p-3 bg-background rounded-lg border font-mono text-xs break-all select-all flex items-center justify-between gap-2">
+                <div className="p-3 bg-background rounded-lg border font-mono text-[13px] break-all select-all flex items-center justify-between gap-2">
                   <span>{scannedResult.rawValue}</span>
                   <Button
                     variant="ghost"
@@ -292,7 +287,7 @@ export function BarcodeScannerEngine() {
                 {scannedResult.dataType === "url" && (
                   <Button
                     size="sm"
-                    className="w-full text-xs gap-1.5"
+                    className="w-full text-[13px] gap-1.5"
                     onClick={() => window.open(scannedResult.rawValue, "_blank", "noopener,noreferrer")}
                   >
                     <ExternalLink className="h-3.5 w-3.5" /> Open Link in Browser
@@ -300,7 +295,7 @@ export function BarcodeScannerEngine() {
                 )}
 
                 {scannedResult.dataType === "wifi" && scannedResult.metadata && (
-                  <div className="p-3 bg-background rounded-lg border text-xs space-y-1">
+                  <div className="p-3 bg-background rounded-lg border text-[13px] space-y-1">
                     <p className="font-semibold flex items-center gap-1 text-primary">
                       <Wifi className="h-3.5 w-3.5" /> WiFi Network Details
                     </p>
@@ -311,7 +306,7 @@ export function BarcodeScannerEngine() {
                       <Button
                         variant="outline"
                         size="sm"
-                        className="h-6 text-[10px]"
+                        className="h-6 text-[13px]"
                         onClick={() => handleCopy(scannedResult.metadata?.password || "")}
                       >
                         Copy Password
@@ -328,26 +323,26 @@ export function BarcodeScannerEngine() {
         <div className="md:col-span-5 space-y-2">
           <Card>
             <CardHeader className="pb-2">
-              <CardTitle className="text-xs text-muted-foreground uppercase">Scan History ({history.length})</CardTitle>
+              <CardTitle className="text-[13px] text-muted-foreground uppercase">Scan History ({history.length})</CardTitle>
             </CardHeader>
             <CardContent className="p-0">
               {history.length === 0 ? (
-                <div className="text-center py-10 text-xs text-muted-foreground">
+                <div className="text-center py-10 text-[13px] text-muted-foreground">
                   No scan history yet.
                 </div>
               ) : (
                 <div className="divide-y divide-border max-h-[360px] overflow-y-auto">
                   {history.map((item, idx) => (
-                    <div key={`${item.rawValue}_${idx}`} className="p-3 text-xs space-y-1 hover:bg-muted/20">
+                    <div key={`${item.rawValue}_${idx}`} className="p-3 text-[13px] space-y-1 hover:bg-muted/20">
                       <div className="flex items-center justify-between">
                         <Badge variant="outline" className="text-[9px] font-mono">
                           {item.format}
                         </Badge>
-                        <span className="text-[10px] text-muted-foreground capitalize">
+                        <span className="text-[13px] text-muted-foreground capitalize">
                           {item.dataType}
                         </span>
                       </div>
-                      <p className="font-mono text-[11px] truncate text-foreground select-all">
+                      <p className="font-mono text-[13px] truncate text-foreground select-all">
                         {item.rawValue}
                       </p>
                     </div>

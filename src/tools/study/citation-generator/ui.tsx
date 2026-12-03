@@ -110,13 +110,13 @@ export function CitationGeneratorEngine() {
     <div className="space-y-4">
       {/* Style selector */}
       <div className="flex flex-wrap gap-2 items-center">
-        <Label className="text-xs text-muted-foreground">Citation Style:</Label>
+        <Label className="text-[13px] text-muted-foreground">Citation Style:</Label>
         {STYLES.map(s => (
           <Button
             key={s.value}
             variant={style === s.value ? "default" : "outline"}
             size="sm"
-            className="h-7 text-xs"
+            className="h-7 text-[13px]"
             onClick={() => setStyle(s.value)}
           >
             {s.label}
@@ -130,7 +130,7 @@ export function CitationGeneratorEngine() {
       >
         <TabsList className="flex-wrap h-auto gap-1 bg-transparent p-0">
           {SOURCE_TYPES.map(st => (
-            <TabsTrigger key={st.value} value={st.value} className="text-xs h-8 gap-1.5">
+            <TabsTrigger key={st.value} value={st.value} className="text-[13px] h-8 gap-1.5">
               <st.icon className="h-3 w-3" />{st.label}
             </TabsTrigger>
           ))}
@@ -140,19 +140,19 @@ export function CitationGeneratorEngine() {
           <TabsContent key={st.value} value={st.value} className="mt-4 space-y-3">
             {/* Authors */}
             <div>
-              <Label className="text-xs mb-1 block">Author(s)</Label>
+              <Label className="text-[13px] mb-1 block">Author(s)</Label>
               <Input
                 value={authorsRaw}
                 onChange={e => updateAuthorRaw(e.target.value)}
                 placeholder='e.g. John Smith and Jane Doe  OR  Smith, J., Doe, J.'
                 className="h-8 text-sm"
               />
-              <p className="text-[10px] text-muted-foreground mt-1">Separate multiple authors with &quot;and&quot;</p>
+              <p className="text-[13px] text-muted-foreground mt-1">Separate multiple authors with &quot;and&quot;</p>
             </div>
 
             {/* Title */}
             <div>
-              <Label className="text-xs mb-1 block">Title *</Label>
+              <Label className="text-[13px] mb-1 block">Title *</Label>
               <Input
                 value={item.title}
                 onChange={e => update("title", e.target.value)}
@@ -166,23 +166,23 @@ export function CitationGeneratorEngine() {
               {(st.value === "journal" || st.value === "newspaper") && (
                 <>
                   <div className="col-span-2">
-                    <Label className="text-xs mb-1 block">{st.value === "journal" ? "Journal Name" : "Newspaper Name"}</Label>
+                    <Label className="text-[13px] mb-1 block">{st.value === "journal" ? "Journal Name" : "Newspaper Name"}</Label>
                     <Input value={item.containerTitle || ""} onChange={e => update("containerTitle", e.target.value)} className="h-8 text-sm" />
                   </div>
                   <div>
-                    <Label className="text-xs mb-1 block">Volume</Label>
+                    <Label className="text-[13px] mb-1 block">Volume</Label>
                     <Input value={item.volume || ""} onChange={e => update("volume", e.target.value)} className="h-8 text-sm" />
                   </div>
                   <div>
-                    <Label className="text-xs mb-1 block">Issue / Number</Label>
+                    <Label className="text-[13px] mb-1 block">Issue / Number</Label>
                     <Input value={item.issue || ""} onChange={e => update("issue", e.target.value)} className="h-8 text-sm" />
                   </div>
                   <div>
-                    <Label className="text-xs mb-1 block">Pages</Label>
+                    <Label className="text-[13px] mb-1 block">Pages</Label>
                     <Input value={item.pages || ""} onChange={e => update("pages", e.target.value)} placeholder="e.g. 45-67" className="h-8 text-sm" />
                   </div>
                   <div>
-                    <Label className="text-xs mb-1 block">DOI</Label>
+                    <Label className="text-[13px] mb-1 block">DOI</Label>
                     <Input value={item.doi || ""} onChange={e => update("doi", e.target.value)} placeholder="10.xxxx/xxxxx" className="h-8 text-sm" />
                   </div>
                 </>
@@ -191,21 +191,21 @@ export function CitationGeneratorEngine() {
                 <>
                   {st.value === "chapter" && (
                     <div className="col-span-2">
-                      <Label className="text-xs mb-1 block">Book Title</Label>
+                      <Label className="text-[13px] mb-1 block">Book Title</Label>
                       <Input value={item.containerTitle || ""} onChange={e => update("containerTitle", e.target.value)} className="h-8 text-sm" />
                     </div>
                   )}
                   <div>
-                    <Label className="text-xs mb-1 block">Publisher</Label>
+                    <Label className="text-[13px] mb-1 block">Publisher</Label>
                     <Input value={item.publisher || ""} onChange={e => update("publisher", e.target.value)} className="h-8 text-sm" />
                   </div>
                   <div>
-                    <Label className="text-xs mb-1 block">Edition</Label>
+                    <Label className="text-[13px] mb-1 block">Edition</Label>
                     <Input value={item.edition || ""} onChange={e => update("edition", e.target.value)} placeholder="e.g. 3rd" className="h-8 text-sm" />
                   </div>
                   {st.value === "chapter" && (
                     <div>
-                      <Label className="text-xs mb-1 block">Pages</Label>
+                      <Label className="text-[13px] mb-1 block">Pages</Label>
                       <Input value={item.pages || ""} onChange={e => update("pages", e.target.value)} placeholder="e.g. 45-67" className="h-8 text-sm" />
                     </div>
                   )}
@@ -214,15 +214,15 @@ export function CitationGeneratorEngine() {
               {st.value === "website" && (
                 <>
                   <div className="col-span-2">
-                    <Label className="text-xs mb-1 block">Website Name</Label>
+                    <Label className="text-[13px] mb-1 block">Website Name</Label>
                     <Input value={item.containerTitle || ""} onChange={e => update("containerTitle", e.target.value)} placeholder="e.g. Wikipedia" className="h-8 text-sm" />
                   </div>
                   <div className="col-span-2">
-                    <Label className="text-xs mb-1 block">URL</Label>
+                    <Label className="text-[13px] mb-1 block">URL</Label>
                     <Input value={item.url || ""} onChange={e => update("url", e.target.value)} placeholder="https://" className="h-8 text-sm" />
                   </div>
                   <div>
-                    <Label className="text-xs mb-1 block">Date Accessed</Label>
+                    <Label className="text-[13px] mb-1 block">Date Accessed</Label>
                     <Input value={item.accessedDate || ""} onChange={e => update("accessedDate", e.target.value)} placeholder="e.g. 15 January 2024" className="h-8 text-sm" />
                   </div>
                 </>
@@ -230,22 +230,22 @@ export function CitationGeneratorEngine() {
               {st.value === "conference" && (
                 <>
                   <div className="col-span-2">
-                    <Label className="text-xs mb-1 block">Conference Name</Label>
+                    <Label className="text-[13px] mb-1 block">Conference Name</Label>
                     <Input value={item.containerTitle || ""} onChange={e => update("containerTitle", e.target.value)} className="h-8 text-sm" />
                   </div>
                   <div>
-                    <Label className="text-xs mb-1 block">Pages</Label>
+                    <Label className="text-[13px] mb-1 block">Pages</Label>
                     <Input value={item.pages || ""} onChange={e => update("pages", e.target.value)} placeholder="e.g. 23-31" className="h-8 text-sm" />
                   </div>
                   <div>
-                    <Label className="text-xs mb-1 block">Publisher / Location</Label>
+                    <Label className="text-[13px] mb-1 block">Publisher / Location</Label>
                     <Input value={item.publisher || ""} onChange={e => update("publisher", e.target.value)} className="h-8 text-sm" />
                   </div>
                 </>
               )}
               {/* Year — all types */}
               <div>
-                <Label className="text-xs mb-1 block">Year</Label>
+                <Label className="text-[13px] mb-1 block">Year</Label>
                 <Input value={item.year || ""} onChange={e => update("year", e.target.value)} placeholder="2024" className="h-8 text-sm" />
               </div>
             </div>
@@ -269,33 +269,33 @@ export function CitationGeneratorEngine() {
           <CardContent className="pt-4 space-y-3">
             <div>
               <div className="flex items-center justify-between mb-1">
-                <Label className="text-xs font-semibold">Bibliography Entry ({STYLES.find(s => s.value === style)?.label})</Label>
+                <Label className="text-[13px] font-semibold">Bibliography Entry ({STYLES.find(s => s.value === style)?.label})</Label>
                 <Button variant="ghost" size="icon" className="h-6 w-6" onClick={() => copyText(bibliography, "bib")}>
                   {copied === "bib" ? <Check className="h-3.5 w-3.5 text-green-500" /> : <Copy className="h-3.5 w-3.5" />}
                 </Button>
               </div>
-              <div className="bg-muted rounded p-3 font-mono text-xs whitespace-pre-wrap">{bibliography}</div>
+              <div className="bg-muted rounded p-3 font-mono text-[13px] whitespace-pre-wrap">{bibliography}</div>
             </div>
 
             {style !== "bibtex" && (
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <div className="flex items-center justify-between mb-1">
-                    <Label className="text-[10px] text-muted-foreground">Parenthetical In-Text</Label>
+                    <Label className="text-[13px] text-muted-foreground">Parenthetical In-Text</Label>
                     <Button variant="ghost" size="icon" className="h-5 w-5" onClick={() => copyText(inTextParen, "paren")}>
                       {copied === "paren" ? <Check className="h-3 w-3 text-green-500" /> : <Copy className="h-3 w-3" />}
                     </Button>
                   </div>
-                  <code className="text-xs bg-muted px-2 py-1 rounded block">{inTextParen}</code>
+                  <code className="text-[13px] bg-muted px-2 py-1 rounded block">{inTextParen}</code>
                 </div>
                 <div>
                   <div className="flex items-center justify-between mb-1">
-                    <Label className="text-[10px] text-muted-foreground">Narrative In-Text</Label>
+                    <Label className="text-[13px] text-muted-foreground">Narrative In-Text</Label>
                     <Button variant="ghost" size="icon" className="h-5 w-5" onClick={() => copyText(inTextNarr, "narr")}>
                       {copied === "narr" ? <Check className="h-3 w-3 text-green-500" /> : <Copy className="h-3 w-3" />}
                     </Button>
                   </div>
-                  <code className="text-xs bg-muted px-2 py-1 rounded block">{inTextNarr}</code>
+                  <code className="text-[13px] bg-muted px-2 py-1 rounded block">{inTextNarr}</code>
                 </div>
               </div>
             )}
@@ -310,10 +310,10 @@ export function CitationGeneratorEngine() {
             <div className="flex items-center justify-between">
               <CardTitle className="text-sm">Bibliography ({saved.length} sources)</CardTitle>
               <div className="flex gap-2">
-                <Button variant="outline" size="sm" className="h-7 text-xs gap-1" onClick={downloadText}>
+                <Button variant="outline" size="sm" className="h-7 text-[13px] gap-1" onClick={downloadText}>
                   <Download className="h-3 w-3" /> TXT
                 </Button>
-                <Button variant="outline" size="sm" className="h-7 text-xs gap-1" onClick={downloadBibTeX}>
+                <Button variant="outline" size="sm" className="h-7 text-[13px] gap-1" onClick={downloadBibTeX}>
                   <Download className="h-3 w-3" /> BibTeX
                 </Button>
               </div>
@@ -321,9 +321,9 @@ export function CitationGeneratorEngine() {
           </CardHeader>
           <CardContent className="space-y-2">
             {saved.map((s, i) => (
-              <div key={s.id} className="flex gap-2 items-start text-xs group">
+              <div key={s.id} className="flex gap-2 items-start text-[13px] group">
                 <span className="text-muted-foreground shrink-0 w-4">{i + 1}.</span>
-                <span className="flex-1 font-mono text-[11px] leading-relaxed">{formatBibliography(s, style)}</span>
+                <span className="flex-1 font-mono text-[13px] leading-relaxed">{formatBibliography(s, style)}</span>
                 <Button
                   variant="ghost" size="icon" className="h-5 w-5 opacity-0 group-hover:opacity-100 shrink-0"
                   onClick={() => setSaved(prev => prev.filter((_, idx) => idx !== i))}

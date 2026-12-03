@@ -77,7 +77,7 @@ export function JWTDecoderEngine() {
       {/* Top Banner / Token Input */}
       <div className="space-y-2">
         <div className="flex items-center justify-between">
-          <Label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+          <Label className="text-[13px] font-semibold uppercase tracking-wider text-muted-foreground">
             Encoded JWT Token
           </Label>
           <div className="flex items-center gap-2">
@@ -138,10 +138,10 @@ export function JWTDecoderEngine() {
                   >
                     {expiryStatus.label}
                   </Badge>
-                  <span className="text-xs text-muted-foreground">{expiryStatus.description}</span>
+                  <span className="text-[13px] text-muted-foreground">{expiryStatus.description}</span>
                 </div>
                 {decoded.payload.exp && (
-                  <span className="text-[11px] font-mono text-muted-foreground">
+                  <span className="text-[13px] font-mono text-muted-foreground">
                     Exp: {formatTimestamp(decoded.payload.exp)}
                   </span>
                 )}
@@ -167,7 +167,7 @@ export function JWTDecoderEngine() {
                     <Badge variant="outline" className="border-rose-400 text-rose-500 text-[10px]">
                       HEADER
                     </Badge>
-                    <span className="text-xs text-muted-foreground">Algorithm & Token Type</span>
+                    <span className="text-[13px] text-muted-foreground">Algorithm & Token Type</span>
                   </div>
                   <Button
                     variant="ghost"
@@ -193,7 +193,7 @@ export function JWTDecoderEngine() {
                     <Badge variant="outline" className="border-indigo-400 text-indigo-500 text-[10px]">
                       PAYLOAD
                     </Badge>
-                    <span className="text-xs text-muted-foreground">Data & Claims</span>
+                    <span className="text-[13px] text-muted-foreground">Data & Claims</span>
                   </div>
                   <Button
                     variant="ghost"
@@ -217,7 +217,7 @@ export function JWTDecoderEngine() {
             <CardContent className="p-4 space-y-3">
               <div className="flex items-center gap-2">
                 <Key className="h-4 w-4 text-emerald-500" />
-                <Label className="text-xs font-semibold">Verify Signature ({decoded.header.alg})</Label>
+                <Label className="text-[13px] font-semibold">Verify Signature ({decoded.header.alg})</Label>
               </div>
 
               <div className="flex flex-col sm:flex-row gap-2">
@@ -231,6 +231,7 @@ export function JWTDecoderEngine() {
                 <Button
                   onClick={handleVerifySignature}
                   disabled={!secret.trim() || isVerifying}
+                  title={!secret.trim() ? "Enter a secret first" : undefined}
                   size="sm"
                   className="text-xs h-8 gap-1"
                 >

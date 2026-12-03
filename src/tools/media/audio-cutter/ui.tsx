@@ -309,7 +309,7 @@ export function AudioCutterEngine() {
         <input ref={fileInputRef} type="file" aria-label="Audio file" accept="audio/*,.mp3,.wav,.webm,.ogg,.m4a,.aac,.flac" onChange={handleFileSelect} disabled={isLoading || isCutting} className="sr-only" tabIndex={-1} />
         <Button size="sm" variant="outline" disabled={isLoading || isCutting} onClick={() => fileInputRef.current?.click()}><Upload className="h-4 w-4" /> {file ? "Replace audio" : "Choose audio"}</Button>
       </div>
-      <p className="text-xs text-muted-foreground">WAV (PCM) .wav | WebM .webm. Native MP3 export is unavailable.</p>
+      <p className="text-[13px] text-muted-foreground">WAV (PCM) .wav | WebM .webm. Native MP3 export is unavailable.</p>
 
       {!file ? (
         <div className="flex min-h-28 items-center gap-3 border-b py-6 text-sm text-muted-foreground"><Music className="h-6 w-6 shrink-0" /><span>MP3, WAV, WebM, OGG, M4A, AAC, FLAC | Up to 200MB | Browser decoding required</span></div>
@@ -354,7 +354,7 @@ export function AudioCutterEngine() {
                 if (audioRef.current) audioRef.current.currentTime = time;
                 setCurrentTime(time);
               }} />
-              <div className="flex justify-between text-[11px] text-muted-foreground font-mono">
+              <div className="flex justify-between text-[13px] text-muted-foreground font-mono">
                 <span>{formatTime(currentTime)}</span>
                 <span className="text-emerald-500 font-semibold">
                   Interval: {formatTime(endTime - startTime)}
@@ -382,7 +382,7 @@ export function AudioCutterEngine() {
               <Button
                 variant="outline"
                 size="sm"
-                className="gap-1.5 text-xs"
+                className="gap-1.5 text-[13px]"
                 onClick={() => {
                   if (audioRef.current) {
                     audioRef.current.currentTime = startTime;
@@ -397,12 +397,12 @@ export function AudioCutterEngine() {
             {/* Sliders */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t">
               <div className="space-y-1.5">
-                <div className="flex items-center justify-between text-xs">
+                <div className="flex items-center justify-between text-[13px]">
                   <span className="font-medium">Start: {formatTime(startTime)}</span>
                   <Button
                     variant="ghost"
                     size="sm"
-                    className="h-6 text-[10px] px-2"
+                    className="h-6 text-[13px] px-2"
                     onClick={() => changeStart(currentTime)}
                   >
                     Set to Current
@@ -419,16 +419,16 @@ export function AudioCutterEngine() {
                     if (arr.length > 0) changeStart(arr[0]);
                   }}
                 />
-                <label className="flex items-center gap-2 text-xs">Start (seconds)<input aria-label="Start seconds" type="number" min={0} max={endTime} step={0.01} value={startTime} onChange={(event) => changeStart(Number(event.target.value))} className="h-9 w-28 rounded-md border bg-background px-2 text-sm" /></label>
+                <label className="flex items-center gap-2 text-[13px]">Start (seconds)<input aria-label="Start seconds" type="number" min={0} max={endTime} step={0.01} value={startTime} onChange={(event) => changeStart(Number(event.target.value))} className="h-9 w-28 rounded-md border bg-background px-2 text-sm" /></label>
               </div>
 
               <div className="space-y-1.5">
-                <div className="flex items-center justify-between text-xs">
+                <div className="flex items-center justify-between text-[13px]">
                   <span className="font-medium">End: {formatTime(endTime)}</span>
                   <Button
                     variant="ghost"
                     size="sm"
-                    className="h-6 text-[10px] px-2"
+                    className="h-6 text-[13px] px-2"
                     onClick={() => changeEnd(currentTime)}
                   >
                     Set to Current
@@ -445,13 +445,13 @@ export function AudioCutterEngine() {
                     if (arr.length > 0) changeEnd(arr[0]);
                   }}
                 />
-                <label className="flex items-center gap-2 text-xs">End (seconds)<input aria-label="End seconds" type="number" min={startTime} max={duration} step={0.01} value={endTime} onChange={(event) => changeEnd(Number(event.target.value))} className="h-9 w-28 rounded-md border bg-background px-2 text-sm" /></label>
+                <label className="flex items-center gap-2 text-[13px]">End (seconds)<input aria-label="End seconds" type="number" min={startTime} max={duration} step={0.01} value={endTime} onChange={(event) => changeEnd(Number(event.target.value))} className="h-9 w-28 rounded-md border bg-background px-2 text-sm" /></label>
               </div>
             </div>
 
             {/* Fades & Format Selection */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t">
-              <div className="flex gap-4 text-xs font-medium items-center">
+              <div className="flex gap-4 text-[13px] font-medium items-center">
                 <label className="flex items-center gap-1.5 cursor-pointer">
                   <input
                     type="checkbox"
@@ -473,13 +473,13 @@ export function AudioCutterEngine() {
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-xs text-muted-foreground">Format:</span>
+                <span className="text-[13px] text-muted-foreground">Format:</span>
                 {(["wav", "webm"] as const).map((fmt) => (
                   <Button
                     key={fmt}
                     size="sm"
                     variant={format === fmt ? "default" : "outline"}
-                    className="text-xs"
+                    className="text-[13px]"
                     aria-pressed={format === fmt}
                     disabled={isCutting || (fmt === "webm" && !webmMime)}
                     onClick={() => { setFormat(fmt); setOutputUrl(null); }}
@@ -489,8 +489,8 @@ export function AudioCutterEngine() {
                 ))}
               </div>
             </div>
-            {!webmMime && <p className="text-xs text-muted-foreground">WebM recording is unavailable in this browser. WAV export remains available.</p>}
-            {format === "webm" && <p role="status" className="text-xs text-muted-foreground">WebM records in real time at a target 192 kbps; container timing may include encoder padding.</p>}
+            {!webmMime && <p className="text-[13px] text-muted-foreground">WebM recording is unavailable in this browser. WAV export remains available.</p>}
+            {format === "webm" && <p role="status" className="text-[13px] text-muted-foreground">WebM records in real time at a target 192 kbps; container timing may include encoder padding.</p>}
 
             <Button
               onClick={handleCut}
@@ -547,7 +547,7 @@ export function AudioCutterEngine() {
                 <CheckCircle2 className="h-5 w-5 text-green-500" />
                 <div className="min-w-0">
                   <h4 className="font-semibold text-sm break-all">{outputName}</h4>
-                  <p className="text-xs text-muted-foreground">
+                  <p className="text-[13px] text-muted-foreground">
                     {outputMime} | {formatTime(outputDuration)} |{" "}
                     {outputSize ? `${(outputSize / 1024).toFixed(1)} KB` : ""}
                   </p>

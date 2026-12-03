@@ -82,12 +82,7 @@ export function ContractGeneratorEngine() {
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 className="text-xl font-bold flex items-center gap-2">
-            <ScrollText className="h-5 w-5 text-primary" /> Contract Generator
-          </h2>
-          <p className="text-sm text-muted-foreground">Draft legally sound business contracts with customizable clauses</p>
-        </div>
+        <div />
         <div className="flex gap-2">
           <Button variant="outline" size="sm" onClick={handleCopy}>
             {copied ? <Check className="h-3.5 w-3.5 mr-1.5 text-green-500" /> : <Copy className="h-3.5 w-3.5 mr-1.5" />} Copy
@@ -100,7 +95,7 @@ export function ContractGeneratorEngine() {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div>
-          <Label className="text-xs mb-1 block">Contract Template</Label>
+          <Label className="text-[13px] mb-1 block">Contract Template</Label>
           <Select value={template} onValueChange={handleTemplateChange}>
             <SelectTrigger><SelectValue /></SelectTrigger>
             <SelectContent>
@@ -111,15 +106,15 @@ export function ContractGeneratorEngine() {
           </Select>
         </div>
         <div>
-          <Label className="text-xs mb-1 block">Effective Date</Label>
+          <Label className="text-[13px] mb-1 block">Effective Date</Label>
           <Input type="date" value={effectiveDate} onChange={(e) => setEffectiveDate(e.target.value)} />
         </div>
         <div>
-          <Label className="text-xs mb-1 block">Party A (Disclosing / Provider / Client)</Label>
+          <Label className="text-[13px] mb-1 block">Party A (Disclosing / Provider / Client)</Label>
           <Input placeholder="Company / Individual Name" value={partyA} onChange={(e) => setPartyA(e.target.value)} />
         </div>
         <div>
-          <Label className="text-xs mb-1 block">Party B (Receiving / Recipient / Contractor)</Label>
+          <Label className="text-[13px] mb-1 block">Party B (Receiving / Recipient / Contractor)</Label>
           <Input placeholder="Partner / Client Name" value={partyB} onChange={(e) => setPartyB(e.target.value)} />
         </div>
       </div>
@@ -142,10 +137,10 @@ export function ContractGeneratorEngine() {
               <CardHeader className="pb-2 flex flex-row items-center justify-between">
                 <CardTitle className="text-sm flex items-center gap-2">
                   {clause.title}
-                  {clause.optional && <span className="text-xs font-normal text-muted-foreground">(optional)</span>}
+                  {clause.optional && <span className="text-[13px] font-normal text-muted-foreground">(optional)</span>}
                 </CardTitle>
                 <div className="flex items-center gap-2">
-                  <Label htmlFor={`switch-${clause.id}`} className="text-xs text-muted-foreground cursor-pointer">
+                  <Label htmlFor={`switch-${clause.id}`} className="text-[13px] text-muted-foreground cursor-pointer">
                     {enabledClauses.has(clause.id) ? "Included" : "Excluded"}
                   </Label>
                   <Switch

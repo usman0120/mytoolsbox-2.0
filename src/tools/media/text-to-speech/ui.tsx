@@ -197,12 +197,9 @@ export function TextToSpeechEngine() {
 
   return (
     <div className="space-y-6">
-      <Badge variant="outline" className="gap-1.5">
-        <Volume2 className="h-3.5 w-3.5" /> Text to Speech & Audio Generator
-      </Badge>
 
       {/* Sample Templates */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-1 text-xs">
+      <div className="flex items-center gap-2 overflow-x-auto pb-1 text-[13px]">
         <span className="text-muted-foreground whitespace-nowrap flex items-center gap-1">
           <Sparkles className="h-3 w-3 text-primary" /> Presets:
         </span>
@@ -211,7 +208,7 @@ export function TextToSpeechEngine() {
             key={s.label}
             size="sm"
             variant="outline"
-            className="h-7 text-xs whitespace-nowrap"
+            className="h-7 text-[13px] whitespace-nowrap"
             onClick={() => setText(s.text)}
           >
             {s.label}
@@ -221,7 +218,7 @@ export function TextToSpeechEngine() {
 
       {/* Main Textarea */}
       <div className="space-y-2">
-        <div className="flex items-center justify-between text-xs">
+        <div className="flex items-center justify-between text-[13px]">
           <Label className="font-medium">Text to Synthesize</Label>
           <div className="flex gap-3 text-muted-foreground font-mono">
             <span>{text.length} characters</span>
@@ -242,7 +239,7 @@ export function TextToSpeechEngine() {
       {isSpeaking && words.length > 0 && (
         <Card className="bg-primary/5 border-primary/20">
           <CardContent className="p-4">
-            <div className="text-xs font-semibold text-primary mb-2 flex items-center gap-1.5">
+            <div className="text-[13px] font-semibold text-primary mb-2 flex items-center gap-1.5">
               <Headphones className="h-3.5 w-3.5" /> Live Word Tracking:
             </div>
             <div className="text-sm leading-relaxed flex flex-wrap gap-1">
@@ -275,7 +272,7 @@ export function TextToSpeechEngine() {
             <select
               value={selectedVoiceUri}
               onChange={(e) => setSelectedVoiceUri(e.target.value)}
-              className="w-full rounded-md border border-input bg-background px-3 py-2 text-xs focus:ring-1 focus:ring-primary"
+              className="w-full rounded-md border border-input bg-background px-3 py-2 text-[13px] focus:ring-1 focus:ring-primary"
             >
               {availableVoices.length > 0 ? (
                 availableVoices.map((v) => (
@@ -288,8 +285,8 @@ export function TextToSpeechEngine() {
               )}
             </select>
             {selectedVoiceObj && (
-              <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                <Badge variant="secondary" className="text-[10px]">
+              <div className="flex items-center gap-2 text-[13px] text-muted-foreground">
+                <Badge variant="secondary" className="text-[13px]">
                   {selectedVoiceObj.lang}
                 </Badge>
                 <span className="truncate">{selectedVoiceObj.name}</span>
@@ -306,7 +303,7 @@ export function TextToSpeechEngine() {
           </CardHeader>
           <CardContent className="space-y-3">
             <div className="space-y-1">
-              <div className="flex justify-between text-xs font-medium">
+              <div className="flex justify-between text-[13px] font-medium">
                 <span>Speed / Rate</span>
                 <span>{rate}x</span>
               </div>
@@ -320,7 +317,7 @@ export function TextToSpeechEngine() {
             </div>
 
             <div className="space-y-1">
-              <div className="flex justify-between text-xs font-medium">
+              <div className="flex justify-between text-[13px] font-medium">
                 <span>Pitch</span>
                 <span>{pitch}x</span>
               </div>
@@ -409,7 +406,7 @@ export function TextToSpeechEngine() {
                 <CheckCircle2 className="h-5 w-5 text-green-500" />
                 <div>
                   <h4 className="font-semibold text-sm">Spoken Audio File Ready</h4>
-                  <p className="text-xs text-muted-foreground">
+                  <p className="text-[13px] text-muted-foreground">
                     16-bit PCM WAV • {downloadBlob ? `${(downloadBlob.size / 1024).toFixed(1)} KB` : ""}
                   </p>
                 </div>

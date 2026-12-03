@@ -92,12 +92,12 @@ export function EquationToLatexConverterEngine() {
 
       <Tabs defaultValue="converter">
         <TabsList>
-          <TabsTrigger value="converter" className="text-xs">Converter</TabsTrigger>
-          <TabsTrigger value="catalog" className="text-xs">Formula Catalog</TabsTrigger>
+          <TabsTrigger value="converter" className="text-[13px]">Converter</TabsTrigger>
+          <TabsTrigger value="catalog" className="text-[13px]">Formula Catalog</TabsTrigger>
         </TabsList>
 
         <TabsContent value="catalog" className="space-y-3 mt-3">
-          <p className="text-xs text-muted-foreground">Click any formula to load it into the converter.</p>
+          <p className="text-[13px] text-muted-foreground">Click any formula to load it into the converter.</p>
           <div className="space-y-2">
             {Object.entries(byCategory).map(([cat, formulas]) => (
               <Card key={cat} className="overflow-hidden">
@@ -105,7 +105,7 @@ export function EquationToLatexConverterEngine() {
                   className="w-full flex items-center justify-between px-4 py-2 text-sm font-semibold hover:bg-muted/30 transition-colors"
                   onClick={() => setExpandedCat(expandedCat === cat ? null : cat)}
                 >
-                  {cat} <span className="text-xs text-muted-foreground">{formulas.length} formulas</span>
+                  {cat} <span className="text-[13px] text-muted-foreground">{formulas.length} formulas</span>
                   {expandedCat === cat ? <ChevronDown className="h-4 w-4 ml-2" /> : <ChevronRight className="h-4 w-4 ml-2" />}
                 </button>
                 {expandedCat === cat && (
@@ -118,11 +118,11 @@ export function EquationToLatexConverterEngine() {
                       >
                         <div className="flex items-start justify-between gap-3">
                           <div>
-                            <p className="text-xs font-medium">{f.name}</p>
-                            <p className="text-[10px] text-muted-foreground">{f.description}</p>
-                            <code className="text-[10px] text-primary/80 font-mono mt-0.5 block">{f.latex}</code>
+                            <p className="text-[13px] font-medium">{f.name}</p>
+                            <p className="text-[13px] text-muted-foreground">{f.description}</p>
+                            <code className="text-[13px] text-primary/80 font-mono mt-0.5 block">{f.latex}</code>
                           </div>
-                          <Badge variant="secondary" className="text-[9px] shrink-0">Load</Badge>
+                          <Badge variant="secondary" className="text-[13px] shrink-0">Load</Badge>
                         </div>
                       </button>
                     ))}
@@ -138,13 +138,13 @@ export function EquationToLatexConverterEngine() {
           <div className="space-y-2">
             {Object.entries(SYMBOL_GROUPS).map(([group, symbols]) => (
               <div key={group}>
-                <Label className="text-[10px] text-muted-foreground mb-1 block">{group}</Label>
+                <Label className="text-[13px] text-muted-foreground mb-1 block">{group}</Label>
                 <div className="flex flex-wrap gap-1">
                   {symbols.map(s => (
                     <button
                       key={s.label}
                       onClick={() => insertSymbol(s.insert)}
-                      className="h-7 px-2 rounded border border-border hover:bg-muted/50 font-mono text-xs transition-colors"
+                      className="h-7 px-2 rounded border border-border hover:bg-muted/50 font-mono text-[13px] transition-colors"
                       title={s.insert}
                     >
                       {s.label}
@@ -157,14 +157,14 @@ export function EquationToLatexConverterEngine() {
 
           {/* Input */}
           <div>
-            <Label className="text-xs mb-1 block">Math Expression</Label>
+            <Label className="text-[13px] mb-1 block">Math Expression</Label>
             <Textarea
               value={input}
               onChange={e => setInput(e.target.value)}
               placeholder={"e.g.   (-b ± sqrt(b^2 - 4ac)) / (2a)\nor: int(0,inf) e^(-x^2) dx\nor: sum(k=1,n) 1/k^2"}
               className="font-mono text-sm min-h-20"
             />
-            <p className="text-[10px] text-muted-foreground mt-1">
+            <p className="text-[13px] text-muted-foreground mt-1">
               Use: <code>sqrt(x)</code>, <code>int(a,b)</code>, <code>sum(i=1,n)</code>, <code>lim(x-&gt;inf)</code>, Greek names, <code>a/b</code> for fractions
             </p>
           </div>
@@ -184,7 +184,7 @@ export function EquationToLatexConverterEngine() {
                 <Card key={id}>
                   <CardContent className="pt-3 pb-3">
                     <div className="flex items-center justify-between mb-2">
-                      <Label className="text-xs">{label}</Label>
+                      <Label className="text-[13px]">{label}</Label>
                       <Button variant="ghost" size="icon" className="h-6 w-6" onClick={() => copyText(value, id)}>
                         {copied === id ? <Check className="h-3.5 w-3.5 text-green-500" /> : <Copy className="h-3.5 w-3.5" />}
                       </Button>
@@ -197,7 +197,7 @@ export function EquationToLatexConverterEngine() {
               ))}
 
               {/* Quick links */}
-              <div className="flex gap-2 flex-wrap text-xs">
+              <div className="flex gap-2 flex-wrap text-[13px]">
                 <a
                   href={`https://www.overleaf.com/learn/latex/Mathematical_expressions`}
                   target="_blank" rel="noopener noreferrer"

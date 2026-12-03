@@ -174,16 +174,16 @@ export function BarcodeGeneratorEngine() {
               ) : (
                 <BarcodeIcon className="h-4 w-4 text-primary" />
               )}
-              <span className="font-semibold text-xs">{f.label}</span>
+              <span className="font-semibold text-[13px]">{f.label}</span>
             </div>
-            <p className="text-[10px] text-muted-foreground leading-snug">{f.desc}</p>
+            <p className="text-[13px] text-muted-foreground leading-snug">{f.desc}</p>
           </button>
         ))}
       </div>
 
       {/* Input Field */}
       <div className="space-y-1.5">
-        <Label className="text-xs font-semibold">Barcode Data / Text</Label>
+        <Label className="text-[13px] font-semibold">Barcode Data / Text</Label>
         <Input
           value={data}
           onChange={(e) => setData(e.target.value)}
@@ -191,7 +191,7 @@ export function BarcodeGeneratorEngine() {
           className="font-mono text-sm h-10"
         />
         {format === "EAN13" && (
-          <p className="text-[10px] text-muted-foreground">
+          <p className="text-[13px] text-muted-foreground">
             Provide 12 digits (check digit will be computed) or full 13 digits.
           </p>
         )}
@@ -199,7 +199,7 @@ export function BarcodeGeneratorEngine() {
 
       {error && (
         <Card className="border-destructive/40 bg-destructive/5">
-          <CardContent className="p-3 flex items-center gap-2 text-destructive text-xs">
+          <CardContent className="p-3 flex items-center gap-2 text-destructive text-[13px]">
             <AlertCircle className="h-4 w-4 shrink-0" />
             <span>{error}</span>
           </CardContent>
@@ -226,13 +226,13 @@ export function BarcodeGeneratorEngine() {
 
           {!error && (
             <div className="flex flex-wrap items-center justify-center gap-2 pt-2">
-              <Button onClick={handleDownloadPng} size="sm" className="h-8 text-xs gap-1.5">
+              <Button onClick={handleDownloadPng} size="sm" className="h-8 text-[13px] gap-1.5">
                 <Download className="h-3.5 w-3.5" /> Download PNG
               </Button>
-              <Button onClick={handleDownloadSvg} variant="outline" size="sm" className="h-8 text-xs gap-1.5">
+              <Button onClick={handleDownloadSvg} variant="outline" size="sm" className="h-8 text-[13px] gap-1.5">
                 <Download className="h-3.5 w-3.5" /> Download SVG
               </Button>
-              <Button onClick={handleCopyData} variant="outline" size="sm" className="h-8 text-xs gap-1.5">
+              <Button onClick={handleCopyData} variant="outline" size="sm" className="h-8 text-[13px] gap-1.5">
                 {copied ? <Check className="h-3.5 w-3.5 text-green-500" /> : <Copy className="h-3.5 w-3.5" />}
                 Copy Data
               </Button>

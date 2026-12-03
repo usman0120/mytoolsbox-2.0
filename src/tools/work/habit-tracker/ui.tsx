@@ -402,22 +402,7 @@ export function HabitTrackerEngine() {
     <div className="space-y-6">
       {/* Top Command Bar */}
       <div className="flex flex-wrap items-center justify-between gap-4 p-4 rounded-2xl border bg-card/60 backdrop-blur-sm shadow-xs">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-orange-500/10 text-orange-600 dark:text-orange-400">
-            <Flame className="h-6 w-6" />
-          </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <h2 className="text-lg font-bold tracking-tight">Atomic Habit & Streak Command Center</h2>
-              <Badge variant="outline" className="text-[10px] uppercase font-semibold text-orange-600 border-orange-500/30">
-                Heatmap Grid
-              </Badge>
-            </div>
-            <p className="text-xs text-muted-foreground">
-              Track consistency across 30-day matrices, maintain streaks, and load proven habit stacks.
-            </p>
-          </div>
-        </div>
+        <div />
 
         {/* Action Buttons */}
         <div className="flex flex-wrap items-center gap-2">
@@ -448,14 +433,14 @@ export function HabitTrackerEngine() {
         <Card className="border-border/60 shadow-xs">
           <CardContent className="p-4 space-y-1">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-muted-foreground">Today&apos;s Execution</span>
+              <span className="text-[13px] font-medium text-muted-foreground">Today&apos;s Execution</span>
               <CheckCircle2 className="h-4 w-4 text-emerald-500" />
             </div>
             <p className="text-2xl font-bold tracking-tight text-foreground">
               {overallStats.todayCompleted}{" "}
               <span className="text-sm font-normal text-muted-foreground">/ {overallStats.totalHabits}</span>
             </p>
-            <p className="text-[11px] text-muted-foreground">
+            <p className="text-[13px] text-muted-foreground">
               {overallStats.todayCompleted === overallStats.totalHabits && overallStats.totalHabits > 0
                 ? "🎉 All daily habits executed today!"
                 : "Keep the momentum going today"}
@@ -467,13 +452,13 @@ export function HabitTrackerEngine() {
         <Card className="border-border/60 shadow-xs">
           <CardContent className="p-4 space-y-1">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-muted-foreground">7-Day Velocity</span>
+              <span className="text-[13px] font-medium text-muted-foreground">7-Day Velocity</span>
               <TrendingUp className="h-4 w-4 text-blue-500" />
             </div>
             <p className="text-2xl font-bold tracking-tight text-blue-600 dark:text-blue-400">
               {overallStats.consistencyPct.toFixed(0)}%
             </p>
-            <p className="text-[11px] text-muted-foreground">Rolling weekly completion consistency</p>
+            <p className="text-[13px] text-muted-foreground">Rolling weekly completion consistency</p>
           </CardContent>
         </Card>
 
@@ -481,13 +466,13 @@ export function HabitTrackerEngine() {
         <Card className="border-border/60 shadow-xs">
           <CardContent className="p-4 space-y-1">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-muted-foreground">Top Active Streak</span>
+              <span className="text-[13px] font-medium text-muted-foreground">Top Active Streak</span>
               <Flame className="h-4 w-4 text-orange-500" />
             </div>
             <p className="text-2xl font-bold tracking-tight text-orange-600 dark:text-orange-400">
               {overallStats.maxStreak} <span className="text-sm font-normal text-muted-foreground">Days</span>
             </p>
-            <p className="text-[11px] text-muted-foreground">Unbroken consecutive chain</p>
+            <p className="text-[13px] text-muted-foreground">Unbroken consecutive chain</p>
           </CardContent>
         </Card>
 
@@ -495,12 +480,12 @@ export function HabitTrackerEngine() {
         <Card className="border-border/60 shadow-xs">
           <CardContent className="p-4 space-y-1">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-muted-foreground">Milestone Status</span>
+              <span className="text-[13px] font-medium text-muted-foreground">Milestone Status</span>
               <Trophy className="h-4 w-4 text-amber-500" />
             </div>
             <div className="flex items-center gap-1.5 pt-1">
               <span
-                className={`p-1 rounded-md text-[10px] font-semibold border ${
+                className={`p-1 rounded-md text-[13px] font-semibold border ${
                   overallStats.maxStreak >= 7 ? "bg-amber-500/10 text-amber-600 border-amber-500/30" : "bg-muted text-muted-foreground border-transparent"
                 }`}
                 title="7-Day Ignition"
@@ -508,7 +493,7 @@ export function HabitTrackerEngine() {
                 7D
               </span>
               <span
-                className={`p-1 rounded-md text-[10px] font-semibold border ${
+                className={`p-1 rounded-md text-[13px] font-semibold border ${
                   overallStats.maxStreak >= 21 ? "bg-emerald-500/10 text-emerald-600 border-emerald-500/30" : "bg-muted text-muted-foreground border-transparent"
                 }`}
                 title="21-Day Habit Formed"
@@ -516,7 +501,7 @@ export function HabitTrackerEngine() {
                 21D
               </span>
               <span
-                className={`p-1 rounded-md text-[10px] font-semibold border ${
+                className={`p-1 rounded-md text-[13px] font-semibold border ${
                   overallStats.maxStreak >= 30 ? "bg-blue-500/10 text-blue-600 border-blue-500/30" : "bg-muted text-muted-foreground border-transparent"
                 }`}
                 title="30-Day Master"
@@ -524,7 +509,7 @@ export function HabitTrackerEngine() {
                 30D
               </span>
               <span
-                className={`p-1 rounded-md text-[10px] font-semibold border ${
+                className={`p-1 rounded-md text-[13px] font-semibold border ${
                   overallStats.maxStreak >= 100 ? "bg-purple-500/10 text-purple-600 border-purple-500/30" : "bg-muted text-muted-foreground border-transparent"
                 }`}
                 title="100-Day Centurion"
@@ -532,7 +517,7 @@ export function HabitTrackerEngine() {
                 100D
               </span>
             </div>
-            <p className="text-[11px] text-muted-foreground pt-0.5">
+            <p className="text-[13px] text-muted-foreground pt-0.5">
               {overallStats.maxStreak >= 21 ? "Atomic habit firmly wired!" : "Forming neural pathways"}
             </p>
           </CardContent>
@@ -558,7 +543,7 @@ export function HabitTrackerEngine() {
               size="sm"
               variant={selectedFilter === null ? "default" : "outline"}
               onClick={() => setSelectedFilter(null)}
-              className="h-6 text-[10px] px-2"
+              className="h-6 text-[13px] px-2"
             >
               All
             </Button>
@@ -568,7 +553,7 @@ export function HabitTrackerEngine() {
                 size="sm"
                 variant={selectedFilter === cat ? "default" : "outline"}
                 onClick={() => setSelectedFilter(selectedFilter === cat ? null : cat)}
-                className="h-6 text-[10px] px-2 truncate max-w-[120px]"
+                className="h-6 text-[13px] px-2 truncate max-w-[120px]"
               >
                 {cat.split(" ")[0]}
               </Button>
@@ -579,8 +564,8 @@ export function HabitTrackerEngine() {
           {filteredHabits.length === 0 ? (
             <div className="text-center py-12 border-2 border-dashed rounded-xl border-border/60">
               <Target className="h-8 w-8 mx-auto text-muted-foreground/40 mb-2" />
-              <p className="text-xs font-medium text-muted-foreground mb-1">No habits registered in this view</p>
-              <p className="text-[11px] text-muted-foreground/60 mb-3">Load a curated habit stack above or add a new custom habit below</p>
+              <p className="text-[13px] font-medium text-muted-foreground mb-1">No habits registered in this view</p>
+              <p className="text-[13px] text-muted-foreground/60 mb-3">Load a curated habit stack above or add a new custom habit below</p>
             </div>
           ) : (
             <div className="space-y-3">
@@ -592,7 +577,7 @@ export function HabitTrackerEngine() {
                   <div className="flex items-center justify-between gap-3">
                     <div className="flex items-center gap-2 min-w-0">
                       <span className="h-3 w-3 rounded-full shrink-0" style={{ backgroundColor: habit.color }} />
-                      <span className="font-semibold text-xs text-foreground truncate">{habit.name}</span>
+                      <span className="font-semibold text-[13px] text-foreground truncate">{habit.name}</span>
                       <Badge variant="outline" className="text-[9px] px-1 py-0 h-4 text-muted-foreground">
                         {habit.category}
                       </Badge>
@@ -603,7 +588,7 @@ export function HabitTrackerEngine() {
                       <div className="flex items-center gap-1 text-xs font-bold text-orange-600 dark:text-orange-400">
                         <Flame className="h-3.5 w-3.5" />
                         <span>{habit.streak}d</span>
-                        <span className="text-[10px] font-normal text-muted-foreground">({habit.bestStreak}d best)</span>
+                        <span className="text-[13px] font-normal text-muted-foreground">({habit.bestStreak}d best)</span>
                       </div>
 
                       {/* Delete */}
@@ -627,7 +612,7 @@ export function HabitTrackerEngine() {
                           type="button"
                           onClick={() => toggleDate(habit.id, day.dateStr)}
                           title={`${day.dateStr}: ${completed ? "Completed" : "Not completed"}`}
-                          className={`h-6 w-6 rounded-md flex items-center justify-center text-[10px] font-medium transition-all ${
+                          className={`h-6 w-6 rounded-md flex items-center justify-center text-[13px] font-medium transition-all ${
                             completed
                               ? "text-white shadow-xs scale-105"
                               : "bg-muted/60 text-muted-foreground/60 hover:bg-muted hover:text-foreground"
@@ -649,14 +634,14 @@ export function HabitTrackerEngine() {
       {/* New Custom Habit Creation Bar */}
       <Card className="border-border/60">
         <CardHeader className="pb-2">
-          <CardTitle className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+          <CardTitle className="text-[13px] font-bold uppercase tracking-wider text-muted-foreground">
             Create Custom Atomic Habit
           </CardTitle>
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-end">
             <div className="space-y-1">
-              <Label className="text-xs">Habit Name</Label>
+              <Label className="text-[13px]">Habit Name</Label>
               <Input
                 placeholder="e.g. Read 20 Pages, 30m Exercise"
                 value={newHabitName}
@@ -666,7 +651,7 @@ export function HabitTrackerEngine() {
             </div>
 
             <div className="space-y-1">
-              <Label className="text-xs">Category</Label>
+              <Label className="text-[13px]">Category</Label>
               <Select value={newCategory} onValueChange={(v) => v && setNewCategory(v)}>
                 <SelectTrigger className="h-8 text-xs">
                   <SelectValue />
@@ -682,7 +667,7 @@ export function HabitTrackerEngine() {
             </div>
 
             <div className="space-y-1">
-              <Label className="text-xs">Highlight Color</Label>
+              <Label className="text-[13px]">Highlight Color</Label>
               <div className="flex items-center gap-1.5 h-8">
                 {HABIT_COLORS.map((c) => (
                   <button
@@ -696,7 +681,7 @@ export function HabitTrackerEngine() {
               </div>
             </div>
 
-            <Button onClick={addHabit} className="h-8 text-xs font-semibold bg-orange-600 hover:bg-orange-700 text-white">
+            <Button onClick={addHabit} className="h-8 text-xs font-semibold">
               <Plus className="h-3.5 w-3.5 mr-1" />
               Add Habit
             </Button>
