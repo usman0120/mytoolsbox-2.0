@@ -11,7 +11,7 @@ import { ToolSurface } from "@/components/tools/tool-surface";
 import { SpaceToolBar } from "@/components/tools/space-tool-bar";
 import { compactCatalog } from "@/tools/catalog";
 import { manifestsInSpace } from "@/tools/registry";
-import { WORKFLOW_PRESETS } from "@/flows/presets";
+import { READY_MADE_FLOWS } from "@/flows/presets";
 import { breadcrumbLd, faqLd, jsonLd, toolLd } from "@/lib/seo/manifest";
 
 /** Privacy line that matches what the tool actually does (finalization finding 2). */
@@ -36,7 +36,7 @@ export function ToolPageView({ tool, space, variant }: { tool: ToolManifest; spa
     .slice(0, 5)
     .map((m) => ({ name: m.name, url: toolUrl(m) }));
   const inputTypes = new Set<string>(tool.input.map((p) => p.type));
-  const flows = WORKFLOW_PRESETS.filter((f) => inputTypes.has(f.input))
+  const flows = READY_MADE_FLOWS.filter((f) => inputTypes.has(f.input))
     .slice(0, 3)
     .map((f) => ({ name: f.name, url: `/flows/${f.id}` }));
   // Related: the manifest's picks, topped up with same-category tools to a compact grid of six.

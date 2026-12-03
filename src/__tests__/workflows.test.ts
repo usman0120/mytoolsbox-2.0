@@ -3,7 +3,7 @@ import { webcrypto } from "node:crypto";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { PDFDocument } from "pdf-lib";
 import { OPERATIONS, validateWorkflow, type Workflow, type WorkflowStep } from "@/flows/model";
-import { WORKFLOW_PRESETS } from "@/flows/presets";
+import { WORKFLOW_PRESETS, READY_MADE_FLOWS, BUILDER_TEMPLATES } from "@/flows/presets";
 import { runWorkflow, parseCsv, parsePages, safeName, uniqueArtifacts } from "@/flows/runner";
 import { processWorkflowImage } from "@/flows/image";
 import { importWorkflow, readSavedWorkflows, saveWorkflow, removeSavedWorkflow } from "@/flows/storage";
@@ -17,6 +17,11 @@ afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 describe("workflow definitions and compatibility", () => {
   it.each(WORKFLOW_PRESETS.map((preset) => [preset.name, preset] as const))("validates the executable preset: %s", (_, preset) => {
     expect(validateWorkflow(preset).errors).toEqual([]);
+  });
+  it("keeps exactly 12 valid ready-made Flows and moves every other preset into builder templates", () => {
+    expect(READY_MADE_FLOWS).toHaveLength(12);
+    for (const flow of READY_MADE_FLOWS) expect(validateWorkflow(flow).errors, flow.name).toEqual([]);
+    expect(READY_MADE_FLOWS.length + BUILDER_TEMPLATES.length).toBe(WORKFLOW_PRESETS.length);
   });
   it("rejects mismatched types and unsupported options", () => {
     expect(validateWorkflow(workflow("pdf", [step("image-compress")])).errors.join(" ")).toContain("cannot accept");

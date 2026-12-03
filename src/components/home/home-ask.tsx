@@ -34,7 +34,7 @@ export function HomeAsk() {
         openAsk(value);
         setValue("");
       }}
-      className="group relative mt-8 w-full max-w-xl"
+      className="group relative mt-6 w-full max-w-xl"
     >
       <label htmlFor="home-ask" className="sr-only">
         What do you need to do?
@@ -58,7 +58,7 @@ export function HomeAsk() {
         }}
         autoComplete="off"
         placeholder={`Try “${EXAMPLES[i]}”`}
-        className="h-14 w-full rounded-2xl border bg-card pr-24 pl-12 text-base shadow-sm outline-none transition-[border-color,box-shadow] placeholder:text-muted-foreground focus:border-foreground/30 focus:shadow-md"
+        className="h-14 w-full rounded-xl border bg-card pr-24 pl-12 text-base outline-none transition-colors placeholder:text-muted-foreground focus:border-foreground/40"
       />
       <kbd className="pointer-events-none absolute top-1/2 right-4 hidden -translate-y-1/2 rounded border bg-muted px-1.5 py-0.5 font-mono text-[11px] text-muted-foreground sm:block">
         Ctrl K

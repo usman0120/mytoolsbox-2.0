@@ -9,8 +9,8 @@ test("runs PDF → images under 200 KB → ZIP entirely through connected browse
   const bytes = await doc.save();
   const workflowRequests: string[] = [];
   page.on("request", (request) => { if (request.url().includes("/api/") && request.method() === "POST") workflowRequests.push(request.url()); });
-  await page.goto("/flows?preset=pdf-images-200kb");
-  await expect(page.getByRole("heading", { name: "Workflow builder", exact: true })).toBeVisible();
+  await page.goto("/flows/pdf-images-200kb");
+  await expect(page.getByRole("heading", { level: 1, name: "PDF → images under 200 KB" })).toBeVisible();
   await page.locator('input[type="file"][multiple]').setInputFiles({ name: "sample.pdf", mimeType: "application/pdf", buffer: Buffer.from(bytes) });
   await page.getByRole("button", { name: "Run workflow", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Your finished outputs", exact: true })).toBeVisible({ timeout: 60000 });
@@ -24,15 +24,25 @@ test("runs PDF → images under 200 KB → ZIP entirely through connected browse
   await page.getByRole("region", { name: "Workflow outputs" }).scrollIntoViewIfNeeded();
   await page.screenshot({ path: "test-results/workflows-desktop.png" });
 });
-test("supports editable workflow definitions and US English navigation on mobile", async ({ page }) => {
+test("library lists 12 ready-made Flows and the builder saves into My Flows on mobile", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/flows");
   await expect(page.locator("html")).toHaveAttribute("lang", "en-US");
-  await page.getByLabel("Workflow name", { exact: true }).fill("My local image pipeline");
-  await page.getByRole("button", { name: "Save workflow", exact: true }).click();
-  await page.getByRole("button", { name: /Saved on this device/ }).click();
+  await expect(page.getByRole("tab", { name: /Ready-made \(12\)/ })).toBeVisible();
+  await page.getByRole("link", { name: "Build a Flow" }).click();
+  await expect(page).toHaveURL(/\/flows\/new/);
+  await page.getByLabel("Flow name", { exact: true }).fill("My local image pipeline");
+  await page.getByRole("button", { name: "Show all steps" }).or(page.getByLabel("Show all steps")).first().check();
+  await page.getByRole("button", { name: /^PDF to images/ }).click();
+  await page.getByRole("button", { name: "Save", exact: true }).click();
+  await page.goto("/flows");
+  await page.getByRole("tab", { name: /My Flows/ }).click();
   await expect(page.getByRole("heading", { name: "My local image pipeline", exact: true })).toBeVisible();
   await expect(page.getByRole("button", { name: /language/i })).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.screenshot({ path: "test-results/workflows-mobile.png" });
+});
+test("old preset URLs that became templates redirect to the builder", async ({ page }) => {
+  await page.goto("/flows/pdf-png-pack");
+  await expect(page).toHaveURL(/\/flows\/new\?template=pdf-png-pack/);
 });

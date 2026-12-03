@@ -2,6 +2,7 @@ import { OPERATIONS, type Workflow, type WorkflowStep, type OptionValue } from "
 type Recipe = [string, string, string, Workflow["input"], string, Array<string | [string, Record<string, OptionValue>]>];
 const recipes: Recipe[] = [
   ["pdf-images-200kb", "PDF → images under 200 KB", "PDF", "pdf", "Render pages, verify each JPEG is below 200,000 bytes, and download one ZIP.", ["pdf-render", "image-compress", "zip"]],
+  ["pdf-merge-smaller", "Merge PDFs → one smaller PDF", "PDF", "pdf", "Combine documents in order, then rebuild them as one compact PDF. Pages are rasterized, so text is no longer selectable.", ["pdf-merge", "pdf-render", ["image-compress", { maxKB: 250 }], "images-pdf"]],
   ["pdf-png-pack", "PDF → high-resolution PNG pack", "PDF", "pdf", "Export page images with lossless PNG encoding; large PDFs may produce large archives.", [["pdf-render", { dpi: 200, format: "png" }], "rename", "zip"]],
   ["pdf-preview-pack", "PDF → compact web previews", "PDF", "pdf", "Resize pages to 640-pixel previews and keep each JPEG under 100 KB.", ["pdf-render", ["image-resize", { width: 640, height: 640 }], ["image-compress", { maxKB: 100 }], "zip"]],
   ["pdf-grayscale-pack", "PDF → grayscale image pack", "PDF", "pdf", "Create grayscale page images with a verified 200 KB target.", ["pdf-render", "image-grayscale", "image-compress", "zip"]],
@@ -46,3 +47,28 @@ export const WORKFLOW_PRESETS: Workflow[] = recipes.map(([id, name, category, in
     return { id: `${id}-${index}`, operation, options: { ...Object.fromEntries(definition.fields.map((field) => [field.key, field.value])), ...overrides } };
   }),
 }));
+
+/** The 12 ready-made Flows (finalization section 8), in library order, with their public names. */
+const READY_MADE: Array<[id: string, name: string]> = [
+  ["pdf-images-200kb", "PDF → images under 200 KB"],
+  ["pdf-merge-smaller", "Merge PDFs → one smaller PDF"],
+  ["photos-letter-pdf", "Photos → one PDF (A4 or Letter)"],
+  ["image-email-pack", "Images → email-ready pack (each under 200 KB)"],
+  ["image-webp-pack", "Images → WebP web assets"],
+  ["image-social-square", "Images → square social posts (1080 × 1080)"],
+  ["pdf-page-files", "PDF → separate page files (ZIP)"],
+  ["pdf-proof-images", "PDF → watermarked preview images"],
+  ["csv-json-pack", "CSV → formatted JSON"],
+  ["json-csv-delivery", "JSON → spreadsheet-safe CSV"],
+  ["text-unique-lines", "Text list → clean, deduplicated, sorted"],
+  ["files-verified", "Files → verified delivery archive (SHA-256 manifest)"],
+];
+export const READY_MADE_IDS: readonly string[] = READY_MADE.map(([id]) => id);
+export const READY_MADE_FLOWS: Workflow[] = READY_MADE.map(([id, name]) => {
+  return { ...WORKFLOW_PRESETS.find((item) => item.id === id)!, name };
+});
+export const isReadyMade = (id: string) => READY_MADE_IDS.includes(id);
+export const readyMadeFlow = (id: string) => READY_MADE_FLOWS.find((flow) => flow.id === id);
+/** Every preset that is not a ready-made Flow: selectable starting points in the builder. */
+export const BUILDER_TEMPLATES: Workflow[] = WORKFLOW_PRESETS.filter((flow) => !isReadyMade(flow.id));
+export const templateById = (id: string) => WORKFLOW_PRESETS.find((flow) => flow.id === id);

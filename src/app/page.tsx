@@ -6,8 +6,10 @@ import { SITE_CONFIG } from "@/config/site";
 import { WORKFLOW_PRESETS } from "@/flows/presets";
 import { OPERATIONS } from "@/flows/model";
 import { getManifestById, manifestsInSpace, TOOL_MANIFESTS, toolUrl } from "@/tools/registry";
-import { SpaceChip } from "@/components/shell/space-glyph";
+import { SpaceChip, SpaceGlyph } from "@/components/shell/space-glyph";
 import { ManifestCard } from "@/components/tools/manifest-card";
+import { DropPanel } from "@/components/home/drop-panel";
+import { compactCatalog } from "@/tools/catalog";
 import { HomeAsk } from "@/components/home/home-ask";
 import { JumpBackIn } from "@/components/home/jump-back-in";
 import { jsonLd, pageMetadata } from "@/lib/seo/manifest";
@@ -25,6 +27,10 @@ const POPULAR = [
   "media.compress-image", "docs.merge-pdf", "docs.compress-pdf", "media.resize-image", "ai.math-solver", "dev.json-formatter",
   "docs.pdf-to-jpg", "calc.loan-calculator", "create.qr-code-generator", "media.video-to-gif", "work.word-counter", "docs.jpg-to-pdf",
 ];
+const QUICK = [
+  "docs.compress-pdf", "docs.merge-pdf", "media.compress-image", "media.remove-background",
+  "docs.pdf-to-word", "create.qr-code-generator", "dev.json-formatter", "calc.loan-calculator",
+];
 const FEATURED_FLOWS = ["pdf-images-200kb", "image-email-pack", "photos-letter-pdf", "text-analysis"];
 
 const WHY = [
@@ -35,6 +41,7 @@ const WHY = [
 
 export default function Home() {
   const popular = POPULAR.map(getManifestById).filter((m) => m !== undefined);
+  const quick = QUICK.map(getManifestById).filter((m) => m !== undefined);
   const flows = FEATURED_FLOWS.map((id) => WORKFLOW_PRESETS.find((f) => f.id === id)).filter((f) => f !== undefined);
   const jumpIndex = TOOL_MANIFESTS.map((m) => ({ id: m.id, name: m.name, url: toolUrl(m), space: m.space, color: SPACES.find((s) => s.id === m.space)!.color }));
   const ld = [
@@ -52,55 +59,39 @@ export default function Home() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(ld) }} />
 
-      <section className="container-content flex flex-col items-start pt-12 pb-6 md:pt-20">
-        <h1 className="max-w-3xl text-[40px] leading-[1.05] font-bold md:text-[60px]">Get small jobs done.</h1>
-        <p className="mt-4 max-w-xl text-lg text-muted-foreground md:text-xl">
-          Shrink a PDF, resize a photo, solve an equation, format JSON. {TOOL_MANIFESTS.length} free tools that run on your device.
-        </p>
-        <HomeAsk />
-        <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground">
-          <span className="inline-flex items-center gap-1.5">
-            <ShieldCheck className="size-4 text-success" /> Files stay on your device
-          </span>
-          <span>No sign-up</span>
-          <span>No ads</span>
-          <span>Free</span>
-        </p>
+      <section aria-label="Start here" className="container-content grid items-center gap-8 pt-10 pb-8 lg:grid-cols-12 lg:gap-12 lg:pt-16 lg:pb-10">
+        <div className="lg:col-span-7">
+          <h1 className="text-[40px] leading-[1.05] font-bold lg:text-[56px] lg:leading-[60px]">Get small jobs done.</h1>
+          <p className="mt-4 max-w-xl text-lg text-muted-foreground">
+            Free tools for PDFs, images, video, code, math and more. Files never leave your device.
+          </p>
+          <HomeAsk />
+          <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground">
+            <span className="inline-flex items-center gap-1.5">
+              <ShieldCheck className="size-4 text-success" /> Files stay on your device
+            </span>
+            <span>No sign-up</span>
+            <span>No ads</span>
+          </p>
+          <ul aria-label="Quick actions" className="mt-6 flex flex-wrap gap-2">
+            {quick.map((m) => (
+              <li key={m.id}>
+                <Link href={toolUrl(m)} className="inline-flex h-9 items-center gap-2 rounded-full border bg-card px-3 text-sm hover:border-foreground/30">
+                  <span style={{ color: SPACES.find((sp) => sp.id === m.space)!.color }}>
+                    <SpaceGlyph space={m.space} className="size-4" />
+                  </span>
+                  {m.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="lg:col-span-5">
+          <DropPanel catalog={compactCatalog()} />
+        </div>
       </section>
 
       <JumpBackIn tools={jumpIndex} />
-
-      <section aria-labelledby="spaces" className="container-content py-12">
-        <h2 id="spaces" className="mb-5 text-2xl font-semibold md:text-[32px]">
-          Pick a Space
-        </h2>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {SPACES.map((s) => {
-            const top = s.featured.map((slug) => manifestsInSpace(s.id).find((m) => m.slug === slug)).filter((m) => m !== undefined);
-            return (
-              <div key={s.id} className="group relative flex flex-col overflow-hidden rounded-2xl border bg-card transition-[border-color,box-shadow] hover:border-foreground/20 hover:shadow-md">
-                <div className="h-1" style={{ background: s.color }} />
-                <div className="flex flex-1 flex-col p-5">
-                  <Link href={`/${s.slug}`} className="flex items-center gap-3 after:absolute after:inset-0">
-                    <SpaceChip space={s.id} color={s.color} />
-                    <span>
-                      <span className="block font-heading text-lg font-semibold">{s.name}</span>
-                      <span className="block text-sm text-muted-foreground">{s.tagline}</span>
-                    </span>
-                  </Link>
-                  <div className="relative z-10 mt-4 flex flex-wrap gap-1.5">
-                    {top.map((m) => (
-                      <Link key={m.id} href={toolUrl(m)} className="rounded-full border bg-background px-2.5 py-1 text-xs text-muted-foreground transition-colors hover:border-foreground/30 hover:text-foreground">
-                        {m.name}
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </section>
 
       <section aria-labelledby="popular" className="container-content pb-12">
         <div className="mb-5 flex items-baseline justify-between gap-4">
@@ -118,6 +109,36 @@ export default function Home() {
         </div>
       </section>
 
+      <section aria-labelledby="spaces" className="container-content pb-12">
+        <h2 id="spaces" className="mb-5 text-2xl font-semibold md:text-[32px]">
+          Pick a Space
+        </h2>
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+          {SPACES.map((s) => {
+            const all = manifestsInSpace(s.id);
+            const top = s.featured.map((slug) => all.find((m) => m.slug === slug)).filter((m) => m !== undefined).slice(0, 3);
+            return (
+              <div key={s.id} className="relative flex flex-col rounded-xl border bg-card p-3 transition-colors hover:border-foreground/20 sm:p-4">
+                <Link href={`/${s.slug}`} className="flex items-center gap-3 after:absolute after:inset-0">
+                  <SpaceChip space={s.id} color={s.color} />
+                  <span>
+                    <span className="block font-heading text-base font-semibold">{s.name}</span>
+                    <span className="hidden text-xs text-muted-foreground sm:block">{all.length} tools</span>
+                  </span>
+                </Link>
+                <div className="relative z-10 mt-3 hidden flex-wrap gap-1.5 sm:flex">
+                  {top.map((m) => (
+                    <Link key={m.id} href={toolUrl(m)} className="rounded-full border bg-background px-2.5 py-1 text-xs text-muted-foreground hover:border-foreground/30 hover:text-foreground">
+                      {m.name}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
       <section aria-labelledby="flows" className="border-y bg-card">
         <div className="container-content py-12">
           <div className="max-w-xl">
@@ -125,6 +146,9 @@ export default function Home() {
               Chain tools into Flows
             </h2>
             <p className="mt-2 text-muted-foreground">Each step hands its result to the next, on your device. Upload once, download the finished result.</p>
+            <Link href="/flows" className="mt-3 inline-block text-sm font-medium underline-offset-2 hover:underline">
+              Build your own
+            </Link>
           </div>
           <div className="mt-6 grid gap-3 md:grid-cols-2">
             {flows.map((f) => (

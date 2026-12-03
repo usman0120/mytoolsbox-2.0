@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { SITE_CONFIG } from "@/config/site";
 import { SPACES } from "@/spaces";
-import { WORKFLOW_PRESETS } from "@/flows/presets";
+import { READY_MADE_FLOWS } from "@/flows/presets";
 import { GUIDES } from "@/content/guides";
 import { TOOL_MANIFESTS, manifestsInSpace, toolUrl } from "@/tools/registry";
 
@@ -26,7 +26,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ]),
     ...TOOL_MANIFESTS.filter((m) => m.status !== "soon").map((m) => page(toolUrl(m), 0.9)),
     ...TOOL_MANIFESTS.filter((m) => m.status !== "soon").flatMap((m) => (m.seo.variants ?? []).map((v) => page(`${toolUrl(m)}/${v.slug}`, 0.8))),
-    ...WORKFLOW_PRESETS.map((f) => page(`/flows/${f.id}`, 0.8)),
+    ...READY_MADE_FLOWS.map((f) => page(`/flows/${f.id}`, 0.8)),
     ...GUIDES.map((g) => page(`/guides/${g.slug}`, 0.7, g.date ? new Date(g.date) : now)),
   ];
 }
