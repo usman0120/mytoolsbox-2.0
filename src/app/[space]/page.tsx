@@ -91,7 +91,7 @@ export default async function SpacePage({ params }: Props) {
         <div className="container-content flex gap-1 overflow-x-auto py-2 [scrollbar-width:none]">
           {groups.map((g) => (
             <a key={g.id} href={`#${g.id}`} className="shrink-0 rounded-full px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground">
-              {g.name} <span className="tabular text-xs opacity-60">{g.tools.length}</span>
+              {g.name} <span className="tabular text-xs">{g.tools.length}</span>
             </a>
           ))}
         </div>

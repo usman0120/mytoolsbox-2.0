@@ -35,8 +35,10 @@ export function SiteFooter() {
             return (
               <nav key={s.id} aria-label={`${s.name} tools`}>
                 <h2 className="mb-1.5 font-sans text-[13px] font-semibold tracking-normal">
-                  <Link prefetch={false} href={spaceHref(s.id)} className="inline-flex items-center gap-2 hover:underline" style={{ color: s.color }}>
-                    <SpaceGlyph space={s.id} className="size-4" />
+                  <Link prefetch={false} href={spaceHref(s.id)} className="inline-flex items-center gap-2 text-foreground hover:underline">
+                    <span style={{ color: s.color }} className="inline-flex">
+                      <SpaceGlyph space={s.id} className="size-4" />
+                    </span>
                     {s.name}
                   </Link>
                 </h2>

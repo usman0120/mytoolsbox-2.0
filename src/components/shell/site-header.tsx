@@ -88,10 +88,9 @@ export function SiteHeader() {
           type="button"
           onClick={() => setAsk(true)}
           className="ml-auto flex h-9 min-w-0 items-center gap-2 rounded-lg border bg-card px-3 text-sm text-muted-foreground transition-colors hover:border-foreground/20 hover:text-foreground md:w-72 lg:w-80"
-          aria-label="Ask: search tools and actions"
         >
           <Search className="size-4 shrink-0" />
-          <span className="hidden truncate md:inline">What do you need to do?</span>
+          <span className="truncate max-md:sr-only">What do you need to do?</span>
           <kbd className="ml-auto hidden rounded border bg-muted px-1.5 py-px font-mono text-[10px] md:inline">{isMac ? "⌘" : "Ctrl"} K</kbd>
         </button>
 
